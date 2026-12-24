@@ -4,7 +4,7 @@
 
 These drafts study how local linear maps, arithmetic constraints and the geometry of tensor sites affect extraction and spectral prices. 
 These are being published to help aid future proofs using arithmetic tensor geometry.
-They are shared for mathematical review. Human peer review and priority have not been established.
+They are shared for mathematical review.
 These papers have primarily been made with 6.3 Astra, and reviewed by humans, though due to there being no human capable enough in this field of mathematics, the authenticity is primarily up to the AI.
 
 ## Where to start
