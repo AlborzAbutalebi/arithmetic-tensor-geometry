@@ -7,7 +7,7 @@
 \newcommand{\capc}{\operatorname{cap}}\newcommand{\M}{\preceq_{\mathrm M}}
 \setlength{\parindent}{1em}\setlength{\parskip}{3pt}
 \title{\textbf{Two-wire extraction from aligned\\direct sums of graph tensors}}
-\author{Research note \(\cdot\) AI-generated and independently AI-checked}
+\author{Research note \(\cdot\) AI-generated}
 \date{24 December 2026}
 \begin{document}\maketitle
 \begin{abstract}
@@ -112,7 +112,7 @@ Lemma~\ref{pack} now gives the exact copy exponent, the strict-threshold asserti
 Take \(g_1\) with capacity 4 only on \(ab\), and \(g_2\) with capacity 8 on each of \(ba'\) and \(a'b'\), zero elsewhere. Their respective pairs \((C_+,C_-)\) are \((0,4)\) and \((8,8)\). Neither graph alone contains a path from \(a\) to \(a'\). In \(g_1+g_2\), send four bits on \(a,b,a'\) and four on \(b,a',b'\); the shared \(ba'\) edge has exactly the required capacity eight. One mixed branch therefore supplies \(X_{16,16}\). Replacing routing on the aggregate graph by routing separately in each original graph would miss the first wire.
 
 \paragraph{Scope and prior work.}
-Hu's routing theorem and the determinant obstruction are established tools; see \cite{hu} and \cite[\S4.6]{eto}. Wigderson and Zuiddam study compression when a direct sum of network tensors is the \emph{target} \cite[\S12.6]{wz}. Here the flagged sum is the \emph{supply}, the target is fixed to two disjoint wires, and one common flattening is essential to this proof. In particular, this does not settle the arbitrary four-tensor case of Eto's Question~4.13. Neither originality nor peer review is asserted.
+Hu's routing theorem and the determinant obstruction are established tools; see \cite{hu} and \cite[\S4.6]{eto}. Wigderson and Zuiddam study compression when a direct sum of network tensors is the \emph{target} \cite[\S12.6]{wz}. Here the flagged sum is the \emph{supply}, the target is fixed to two disjoint wires, and one common flattening is essential to this proof. In particular, this does not settle the arbitrary four-tensor case of Eto's Question~4.13.
 
 \begin{thebibliography}{9}
 \bibitem{eto} T. Eto, \emph{The Integers We Thought We Knew: Arithmetic Tensor Geometry through the Proofs of Alp\"oge and OpenAI}, preprint, 2026. \href{https://arxiv.org/html/2612.39031v1}{arXiv:2612.39031v1}.

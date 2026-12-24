@@ -18,12 +18,12 @@
 \newcommand{\norm}[1]{\lVert#1\rVert}
 \newcommand{\Hx}{\mathrm H}
 \title{\bfseries When flagged pairs of wires simulate two independent wires}
-\author{Research note $\cdot$ AI-assisted derivation and review}
+\author{Research note $\cdot$ AI-assisted derivation}
 \date{24 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}\noindent
-Four parties share a direct sum of different pairs of independent identity tensors. When can they produce a specified pair by local linear maps? We give an explicit entropy criterion, and bound the minimum number of extra direct-sum copies at each finite power to within an absolute factor (up to rounding). For this family, allowing simultaneous exponentially small real errors and large congruence errors does not enlarge the zero-copy-exponent region. An example passes every individual bipartition-rank test but needs exponentially many copies. The argument uses packing by dyadic rectangles and an integral determinant estimate. This is a restricted case, not a solution to the general arithmetic-versus-ordinary preorder question. Publication priority is not established.
+Four parties share a direct sum of different pairs of independent identity tensors. When can they produce a specified pair by local linear maps? We give an explicit entropy criterion, and bound the minimum number of extra direct-sum copies at each finite power to within an absolute factor (up to rounding). For this family, allowing simultaneous exponentially small real errors and large congruence errors does not enlarge the zero-copy-exponent region. An example passes every individual bipartition-rank test but needs exponentially many copies. The argument uses packing by dyadic rectangles and an integral determinant estimate. This is a restricted case, not a solution to the general arithmetic-versus-ordinary preorder question.
 \end{abstract}
 
 \section{Objects and statement}
@@ -91,7 +91,7 @@ Let $q=2^k$ for an integer $k\ge1$. Set $T=X_{q^2,1}\oplus X_{1,q}$, $U=X_{q,q}$
 Every individual nontrivial cut nonetheless passes: separating both wire pairs gives ranks $q^2+q$ versus $q^2$ (supply versus target); separating just the first gives $q^2+1$ versus $q$; just the second gives $1+q$ versus $q$; and separating neither gives $2$ versus $1$. Ranks are multiplicative on powers for each fixed cut. Their failure as a collection of separate tests does not mean that richer spectral functionals cannot see the obstruction.
 
 \paragraph{Scope and provenance.}
-The flags and the product form on each block were used in both halves of the proof. In particular this does not treat unflagged sums, an arbitrary four-party supply, or a flagged target of arbitrary form. Eto~\cite[Prop.~4.12, Question~4.13]{eto} records the general forward implication and asks about the converse; the arithmetic determinant idea for matrix targets already appears in that discussion. Standard tensor-spectrum theory provides background for asymptotic comparisons~\cite{cvz}. No exhaustive priority claim is made for the clipped-area bound, the entropy description, or their arithmetic specialization. AI-checked manuscript; not peer-reviewed.
+The flags and the product form on each block were used in both halves of the proof. In particular this does not treat unflagged sums, an arbitrary four-party supply, or a flagged target of arbitrary form. Eto~\cite[Prop.~4.12, Question~4.13]{eto} records the general forward implication and asks about the converse; the arithmetic determinant idea for matrix targets already appears in that discussion. Standard tensor-spectrum theory provides background for asymptotic comparisons~\cite{cvz}.
 
 \begin{thebibliography}{9}
 \bibitem{eto} T. Eto, \emph{The Integers We Thought We Knew: Arithmetic Tensor Geometry through the Proofs of Alp\"oge and OpenAI}, arXiv:2612.39031v1, especially Definitions 2.7 and 4.1, Proposition 4.12 and Question 4.13. \url{https://arxiv.org/abs/2612.39031}.
