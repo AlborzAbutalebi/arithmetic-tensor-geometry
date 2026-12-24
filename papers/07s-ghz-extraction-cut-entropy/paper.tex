@@ -1,0 +1,96 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,amsthm,enumitem,microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\GHZ}{\mathrm{GHZ}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\D}{\mathrm{D}}
+\newcommand{\Width}{\mathsf w}
+\newcommand{\gain}{\mathsf G}
+\begin{document}
+{\small ARITHMETIC TENSOR GEOMETRY \hfill RESEARCH NOTE}\\[9pt]
+{\LARGE\bfseries A cut-entropy barrier for GHZ extraction}\\[3pt]
+{\large The square tensor with one forbidden pair}\\[8pt]
+{\small Independent proof audit \enspace$\cdot$\enspace 24 December 2026}
+
+\section*{1. Model and result}
+Consider the horizontal and vertical segments $H=[(-1,0),(1,0)]$ and $V=[(0,-1),(0,1)]$. Put a bit $X$ at both ends of $H$ and a bit $Y$ at both ends of $V$. The source tensor $T_0$ is the sum, with coefficient one, of the three matched configurations with $(X,Y)\in E=\{00,10,01\}$. Eto, \S7.5, records that the flat value of this zero-entry tensor is undetermined \cite{eto}. We bound one way of extracting mean-width lower bounds, not the flat value.
+
+A resource of alphabet size $b\ge1$ at a finite nonempty set $S$ of sites is
+$\GHZ_b(S)=\sum_{i=1}^{b}\bigotimes_{s\in S}|i\rangle_s$. Its price is $\Width(S)\log b$, where
+\[
+ \Width(S)=\tfrac12\int_{0}^{\pi}\!\big(\max_{s\in S}u_\theta\cdot s-\min_{s\in S}u_\theta\cdot s\big)\,d\theta,\quad u_\theta=(\cos\theta,\sin\theta).
+\]
+It is the half-perimeter normalization, with a segment priced by its length. A realization uses $n$ copies of $T_0$, borrowed GHZ resources $(S_i,b_i)$, and finite local linear maps at each geometric site. It returns exactly the product of unit-coefficient resources $(R_j,d_j)$. EPR pairs are permitted as two-site GHZ resources. Ancillary sites are allowed; every cross-site wire or shared resource is represented and charged, not treated as a free local contraction. All logs are natural.
+
+Expand the realization in the specified bases into complete paths $\omega$ of coefficient $a_\omega$. A matched output record $z$ specifies one common symbol for each $R_j$; there are $M=\prod_jd_j$ records. Set
+\[
+ Z=\sum_\omega |a_\omega|,\quad m_z=\sum_{\omega:\operatorname{out}(\omega)=z}|a_\omega|,\quad
+ \delta=\log(Z/M)-M^{-1}\sum_{z\ \mathrm{matched}}\log m_z.
+\]
+Exactness gives $m_z\ge1$ by the triangle inequality, even when other outputs cancel. Put $K=\operatorname{conv}\bigcup_jR_j$ (width zero for no outputs) and $w=2\sqrt2$.
+
+\textbf{Finite protocol theorem.} With $h(p)=-p\log p-(1-p)\log(1-p)$, let
+\[
+ L=\max_{0\le t\le1/2} \{2(w-2)h(t)+(4-w)[-2t\log t-(1-2t)\log(1-2t)]\}.
+\]
+Then the net output price satisfies
+\[
+ \boxed{\ \gain:=\sum_j\Width(R_j)\log d_j-\sum_i\Width(S_i)\log b_i
+ \ \le\ nL+\Width(K)\delta.\ }
+\]
+Here $0\le\delta\le\log(Z/M)$. In the nonnegative case $\delta=0$. If only matched output records have any nonzero paths, $\delta$ may be replaced by zero even with signs. Neither side of the theorem is an unrestricted upper bound on a flat.
+
+\newpage
+\section*{2. One probability law for all the cuts}
+Give all nonzero paths the probability law $P(\omega)=|a_\omega|/Z$. Under $Q$, choose a matched $z$ uniformly first and then draw a path from $P(\cdot\mid z)$. This is well-defined since $m_z>0$. The relative entropy is exactly
+\[
+ \D(Q\Vert P)=M^{-1}\sum_z\log\frac{1/M}{m_z/Z}=\delta.
+\]
+The choice of $Q$ precedes the choice of cut. Under $Q$ all target resource symbols are independent and uniform, but the $n$ source pairs need not be independent, uniform, or exchangeable.
+
+Fix a generic affine line, excluding lines through the finitely many sites. A resource crosses if it has sites on both sides. The separator $C$ contains: (i) $X^n$ if $H$ crosses; (ii) $Y^n$ if $V$ crosses; (iii) the shared input symbol for each crossing borrowed resource. Let $A,B$ record all residual path variables on the two respective sides, including their output legs. These and $C$ determine a complete path.
+
+\textbf{Rectangularity.} For each positive-probability $c$, $P_{AB\mid c}=P_{A\mid c}P_{B\mid c}$. To see this, each site's local coefficient belongs to one side, and every shared resource symbol not in $C$ lies wholly on one side. The remaining source factor is the predicate $(X_i,Y_i)\in E$ at each copy. If one source segment crosses, its labels are fixed, so any unfixed source predicate involves a variable on only one side. If neither crosses, the two segments cannot be on opposite sides since they intersect at the origin. If both cross, the predicate is constant. Thus both the support and the absolute weight factor conditional on $c$. A nonexistent configuration is assigned zero probability and never conditioned upon.
+
+Let $J$ be the tuple of target symbols for the crossing output resources. Under $Q$, $J$ is recoverable from each side's output data. By conditional data processing and the relative entropy chain rule,
+\[
+ H_Q(J\mid C)\le I_Q(A;B\mid C)\le\D(Q\Vert P)=\delta .
+\]
+Indeed the conditional divergence from $P_{A\mid c}P_{B\mid c}$ is the mutual information plus the two marginal divergences, and the divergence of $C$ is nonnegative. It follows that
+\[
+ \sum_{j:R_j\text{ crosses}}\log d_j=H_Q(J)
+ \le H_Q(C)+\delta.
+\]
+When no output crosses, the left side is zero and the error is unnecessary. When paid input symbols are removed from $C$, its entropy decreases by at most the sum of their $\log b_i$. The remaining contribution is $H_Q(X^n)$, $H_Q(Y^n)$, $H_Q(X^n,Y^n)$ or zero according to which source segments cross.
+
+\textbf{Support-only case.} Suppose no nonzero path produces a mismatched target, even before its coefficient would be canceled by other paths. At fixed $c$, two supported paths with different $J$ could be mixed: take the left from one and right from the other. Rectangularity would produce a nonzero path with a mismatched crossing target. Hence $J$ is a function of $C$ under $Q$, making $H_Q(J\mid C)=0$. This includes nonnegative exact realizations, for which in fact $Z=M$.
+
+\newpage
+\section*{3. Integrating and optimizing}
+Use the line measure $\tfrac12\,dt\,d\theta$, where $t$ is the signed offset along $u_\theta$. The measure of the lines crossing a finite set is its $\Width$. A generic line crossing the source square $K_0=\operatorname{conv}(H\cup V)$ crosses $H$ or $V$: the projected intervals of $H$ and $V$ both contain zero and hence their union is an interval. In particular
+\[
+ \Width(H)=\Width(V)=2,\quad \Width(K_0)=w,\quad
+ \mu(H\text{ only})=\mu(V\text{ only})=w-2,\quad \mu(H,V)=4-w.
+\]
+The error contributes only for lines crossing some output resource, a subset of the lines crossing $K$. After integration the source contribution is
+\[
+ (w-2)\big[H_Q(X^n)+H_Q(Y^n)\big]+(4-w)H_Q(X^n,Y^n).
+\]
+By subadditivity it is bounded by a sum of $n$ one-coordinate objectives. Each is at most the maximum over laws on $E$ of $(w-2)[H(X)+H(Y)]+(4-w)H(X,Y)$. Strict concavity of the joint entropy with its strictly positive coefficient, and exchange symmetry, give a unique maximizing distribution with $P(10)=P(01)=t$, $P(00)=1-2t$. The unique interior maximizer solves
+\[
+ (w-2)\log((1-t)/t)+(4-w)\log((1-2t)/t)=0
+\]
+(the derivative, up to a positive constant, is strictly decreasing with opposite infinite endpoint limits). This yields $t\simeq0.371745393112$ and $L\simeq2.364153193373$. The variational formula, not its decimal approximation, is exact. This proves the theorem.
+
+\textbf{Consequences and boundaries.} If $\Width(K_n)\log(Z_n/M_n)=o(n)$, then $\limsup_n\gain_n/n\le L$. Bounded output width and subexponential $Z_n/M_n$ suffice. Thus an exact family with bounded output width and net rates uniformly above $L$ needs exponentially large absolute path mass relative to the unit target. The mass depends on the realization and its local bases.
+
+For a \emph{fixed} $n$ and fixed finite alphabets/sites, a nonnegative family whose rescaled output coefficients converge entrywise to the unit product target has the same zero-error limiting bound. For sufficiently small parameter, each matched $m_z>0$; define $Q$ as before. The proof works with the very same $\delta=\D(Q\Vert P)$ without exactness. Nonnegativity implies that $m_z$ is the rescaled output entry itself, $m_z\to1$, and $Z\to M$, hence $\delta\to0$. A global positive rescaling is harmless. This does not assume a uniform exchange of the parameter and $n$ limits. Entrywise convergence for signed families alone gives no such control. Coherent sums of alternative networks or direct-sum targets are not covered without an explicit treatment of the shared branch information.
+
+The theorem neither attains $L$ nor determines $F(T_0)$, and it is not a solution to Eto's distinct mod-$2$ square problem. No publication-priority claim is made.
+
+\begin{thebibliography}{1}\small
+\bibitem{eto} T. Eto, \emph{The Integers We Thought We Knew: Arithmetic Tensor Geometry through the Proofs of Alp\"oge and OpenAI}, arXiv:2612.39031v1 (2026), \S\S2.5, 7.1, 7.5 and Appendix~A. \url{https://arxiv.org/abs/2612.39031}
+\end{thebibliography}
+\end{document}

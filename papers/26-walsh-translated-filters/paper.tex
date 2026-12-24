@@ -1,0 +1,98 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,lmodern,microtype,xcolor,hyperref}
+\definecolor{ink}{HTML}{215461}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdftitle={A height-free bound for translated Walsh filters}}
+\newcommand{\F}{\mathbb F_2}\newcommand{\C}{\mathbb C}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\E}{\mathbb E}\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\one}{\mathbf 1}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\begin{document}
+{\small\color{ink}\textsc{Arithmetic tensor geometry \hfill Research note \,|\, 24 December 2026}}
+\vspace{8mm}
+
+{\LARGE\bfseries A height-free bound for translated Walsh filters\par}
+\vspace{2mm}
+{\large Sharp extraction exponent with sparse row-span overlap}
+\vspace{3mm}
+
+\textbf{Abstract.} Consider exact four-leg extraction from a Walsh tensor using disjoint weighted groups in each assistance branch. Assume the column filters are translates of a few common templates, and few distinct row-frequency spans contain any given nonzero frequency. We bound the output alphabet product without restricting the signs, magnitudes, or arithmetic heights of the coefficients. For subexponential branching, template count, and span overlap, the sharp asymptotic exponent is \(3/2\). The upper bound holds over \(\C\); the lower bound already uses integers. This is not an upper bound for unrestricted extraction.
+
+\section*{1. Model and finite theorem}
+Put \(G=\F^n\), \(N=2^n\), and \(H(x,y)=(-1)^{x\cdot y}\), with \(n\ge1\).
+For positive integers \(J,M,L\), take functions \(a_{is},b_{js}:G\to\C\) indexed by rows \(1\le i\le M\), columns \(1\le j\le L\), and branches \(1\le s\le J\). Suppose
+\begin{equation}\label{model}
+  \sum_{s=1}^J\sum_{x,y\in G}a_{is}(x)H(x,y)b_{js}(y)=1
+  \qquad\text{for every }i,j.
+\end{equation}
+For each fixed branch, the row supports are pairwise disjoint, and separately the column supports are pairwise disjoint. Supports may be empty in some branches. Define
+\[
+ U_i=\bigcup_{s=1}^J\supp a_{is},\qquad
+ D=\max_{u\in G\setminus\{0\}}\#\{i:u\in\operatorname{span}_{\F}U_i\}.
+\]
+The columns belong to \(K\) nonempty types. For type \(h\) there are branch templates \(b^*_{hs}\), and each column \(j\) of this type has a shift \(t_j\in G\) and scalar \(\lambda_j\ne0\) such that
+\[
+ b_{js}(y)=\lambda_j b^*_{hs}(y-t_j)\quad(s=1,\ldots,J).
+\]
+The same shift and scalar must work in all branches for that column.
+\begin{theorem}\label{thm}
+Let \(m=\#\{i:0\notin U_i\}\). Then \(M-m\le J\), and
+\begin{align}
+ m^2L &\le KDN(JN+m),\label{first}\\
+ ML &\le \sqrt{2}\,J\sqrt{KD}\,N^{3/2}+J^2N.\label{second}
+\end{align}
+\end{theorem}
+\newpage
+\section*{2. Proof: frequency overlap controls simultaneous equality}
+Every row and column has nonempty support in at least one branch by \eqref{model}. Thus \(M,L\le JN\). At most one row per branch contains frequency zero, so at most \(J\) rows have \(0\in U_i\). Discard these rows; all sums below over \(i\) are over the \(m\) retained rows. The case \(m=0\) follows immediately, so suppose \(m>0\).
+
+Fix one type \(h\). Use \(\widehat b(x)=\sum_y b(y)(-1)^{x\cdot y}\), and define
+\[
+ f_i(t)=\sum_{s,x}a_{is}(x)\widehat b^*_{hs}(x)(-1)^{x\cdot t}.
+\]
+Equation \eqref{model} gives \(f_i(t_j)=1/\lambda_j\) for every retained row. The shifts \(t_j\) in one type are distinct: equality of two shifts would repeat a nonempty support in some branch. The Fourier frequencies of \(f_i\) lie in \(U_i\), and in particular \(f_i\) has mean zero.
+
+Write \(\Pr\) and \(\E\) for uniform measure on \(G\). Given \(z\in\C\setminus\{0\}\), let \(p_i=\Pr(f_i=z)\), \(\bar p=m^{-1}\sum_i p_i\). A function with at most \(k\) Fourier frequencies satisfies \(\|h\|_\infty\le\sqrt k\,\|h\|_2\) by Cauchy--Schwarz and Parseval (here \(\|h\|_2^2=\E|h|^2\)). If \(h\ne0\), this forces \(\Pr(h\ne0)\ge 1/k\). Apply this to \(h=f_i-z\), which has nonzero mean and at most \(|U_i|+1\) frequencies. Jensen's inequality and \(\sum_i|U_i|\le JN\) give
+\begin{equation}\label{unc}
+ 1-\bar p\ \ge\ {1\over m}\sum_i{1\over |U_i|+1}\ \ge\ {m\over JN+m}.
+\end{equation}
+
+The centered indicator \(g_i=\one_{\{f_i=z\}}-p_i\) is constant on cosets of \((\operatorname{span}U_i)^\perp\). Its Fourier support lies in \(\operatorname{span}U_i\setminus\{0\}\), even if \(f_i\) is complex-valued. At each nonzero frequency at most \(D\) such indicators contribute. Frequency-wise Cauchy--Schwarz and Parseval therefore give
+\begin{equation}\label{var}
+ \Var\left(\sum_i\one_{\{f_i=z\}}\right)
+  \le D\sum_i p_i(1-p_i)\le Dm\bar p(1-\bar p).
+\end{equation}
+On the event where \emph{all} retained rows equal \(z\), the sum of indicators differs from its mean by \(m(1-\bar p)>0\). Bounding the second moment using \eqref{var},
+\[
+ \Pr(\forall i,\ f_i=z)\le{D\bar p\over m(1-\bar p)}
+ \le {D(JN+m)\over m^2}\bar p.
+\]
+There are finitely many values to consider, and \(\sum_{z\ne0}\bar p_z\le1\). Summing over \(z\ne0\) bounds the probability of any common nonzero value by \(D(JN+m)/m^2\). Every shift of this type has that property. Multiply by \(N\) and sum over the \(K\) types to prove \eqref{first}. Finally
+\[
+ mL\le\sqrt{KDN(JN+m)L}\le\sqrt2\,J\sqrt{KD}\,N^{3/2}.
+\]
+Since \((M-m)L\le J^2N\), this proves \eqref{second}.\hfill\(\square\)
+\newpage
+\section*{3. Sharpness and relation to tensor extraction}
+Consider sequences with \(n\to\infty\), \(J,K,\max(1,D)=2^{o(n)}\). The theorem gives
+\(\limsup n^{-1}\log_2(ML)\le 3/2\). To see sharpness, take \(n=2k\), \(q=2^k\), identify the binary vector space \(G\) with \(\mathbb F_q^2\), and retain the original nondegenerate binary dot product on \(G\). The \(q+1\) lines through zero over \(\mathbb F_q\) form a spread of \(k\)-dimensional binary subspaces, with pairwise intersections \(\{0\}\). Their binary orthogonal complements are also pairwise disjoint off zero: distinct spread members \(V,V'\) have \(V+V'=G\).
+
+Choose \(M=q/2\) such subspaces. Use one branch and put \(a_V=-\one_{V\setminus\{0\}}\). Retain the singleton column filters \(\delta_y\) for
+\[
+ y\in G\setminus\bigcup_V V^\perp,\qquad L=q^2-1-M(q-1).
+\]
+For any retained \(y\) and chosen \(V\), \(\sum_{x\in V}(-1)^{x\cdot y}=0\). Removing the zero term and multiplying by \(-1\) yields exactly \(1\). Each right filter is a translate of \(\delta_0\); disjointness holds on both sides. Here \(J=K=D=1\) and \(ML=(1/4+o(1))N^{3/2}\). Thus the restricted exponent is exactly \(3/2\); along odd \(n\) one can append a fixed zero coordinate if a sequence in every dimension is desired.
+
+\textbf{Translation to the four-leg problem.}
+Eto's \(\kappa=-1\) power has coefficient matrix \((-1)^{\#\{\ell:x_\ell=y_\ell=0\}}\), hence becomes \(H\) after complementing both words. A grouped merger sends both left copies of \(e_x\) to the same output row, placing weight \(a_{is}(x)\) on one leg and \(1\) on the other; likewise on the right using \(b_{js}\). The shared unit tensor of size \(J\) enforces the same branch \(s\) at all four legs. Equation \eqref{model} leaves two diagonal identity pairs of sizes \(M,L\). Rational coefficients therefore give a valid restriction over \(\mathbb Q\). All overlap and translation hypotheses above use the Walsh-coordinate convention after complementing the words.
+
+The spread lower bound applies to Eto's unrestricted rate \(r(-1)\), but the upper bound does \emph{not}: dense leg maps, many unrelated right templates, and high overlap of row-frequency spans are not covered. No general tensor degeneration or flat-price obstruction follows. The upper estimate requires no control of the size, precision, or denominators of the filter coefficients.
+
+\smallskip
+\textbf{Source.} Tokuhiro Eto, \emph{The Integers We Thought We Knew: Arithmetic Tensor Geometry through the Proofs of Alp\"oge and OpenAI}, \href{https://arxiv.org/html/2612.39031v1\#S7.SS6}{arXiv:2612.39031v1}, \S7.6 and Appendix C, especially Lemma C.2 and Proposition C.11.
+
+\smallskip
+{\small\color{ink}AI-assisted manuscript. Independently checked by another AI worker; not peer-reviewed. No claim of publication priority.}
+\end{document}

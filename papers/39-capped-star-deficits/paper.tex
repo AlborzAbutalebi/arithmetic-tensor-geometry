@@ -1,0 +1,111 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.86in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue}
+\newtheorem{thm}{Theorem}
+\newcommand{\F}{\mathcal F_R}
+\newcommand{\G}{\mathcal G_n}
+\newcommand{\K}{\mathcal K_n}
+\title{Radial deficits of capped metric stars\\ \large Reconstruction and sharp-order uniform approximation}
+\author{}
+\date{Research note \(\cdot\) 24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+On an equal-arm metric star, asymmetric caps on a minimal-price spectral core produce a family of shared-label price curves. Each nonzero single-core curve determines all its caps up to permutation. The worst uniform error in approximating an admissible normalized deficit curve by such a core is of order \(R/n\) on an \(n\)-arm star of radius \(R\). Finitely many point-glued blocks cannot improve that order. The upper bound holds for genuine tensor spectral systems over any field. The lower bound is only for the stated core constructions.
+\end{abstract}
+
+\section{The models}
+Fix \(n\ge3\) arms of length \(R>0\) and a field. The shell at radius \(t\) contains the point at distance \(t\) on each arm. Denote by \(\delta(t)\) its scaled binary shared-label price, with wire prices equal to distances, and set
+\[
+D(t)=nt-\delta(t),\qquad h_n=n-4+4/n,\qquad f(t)=D(t)/h_n .
+\]
+The normalized profiles lie in the class \(\F\) of nondecreasing concave 1-Lipschitz functions fixing zero on \([0,R]\). Indeed prices are jointly convex under radial geodesic movement, and transport costs bound their increase by \(n\,dt\). The star energy lower bound \(4(1-1/n)t\) yields \(f(t)\le t\); concavity bounds the slopes by one.
+
+In a capped-core model, put the minimum shared-label system on the inner star with arm lengths \(s_i\in[0,R]\); attach the residual segments to their tips. By Theorems 1.1, 1.3 and 10.1 of \cite{G}, the deficit of the shell equals the length minus the maximal energy of the projected shell. Writing \(c_i=\min(t,s_i)\), this gives
+\[
+ D=\sum_i c_i - C(c),\qquad C(c)=4\max_{p_i\ge0,\ \sum_i p_i=1}\sum_i c_i p_i(1-p_i).
+ \tag{1}
+\]
+Here distinct-arm distances are \(c_i+c_j\); repetitions at the center are harmless. In the one-arm block use the segment including the origin, with deficit zero. Partitioning the arms into blocks and point-gluing such models at the origin adds their unnormalized deficits: the opposite blocks project to the root, which adds no price when already in the geodesic hull. The formulas give whole spectral systems on the star, not merely admissible tables at individual radii.
+
+Write \(\K\) for single-core normalized curves and \(\G\) for curves obtained from arbitrary finite partitions of the arms into such blocks. In particular \(\K\subseteq\G\subseteq\F\). This does not assume every spectral system is of these forms.
+
+\newpage
+\section{Water level and recognition}
+\begin{thm}
+For a fixed \(n,R\), every nonzero curve in \(\K\) uniquely determines its unordered cap lengths. Exactly the models with at most two positive cap lengths produce the zero curve.
+\end{thm}
+\begin{proof}
+With at most two positive caps the projected tree is a segment and its length equals its energy (two endpoint masses \(1/2\)). Otherwise, let \(j\ge3\) be their number. For \(t>0\) let \(\tau\in(0,t)\) be the unique solution of
+\[
+ \sum_{c_i>0}(1-\tau/c_i)_+=2.
+ \tag{2}
+\]
+The left side decreases continuously from \(j\) to zero at \(\max_i c_i\). The maximizing masses in (1) are \(p_i=(1-\tau/c_i)_+/2\) on positive caps and zero otherwise: the derivatives \(4c_i(1-2p_i)\) have common value \(4\tau\) on the active arms and are no greater on unused arms. Concavity proves maximality. With \(k=\#\{i:c_i>\tau\}\ge3\), summing (2) gives
+\[
+ D=\sum_i c_i(1-2p_i)^2=\sum_{c_i\le\tau}c_i+(k-2)\tau .
+ \tag{3}
+\]
+In particular \(D(t)>0\). Until the smallest positive cap is reached, \(D(t)=h_jt\). Thus its initial slope identifies \(j\), since \(j\mapsto h_j\) increases strictly for \(j\ge3\).
+
+Outside cap times, the derivative is
+\[
+ D'(t)=m(t)\big(\tau(t)/t\big)^2,\qquad m(t)=\#\{i:s_i>t\}.
+ \tag{4}
+\]
+Indeed (1) is the minimum of \(\sum_i c_i(1-2p_i)^2\) over the simplex; the unique minimizing masses are continuous, and evaluation at the two nearby minimizers squeezes each directional derivative to its partial derivative with masses fixed. Uncapped arms have \(c_i=t>\tau\), giving (4). Equation (2) also gives a continuous \(\tau(t)\). Thus active-set changes cause no distinct slope jumps; positive interior caps cause strictly negative jumps of size equal to their multiplicity times \((\tau/t)^2\). At a jump the fraction \(1-D'_+/D'_-\) is precisely the proportion of the formerly uncapped arms that stop. Starting with \(m=j\), this finds multiplicities successively. All positive arms left at \(R\) have cap \(R\); the remaining \(n-j\) caps are zero.
+\end{proof}
+
+\section{Uniform upper bound by four long arms}
+\begin{thm}
+Each \(f\in\F\) admits a single capped core with
+\[
+ \left\|f-D/h_n\right\|_\infty\le R/h_n .
+\]
+\end{thm}
+\begin{proof}
+First, \(f(t)=\mathbb E\min(t,S)\) for a probability law on \([0,R]\): use \(f'_+(t)\) as the survival probability \(\Pr(S>t)\), placing unused mass at zero and the terminal mass at \(R\). This representation integrates the right derivative, which belongs to \([0,1]\) and is nonincreasing.
+
+For \(n\ge5\) take four caps \(R\) and \(N=n-4\) further caps \(s_i=q((i-1)/N)\), \(1\le i\le N\), for the nondecreasing quantile function of \(S\), extended by \(q(0)=0\) and \(q(1)=R\). Left rectangle quadrature of the monotone function \(\min(t,q(u))\) implies
+\[
+0\le E=Nf(t)-\sum_{i=1}^N\min(t,s_i)\le t .
+\]
+With four full arms, assigning masses \(1/4\) there gives \(C(c)\ge3t\). Conversely \(c_i\le t\) and \(\sum p_i^2\ge 1/n\) give \(C(c)\le4(1-1/n)t\). Therefore
+\[
+D-h_nf=-E+4t-C(c)-4 f(t)/n
+\]
+differs from zero by at most \(t\): the last three terms together lie in \([0,t]\). For \(n=4\) use four full arms, yielding \(D/h_n=t\); for \(n=3\) use zero caps. Both meet the advertised bound.
+\end{proof}
+
+\section{Lower bound for any number of point-glued blocks}
+\begin{thm}
+Let \(c_*=(9-\sqrt{73})/24>0\). Then
+\[
+\frac{c_*R}{h_n}
+\ \le\ \sup_{f\in\F}\inf_{g\in\G}\|f-g\|_\infty
+\ \le\ \sup_{f\in\F}\inf_{g\in\K}\|f-g\|_\infty
+\ \le\ \frac R{h_n}.
+\]
+\end{thm}
+\begin{proof}
+Each nonzero block obeys \(D'\le 3(D/t)^2\) almost everywhere: all \(m\) currently uncapped arms are among the \(k\) active ones, and (3)--(4) bound the coefficient by \(k/(k-2)^2\le3\). The zero block also satisfies this inequality. Summing over blocks preserves it since their deficits are nonnegative. Hence any nonzero block sum obeys
+\[
+1/D(t_1)-1/D(t_2)\le 3(1/t_1-1/t_2),\qquad 0<t_1<t_2\le R
+\tag{5}
+\]
+by integration. The polynomial form \(D_2-D_1\le3(1/t_1-1/t_2)D_1D_2\) covers the zero model and limits as well.
+
+Compare with the raw target \(t/6\), whose normalized curve is in \(\F\) since \(h_n\ge1/3\). If the raw errors at \(R/2\) and \(R\) are at most \(\epsilon R\), with \(0\le\epsilon<c_*\), (5) implies
+\[
+(1/12+\epsilon)^{-1}-(1/6-\epsilon)^{-1}\le3 .
+\]
+This is impossible: \(1-54\epsilon+72\epsilon^2>0\) up to the first positive root \(c_*\). The zero profile also fails this approximation. Dividing by \(h_n\) and invoking Theorem 2 gives the result.
+\end{proof}
+For a strictly interior two-shell example, raw deficits \((R/10,R/6)\) at \((R/2,R)\) have consecutive slopes \(1/5>2/15>0\), both strictly below \(h_n\). Yet their reciprocal difference is \(4/R\), violating (5). Nonrealizability here means nonrealizability by point-glued capped blocks only. Whether other spectral systems realize those data is not decided. The constants above bound, rather than identify, the optimal minimax constant.
+
+\begin{thebibliography}{9}
+\bibitem{G} M. Grenfell, \emph{Shared-label prices in the asymptotic spectrum of tensors: Tree minima, point gluing and the four-site boundary}, \href{https://hexagonmath.org/pdf/2612.03435v2}{hexagon:2612.03435v2} (2026), Thms.\ 1.1, 1.3, 10.1 and Eq.\ (1.4).
+\end{thebibliography}
+\noindent\small AI-assisted mathematical note. Internally checked; not peer reviewed. No publication-priority claim.
+\end{document}

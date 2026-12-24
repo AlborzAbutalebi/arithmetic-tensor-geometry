@@ -1,0 +1,85 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm,top=20mm,bottom=23mm]{geometry}
+\usepackage{amsmath,amssymb,microtype,xcolor,hyperref,fancyhdr}
+\definecolor{ink}{HTML}{153B4B}\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\textsf{ARITHMETIC TENSOR GEOMETRY}}\rhead{\small\textsf{RESEARCH NOTE}}\cfoot{\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\setlength{\headheight}{13pt}
+\newcommand{\rk}{\operatorname{rank}}\newcommand{\Q}{\mathbb Q}
+\newcommand{\sect}[1]{\medskip{\large\bfseries\color{ink}#1}\par}
+\begin{document}
+\emergencystretch=2.2em
+{\small\textsf{RESTRICTED EXTRACTION \quad / \quad 24 DECEMBER 2026}}\\[8pt]
+{\LARGE\bfseries Collective filtering is necessary\\for full-rate paired extraction}\\[4pt]
+{\small Mathematical supplement. AI-derived and independently AI-checked; priority and external review not established.}
+
+\sect{1.\quad Result and model}
+Let $\kappa\in\Q\setminus\{0,1\}$ and write
+\[
+ T_{\kappa,b}=\sum_{x,y\in\{0,1\}^b}\kappa^{x\cdot y}e_x\otimes e_x\otimes e_y\otimes e_y,\qquad
+ X_{M,L}=\sum_{0\le i<M,\,0\le h<L}e_i\otimes e_i\otimes e_h\otimes e_h.
+\]
+The dot product is integer-valued. Complementing the bits in each leg gives the zero-bit convention of Eto [1]. Set $N=2^n$, $b\mid n$, $m=n/b$, $d=2^b$. Suppose an exact $J$-branch extraction over $\Q$ has the form
+\[
+ X_{M,L}=\sum_{j=1}^J(U_{j1}\otimes U_{j2}\otimes U_{j3}\otimes U_{j4})T_{\kappa,n}.
+\]
+The first two filters map $\Q^N\to\Q^M$, the other two $\Q^N\to\Q^L$. To measure their block complexity, fix the same binary coordinates and partition into $m$ blocks of $b$ bits on every leg. For an output of dimension $D$, encode $e_i$ as the $n$-bit index $i$ for $i<N$, and discard $i\ge N$. This truncates or zero-pads the output rows, producing square filters $\bar U_{jt}$. Let $R_b$ denote tensor rank in $\bigotimes_{h=1}^m\mathrm{End}(\Q^d)$, i.e.\ the least number of block-product summands, with $R_b(0)=0$. It is \emph{not} ordinary matrix rank. Set
+$k=\min(n,\lfloor\log_2 M\rfloor)$ and $\ell=\min(n,\lfloor\log_2 L\rfloor)$.
+
+\textbf{Theorem.} In this encoding,
+\[
+ \boxed{\quad\sum_{j=1}^J\prod_{t=1}^4 R_b(\bar U_{jt})
+       \ \ge\ 2^{k+\ell-2n}\,\gamma_b^{\,n/b}.\quad} \tag{1}
+\]
+One may also use algebraic border ranks in (1). If $\kappa\ne-1$, choose $\gamma_1=8/7$ and, for any $b$, one may use $\gamma_b=3/(3-p_b)$, where
+$p_b=\Pr(\sum_{h=1}^b Z_h=1)$, for independent increments with masses $(1/8,3/4,1/8)$ at $-1,0,1$. If $\kappa=-1$, choose $\gamma_1=4/3$ and one may use the general-block formula with $p_b=(1-2^{-b})/2$.
+
+\textbf{What this rules out.} For fixed $b$, subexponential $J$, and all encoded filters blockwise products, the asymptotic rate is at most
+$2-b^{-1}\log_2\gamma_b$. For individual-copy product filters this is $\log_2(7/2)\simeq1.80735$ at $\kappa=2$ and $\log_2 3\simeq1.58496$ at $\kappa=-1$. Arbitrary collective filters are allowed in Eto's original question. Equation (1) does \emph{not} give $r(\kappa)<2$ for that question.
+
+\newpage\sect{2.\quad Two linear rank witnesses}
+Flatten a four-leg block tensor in the ordering $13\mid24$, writing its $d^2\times d^2$ matrix as $A$. The source flattens to $\operatorname{diag}(\kappa^{x\cdot y})_{x,y}$ and $X_{d,d}$ to $I$. A four-leg image flattens to $PAQ^{\mathsf T}$ with $P=g_1\otimes g_3,\ Q=g_2\otimes g_4$.
+
+\textbf{Sharper witness at $b=1$.} Put $\epsilon=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$, $H=\epsilon\otimes\epsilon$, $A^\sharp=HA^{\mathsf T}H$, and $I=I_4$. Use the $32$-dimensional linear pencil
+\[
+ {\cal L}(A)=\begin{pmatrix}
+ A\otimes I&I\otimes A\\ -\kappa I\otimes A^\sharp&-A^\sharp\otimes I
+ \end{pmatrix}.
+\]
+If $A$ is invertible, the upper row determines $x=-(A^{-1}\otimes A)y$ in its kernel. Substituting below and multiplying by $A\otimes I$ shows that the nullity equals that of
+$\kappa I\otimes(A^\sharp A)-(AA^\sharp)\otimes I$.
+At the source, both products equal $\operatorname{diag}(\kappa,1,1,\kappa)$. The eigenvalue condition $\kappa\lambda_j=\lambda_i$ gives four zero eigenvalues for $\kappa\ne-1$ and eight at $-1$. At $A=I$ none vanish.
+
+For invertible local factors put $p=\det(g_1)\det(g_3)$ and $q=\det(g_2)\det(g_4)$. Then $P^{\mathsf T}HP=pH$ and $Q^{\mathsf T}HQ=qH$, since $g^{\mathsf T}\epsilon g=(\det g)\epsilon$. Using also $H^2=I$ gives
+$(PAQ^{\mathsf T})^\sharp=pq Q^{-\mathsf T} A^\sharp P^{-1}$. Thus each product in the nullity test is independently conjugated and scaled by the same $pq$. Rank is therefore 28 (respectively 24) on the invertible source orbit; the upper bounds extend to singular maps by polynomial vanishing of minors. The target has rank 32.
+
+\textbf{Witness at any block size.} Let $S_L$ swap the two first-leg indices on two row replicas while fixing the third-leg indices. Let $S_R$ analogously swap the second-leg indices on the two column replicas. Their matrices agree in the chosen coordinates. Define
+\[
+ B(A)=A\otimes A-\kappa S_L(A\otimes A)S_R .
+\]
+Both swaps commute with the corresponding doubled local actions, so $B(PAQ^{\mathsf T})=P^{\otimes2}B(A)(Q^{\mathsf T})^{\otimes2}$. At the target $B(I)=(1-\kappa)I$. At the source $B$ is diagonal: its entries vanish when $\kappa^{(x-x')\cdot(y-y')}=\kappa$. For $\kappa\ne-1$ this means integer equality to one; for $-1$ it means an odd difference. Uniform independent bits give the increment law on page 1. In the second case $\mathbb E(-1)^{Z_h}=1/2$, giving the stated parity probability. The nullity is $p_b d^4$.
+
+To linearize, set $s=d^4$, $V=A\otimes I_{d^2},\ W=I_{d^2}\otimes A,\ a=A_{00,00}$ and use
+\[
+ {\cal P}(A)=\begin{pmatrix}0&V&-\kappa S_L V\\ W&aI_s&0\\WS_R&0&aI_s\end{pmatrix}.
+\]
+For $a\ne0$ its Schur complement is $-B(A)/a$: hence its rank is $2s+\rk B(A)$. At the target it has rank $3s$; at four-leg images of the source it is at most $(3-p_b)s$. Indeed invertible factors with $a\ne0$ form a nonempty dense open subset of the affine parameter space (identity is a witness), so the requisite minors vanish identically, also when $a=0$ or a factor is singular.
+
+\newpage\sect{3.\quad Tensor powers, encoding and consequences}
+Choose the sharper pencil if $b=1$, the block pencil otherwise, and let $D_*,S_*$ be the target rank and source-orbit upper bound. Their ratio is $\gamma_b$. The tensor power of the \emph{linear map} defining the pencil acts on the space of $m$ blocks after regrouping indices. On a pure block product it is the Kronecker product of the $m$ pencil values, so ranks multiply. On a sum of products its rank is subadditive. Expanding all four filters in each branch therefore bounds the pencil rank of a full-square output by $S_*^m\sum_j\prod_tR_b(\bar U_{jt})$; the full target $X_{N,N}$ has rank $D_*^m$. This proves (1) for that target. For border ranks the same bound holds on the product of the relevant secant closures: the larger minors after the polynomial contraction vanish on the dense rank-bounded parameter sets and hence on their closures. The approximating maps need not themselves give the target.
+
+For a rectangle, first outer-project each of the first two encoded output legs onto binary indices with the high $n-k$ bits zero; do the same with $n-\ell$ high bits on the last pair. These projections are products over bits, including when a boundary crosses a block. The surviving target has precisely $2^k$ and $2^\ell$ free paired indices. For each high-bit word on the first pair, translate both indices by that word using bit flips; independently translate the second pair. These are block-product maps too, so postcomposition does not increase $R_b$ or its border version. The $2^{2n-k-\ell}$ translated pieces sum exactly to $X_{N,N}$: each target basis term occurs once. The full-square bound now yields (1).
+
+Singleton flattenings of the two target pairs have ranks $M,L$ respectively, versus at most $N$ in each branch. Thus $M,L\le JN$, and
+$\log_2 M-k,\log_2 L-\ell\le \log_2 J+1$. When all encoded filters are blockwise products, (1) consequently gives
+\[
+ \frac{\log_2(ML)}n\le 2-\frac{\log_2\gamma_b}{b}+
+ \frac{3\log_2J+2}{n}.
+\]
+In contrast, if $J=2^{o(n)}$ and $\log_2(ML)=2n-o(n)$ for fixed $b$, (1) implies at least one filter has $R_b\ge 2^{(\log_2\gamma_b/(4b)-o(1))n}$.
+
+For a \emph{full square} with block-product filters, even variable $b\mid n$ satisfies $J\ge\gamma_b^{n/b}$. The span-one local central limit theorem with $\operatorname{Var} Z_h=1/4$ gives $p_b\sim\sqrt{2/(\pi b)}$ for $\kappa\ne-1$. Therefore polynomial $J$ requires $b=\Omega((n/\log n)^{2/3})$; for $-1$, $p_b$ is bounded away from zero, giving $b=\Omega(n/\log n)$. This last variable-block conclusion is not asserted for general near-full rectangles.
+
+{\small\textbf{Exact checks.} Direct rational matrix ranks at $\kappa=2,-1,-3$ for the single-copy witness give source/target $28/32$, $24/32$, $28/32$. A separately transformed source gave the same ranks. Direct enumeration at $b=1,2,3,4$ gives difference-one nullities $2,48,888,14976$ out of $16^b$, and odd-difference nullities $4,96,1792,30720$. These are consistency checks, not proofs or formal mechanization.
+
+\textbf{Sources and scope.} [1] T. Eto, \href{https://arxiv.org/html/2612.39031v1\#S7.SS6}{The Integers We Thought We Knew}, \S7.6 and App.~C (arXiv:2612.39031v1), defines the unrestricted question. [2] J.-G. Luque and J.-Y. Thibon, \href{https://arxiv.org/abs/quant-ph/0212069}{The polynomial invariants of four qubits}, provides background on the single-copy action. [3] K. Efremenko, A. Garg, R. Oliveira and A. Wigderson, \href{https://arxiv.org/abs/1710.09502}{Barriers for rank methods in arithmetic complexity}, gives the general linear rank-method context. These methods are not claimed as new. No matching precise restricted bound was located in this limited screen; that is not a priority claim.}
+\end{document}

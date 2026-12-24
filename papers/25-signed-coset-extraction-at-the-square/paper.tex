@@ -1,0 +1,91 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[margin=.92in]{geometry}\usepackage[colorlinks=true,urlcolor=blue!55!black,linkcolor=blue!40!black]{hyperref}
+\newcommand{\F}{\mathbb F_2}\newcommand{\Q}{\mathbb Q}\newcommand{\G}{\mathcal G}
+\newtheorem{thm}{Theorem}\newtheorem{lem}[thm]{Lemma}
+\newcommand{\hdr}[1]{\noindent{\small\color{gray} ARITHMETIC TENSOR GEOMETRY \quad / \quad RESEARCH NOTE}\par\vspace{4pt}\section*{#1}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\begin{document}
+{\small\color{gray} ARITHMETIC TENSOR GEOMETRY \quad / \quad RESEARCH NOTE}\par\vspace{7pt}
+{\LARGE\bfseries Signed coset extraction at the square}\par
+{\large A two-sided rate gap from Laurent interpolation}\par
+{\small 24 December 2026 \quad $\cdot$ \quad AI-assisted draft; not peer-reviewed}\par
+\medskip
+\textbf{Summary.} Two binary wires are coupled by a scalar $\kappa$. To separate them, merge input labels in affine bins on each wire and weight individual labels however one likes, including with signs. Even exponentially large bins cannot extract two bits per copy if subexponentially many parallel branches share the same bin labels. We prove
+\[
+ \log_2 3 \ \leq\ r_{\rm coset}(\kappa)\
+ \leq\ \frac{4}{\,2+\log_2(4/3)\,}=1.656289\ldots
+ \qquad(\kappa\in\Q\setminus\{0,1,-1\}).
+\]
+The lower endpoint is exact if one wire's bins are singletons. These are restrictions on a \emph{class of maps}, not on all maps defining the extraction rate.
+
+\section*{1. The model}
+Put $V=\F^n$. Write $u\oplus v$ for binary addition and $u\cdot v=\sum_i u_iv_i$ for an \emph{integer} dot product. Flipping the binary labels on both wires moves the exceptional entry of Eto's coefficient matrix to $(1,1)$, giving the $n$-copy weight $K(u,v)=\kappa^{u\cdot v}$. The four-leg input has paired wire labels $(u,u,v,v)$; the target has coefficient one on all pairs of selected output labels.
+
+Fix subspaces $A,B\leq V$, row bins $S\subseteq V/A$, column bins $D\subseteq V/B$, and $J\geq1$. A signed fixed-coset extraction consists of rational functions $\alpha_j,\beta_j:V\to\Q$ (weights, not necessarily nonnegative), satisfying for $s\in S,t\in D$
+\begin{equation}\label{bins}
+ \sum_{j=1}^{J}\sum_{u\in s,\;v\in t}\alpha_j(u)\beta_j(v)\kappa^{u\cdot v}=1.
+\end{equation}
+Weights can vanish. A common renaming of output labels changes nothing. The maps on each paired wire send an input label to a scalar times its bin, or zero. Their two scalars combine in a single weight; a size-$J$ four-party diagonal tensor sums the branches. Thus \eqref{bins} is exactly this bin model. It does not cover arbitrary linear maps, nonlinear partitions, or independent bin labels across branches.
+
+Let $r_{\rm coset}$ be the supremal limiting upper exponent $n^{-1}\log_2(|S||D|)$ for such extractions with $\log_2 J=o(n)$. Repetition by tensor product allows the usual asymptotic-rate convention as in Eto, \S7.6 and App.~C.4. No priority claim is made.
+
+\newpage
+\hdr{2. Interpolation for complete quotients}
+Suppose first $S=V/A$, $D=V/B$. Put $M=|V/A|=2^m$, $L=|V/B|$, and $c=\log_2(4/3)$. The finite inequalities are
+\begin{equation}\label{finite}
+ ML\leq J\,4^n M^{-c},\qquad ML\leq J\,4^n L^{-c}.
+\end{equation}
+In fact, choose $I\subset[n]$ of size $m$ such that the coordinate unit vectors there give a basis of $V/A$. The vectors $x$ supported on $I$ represent the row bins uniquely. Let $\chi$ range over the $L$ sign characters of $V$ trivial on $B$; write $\chi_i=\chi(e_i)$ and $\chi(y)=\prod_i\chi_i^{y_i}$. Regard $\chi$ as a vector of signs when multiplying coordinates.
+
+For $a\in A$, set $\sigma_{a,i}=1-2a_i$, and introduce Laurent polynomials (one for each pair $j,a$)
+\[
+ P_{j,a}(z)=\sum_{y\in V}\beta_j(y)\,\kappa^{a\cdot y}
+                    \prod_i z_i^{\sigma_{a,i}y_i}.
+\]
+Write $\kappa^x=(\kappa^{x_1},\ldots,\kappa^{x_n})$. Fourier summation of \eqref{bins} over the column bins gives
+\begin{equation}\label{moment}
+ \sum_{j,a}\alpha_j(x\oplus a)\,P_{j,a}(\chi\kappa^x)
+        = L\,{\bf 1}_{\chi=1}.
+\end{equation}
+Indeed $(x\oplus a)_i=a_i+\sigma_{a,i}x_i$, and each sign is its own inverse. This identity uses arbitrary weights on the two sides independently.
+
+For each $(x,\chi)$ define
+\[
+ H_{x,\chi}(z)=\prod_{i\in I}(z_i-\chi_i\kappa^{1-x_i}),\qquad
+ Q^{x,\chi}_{j,a}(z)=H_{x,\chi}(z)P_{j,a}(\chi z).
+\]
+These $ML$ \emph{vectors} of Laurent polynomials are independent. Test them by the $ML$ linear functionals
+\[
+ E_{x',\chi'}(Q)=\sum_{j,a}\alpha_j(x'\oplus a)Q_{j,a}(\chi'\kappa^{x'}).
+\]
+By \eqref{moment} the evaluation is $L H_{x,\chi}(\chi'\kappa^{x'})$ if $\chi'=\chi$, and zero otherwise. When the characters agree, the product kills every $x'\ne x$ since these two pivot-supported vectors differ on $I$. At $x'=x$ every factor is nonzero as $\kappa\ne1$. The evaluation matrix is diagonal and nonsingular.
+
+On a pivot, component $(j,a)$ has at most three powers of $z_i$: $\{0,1,2\}$ or $\{-1,0,1\}$. Off the pivot set it has at most two. Therefore the ambient vector space has dimension at most $J|A|3^m2^{n-m}=J\,4^n M^{-c}$. This proves the first inequality in \eqref{finite}; interchanging wires proves the second.
+
+\newpage
+\hdr{3. Missing bins and the one-sided limit}
+\textbf{Coarsening.} Let $S$ be nonempty in a finite binary vector space $G$. There is a subspace $U\leq G$ such that $S+U=G$ and
+\begin{equation}\label{cover}
+ |G/U|\geq\frac{|S|}{2(1+\ln |G|)}.
+\end{equation}
+Start with the uncovered set $R=G\setminus S$. Averaging over translates gives a shift $v$ with $|R\cap(R+v)|\leq|R|^2/|G|$. After adjoining $t$ such shifts the uncovered proportion is at most $(1-|S|/|G|)^{2^t}$. Taking $t=\lceil\log_2((|G|/|S|)(1+\ln|G|))\rceil$ makes the uncovered count less than one. Their span $U$ has size at most $2^t$. This proves \eqref{cover}.
+
+Apply this to $S\subset V/A$ and $D\subset V/B$ independently. In each coarser bin, retain exactly one old selected bin and zero the weights from all other bins. This makes both coarser quotients complete \emph{without adding undesired coefficients}: every surviving pair of original bins still has coefficient one. Denoting their sizes by $M,L$,
+\[
+ M L\geq\frac{|S||D|}{4(1+n\ln 2)^2}.
+\]
+Multiplying \eqref{finite} and taking logarithms yields $(2+c)\log_2(ML)\leq 4n+2\log_2 J$. The polynomial loss in coarsening disappears in the normalized limit. This proves the claimed two-sided upper bound.
+
+\textbf{Singleton rows.} Assume $A=0$ but allow arbitrary selected rows $S\subset V$. Coarsen only the columns as above. Use all coordinates in $H$ and test only the selected rows. The proof of independence still applies, but there is only one $a$ and at most $3^n$ monomials per branch. Therefore
+\[
+ |S||D|\leq 2(1+n\ln2)\,J\,3^n.
+\]
+If the chosen columns form a full quotient the polynomial factor can be omitted. This bound is sharp in exponential rate already with one branch.
+
+\textbf{Construction.} Take $\ell=\lfloor2n/3\rfloor$, $w=n-\ell$, and an $\ell$-by-$n$ binary matrix $H$ with independent uniform entries for the moment. Call a weight-$w$ row $x$ good if its $\ell$ zero positions index an invertible $\ell$-by-$\ell$ submatrix. Each such row is good with probability $\prod_{k=1}^{\ell}(1-2^{-k})$, bounded away from zero uniformly in $\ell$. Thus there is an $H$ with at least a fixed positive fraction of $\binom{n}{w}$ good rows; it has full row rank. Take those rows, $B=\ker H$, all $2^\ell$ bins, one branch, and $\beta=1$.
+
+For a nontrivial character $\chi$ of the syndrome quotient, at least one zero position of each good $x$ carries sign $-1$. Thus the product $\sum_y\chi(y)\kappa^{x\cdot y}=\prod_i(1+\chi_i\kappa^{x_i})$ vanishes. At the trivial character the sum is $2^\ell(1+\kappa)^w$. Fourier inversion gives the same nonzero bin sum $(1+\kappa)^w$ in every bin. Scaling each row by its reciprocal produces \eqref{bins}. Finally $\ell/n+n^{-1}\log_2\binom{n}{w}\to 2/3+h_2(1/3)=\log_2 3$, where $h_2$ denotes binary entropy.
+
+{\small\textbf{Source.} T. Eto, \href{https://arxiv.org/html/2612.39031v1#S7.SS6}{\emph{The Integers We Thought We Knew}}, arXiv:2612.39031v1 (2026), \S7.6, App.~C.4. The source poses the unrestricted rate problem; it does not establish the bounds proved here. The remaining gap in the two-sided bin model is about $0.07133$ bits per copy.}
+\end{document}

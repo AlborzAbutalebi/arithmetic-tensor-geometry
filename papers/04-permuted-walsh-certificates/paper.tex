@@ -1,0 +1,115 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm,top=24mm,bottom=24mm]{geometry}
+\usepackage[T1]{fontenc}\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[colorlinks=true,urlcolor=blue!45!black,linkcolor=black]{hyperref}
+\usepackage{xcolor,fancyhdr}
+\pagestyle{fancy}\fancyhf{}\lhead{\footnotesize ARITHMETIC TENSOR GEOMETRY}\rhead{\footnotesize RESEARCH NOTE}\cfoot{\thepage}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathbb F_2}\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}
+\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\Span}{\operatorname{span}}
+\DeclareMathOperator{\aff}{aff}
+\setlength{\parindent}{1.2em}\setlength{\parskip}{2pt}
+\begin{document}
+{\small\textsc{Draft for mathematical review \hfill 24 December 2026}}\par\vspace{12pt}
+{\LARGE\bfseries Permuted Walsh certificates for the square tensor}\par\vspace{8pt}
+{\large An exact one-sided copy count and a general polynomial obstruction}\par\vspace{13pt}
+\noindent\textbf{Abstract.} For the coefficient $\kappa=-1$, we study the number of permuted diagonal summands required to copy the arithmetic square tensor modulo $2^m$, with zero real error. On $n$-bit words we find an exact minimum of $\min(2^m-1,2^n)$ when the column permutations are affine and each effective column weight is a multiple of a Walsh character. In particular, relabelling can improve exponentially on the exact diagonal count. With arbitrary permutations and unrestricted dyadic weights on both sides, we prove a lower bound $\Omega_c(\sqrt{n/\log(n+2)})$ at linear precision $m\sim cn$, $c>0$. The latter bound is polynomial, not exponential.
+
+\section{What a certificate requires}
+Set $F=\F^n$, $N=2^n$ and $\chi_t(y)=(-1)^{t\cdot y}$, where $n,m$ are positive integers. On the paired support $(x,x,y,y)$ the target $X_2^{\otimes n}$ has value $1$. The source $T_{-1}^{\otimes n}$ has value $\chi_x(y)$ there after fixed basis exchanges. Both vanish off that support. A permuted diagonal leg map sends a basis vector to a dyadic multiple, possibly zero, of a permuted basis vector. The height restriction in a certificate is immaterial for the lower bounds; all constructions below use coefficients in $\{0,\pm1\}$.
+
+Restricting a sum of $J$ such images to the target support gives a necessary condition
+\begin{equation}\label{eq:cert}
+ \sum_{j=1}^J a_j(x)b_j(y) H_j(x,y)-1\in 2^m\Z_2,\qquad
+ H_j(x,y)=(-1)^{f_j(x)\cdot g_j(y)} ,
+\end{equation}
+for every $x,y$. Here $f_j,g_j:F\to F$ are bijections and $a_j,b_j$ are dyadic weights. Indeed, at the two legs indexed by $x$, the inverse permutations must agree on $x$ or the contribution is zero. Their agreement indicator and the two leg weights are incorporated into $a_j$; the argument for $b_j$ is identical. Each $H_j$ is a row and column permutation of the Walsh matrix. Conversely, to realize a construction satisfying \eqref{eq:cert}, use equal permutations on the two legs of each pair and place each scalar weight on just one leg of that pair. This introduces no off-support errors. For dyadics the congruence has its usual integer-error meaning: $\Z[1/2]\cap 2^m\Z_2=2^m\Z$.
+
+Eto's Remark~C.16 gives $\sum_{k<m}\binom{n}{k}$ for diagonal maps at $\kappa=-1$ and notes that the lower bound with relabelling is open \cite{eto}. We distinguish preservation of that exact formula from existence of \emph{some} positive exponential lower bound at linear precision. Only the first is ruled out here.
+
+\newpage
+\section{Exact cost with character weights on one side}
+In the one-sided model, the $f_j$ and $a_j$ remain arbitrary, but $g_j(y)=A_jy+c_j$ with $A_j$ invertible over $\F$, and $b_j(y)=\beta_j\chi_{t_j}(y)$ with $\beta_j$ dyadic. This requirement is on the \emph{effective} column weights, after any agreement masks. A common bijective change of column coordinates is harmless if applied to both $g_j$ and $b_j$.
+
+\begin{theorem}\label{thm:exact}
+The minimum in the one-sided model is $\min(2^m-1,N)$.
+\end{theorem}
+\begin{proof}
+For fixed $x$, summand $j$ is a scalar times $\chi_{h_j(x)}(y)$ with $h_j(x)=A_j^{\mathsf T}f_j(x)+t_j$, a bijective function of $x$. If $J<N$, there is a row $x$ for which all frequencies are nonzero, since each $h_j$ vanishes at only one row. Let $K$ be their set, with $|K|\le J$.
+
+The following elimination is the binary blocking-set bound of Bose and Burton \cite{bb}; we include the proof. Suppose also $J<2^m-1$. We claim that some subspace $U$ of the frequency space with codimension $r<m$ avoids $K$. If $m>n$ take $U=0$. Otherwise start with the full frequency space. For a nonempty remaining set of $s$ frequencies in a subspace of dimension $e\ge1$, the average over its hyperplanes is $s(2^{e-1}-1)/(2^e-1)<s/2$. Hence some hyperplane retains at most $\lfloor(s-1)/2\rfloor$. Since $s$ initially is at most $2^m-2$, the first step leaves at most $2^{m-1}-2$ if $m\ge2$. Repetition ends by step $m-1$; when $m=1$ the set was already empty. Summing the fixed row in \eqref{eq:cert} over $U^\perp$ now kills every nonconstant character in $K$ exactly. The target contributes $2^r$, which is not divisible by $2^m$. This contradiction proves the lower bound.
+
+For $m\le n$, identify $F$ with $\mathbb F_{2^n}$ as binary vector spaces and take an $m$-dimensional subspace $W$ of this field. For $w\ne0$ the bilinear character $H_w(x,y)=(-1)^{\Tr(wxy)}$ is a relabelled Walsh matrix, by nondegeneracy of the field trace pairing. Its row map can be chosen linear and its column map the identity. Summing over $w$ first gives
+\[
+ -\sum_{w\in W\setminus\{0\}}H_w(x,y)
+   =1-\sum_{w\in W}(-1)^{\Tr(wxy)}\in\{1,\,1-2^m\}.
+\]
+This uses $2^m-1$ valid summands. For $m>n$, use one summand for each row $x_0$, gated by $a(x)=\mathbf1_{\{x=x_0\}}$, with a row bijection sending $x_0$ to zero and $b\equiv1$, $g=\mathrm{id}$. The resulting sum equals the target exactly.
+\end{proof}
+
+\noindent\textbf{Example and scope.} Modulo $4$, three copies suffice for every $n\ge2$; the diagonal count is $1+n$. For even $n$ and $m=n/2$, the one-sided count is $2^{n/2}-1$, versus $(2^n-\binom{n}{n/2})/2$ without permutations. The construction also gives an upper bound in the unrestricted class, not a matching unrestricted lower bound.
+
+\newpage
+\section{Arbitrary permutations and arbitrary weights}
+The next argument uses the bound $\|H_j\|_{2\to2}=\sqrt N$. Row and column weights, including zeros, are unrestricted. Logarithms in the proof are base two.
+
+\begin{theorem}\label{thm:general}
+Suppose \eqref{eq:cert} holds, with $J\ge1$, and put
+\[
+ d=J+1,\qquad L=J\cdot J^{J/2},\qquad k=\lceil8d(1+L)\rceil .
+\]
+If $m>(d/2)\log_2 d$, then
+\[
+ 2^n\le 2(1+k2^J)^d(4JL/3)^2 .
+\]
+In particular, if $m\sim cn$ for fixed $c>0$, then $J=\Omega_c(\sqrt{n/\log(n+2)})$.
+\end{theorem}
+
+\begin{lemma}\label{lem:span}
+Given a finite list of vectors in $\Q_2^d$, its $\Z_2$-span is generated by at most $d$ members of the list. If $Z_1,\ldots,Z_{k+1}$ are iid from a finite set of vectors, then
+\[
+ \Pr[Z_{k+1}\notin\Span_{\Z_2}(Z_1,\ldots,Z_k)]\le d/(k+1).
+\]
+\end{lemma}
+\begin{proof}
+The generated module is finitely generated, torsion-free and of rank at most $d$ over the discrete valuation ring $\Z_2$, hence free of rank at most $d$. Select list members whose reductions form a basis modulo twice this module; they generate it by Nakayama's lemma. A position whose removal changes the span belongs to every generating sublist, so there are at most $d$ such positions. Exchangeability proves the probability bound, including for samples with repetitions.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:general}]
+For each $x,y$ let $z(x,y)=(a_j(x)H_j(x,y))_{j\le J}\oplus(-1)$ in $\Q_2^d$, and set $w_y=(b_1(y),\ldots,b_J(y),1)$. By \eqref{eq:cert}, $w_y\cdot z(x,y)\in2^m\Z_2$. Choose $k$ iid uniform rows $X_i$ and, for each column $y$, form
+\[
+ M_y=\Span_{\Z_2}\{z(X_i,y):1\le i\le k\}.
+\]
+An entry $(x,y)$ is missed if $z(x,y)\notin M_y$. Applying Lemma~\ref{lem:span} for each fixed $y$ and averaging, some fixed sample has total miss fraction at most $d/(k+1)\le1/[8(1+L)]$. Fix it. Across all columns there are at most $k2^J$ possible signed sampled vectors, and each $M_y$ has at most $d$ generators from this list. There are therefore at most $D=(1+k2^J)^d$ different modules, counting padded lists of generators.
+
+Partition the columns by their module. At least half the columns lie in classes having mean miss fraction at most $1/[4(1+L)]$, by Markov's inequality applied with column multiplicities. Fix one such class $B$ with $|B|\ge N/(2D)$; let its common module be $M$.
+
+\newpage
+For each row $x$, consider the sign set
+\[
+ S_x=\{s\in\{-1,1\}^J:(a_j(x)s_j)_{j\le J}\oplus(-1)\in M\}.
+\]
+For any $y_0\in B$ the whole module $M$ pairs with $w_{y_0}$ into $2^m\Z_2$. Thus every $s\in S_x$ satisfies $\sum_j a_j(x)b_j(y_0)s_j\equiv1\pmod{2^m\Z_2}$.
+
+We construct a real vector $\ell(x)$ with $\|\ell(x)\|_1\le L$ and $s\cdot\ell(x)=1$ for all $s\in S_x$. Take $\ell(x)=0$ if $S_x$ is empty. Otherwise, $0\notin\aff_{\Q}(S_x)$. Indeed, if it were in the affine hull, $(0,1)$ would be in the rational span of the augmented columns $(s,1)$. Take $r\le d$ independent such columns spanning $(0,1)$, and take a nonsingular $r$-row minor of their matrix. Clearing its nonzero determinant $D_0$ in Cramer's relation gives integer coefficients $c_s$ such that
+\[
+ \sum_{s\in S_x}c_s s=0,\qquad \sum_{s\in S_x}c_s=D_0,\qquad
+ 0<|D_0|\le r^{r/2}\le d^{d/2}.
+\]
+The last inequality is Hadamard's bound. Summing the congruences with these coefficients would force $D_0\in2^m\Z_2$, impossible by hypothesis. Since $0$ is outside the affine hull, the equations $s\cdot\ell=1$ are consistent: a row dependence with nonzero coefficient sum would otherwise put zero in that hull. Select independent rows and nonsingular pivot columns and set the other unknowns to zero. Cramer's rule bounds each coordinate by $J^{J/2}$, because replacing a pivot column by the all-ones column leaves a sign matrix, and the denominator is a nonzero integer. This proves the asserted norm bound.
+
+On a nonmissed entry of $F\times B$, the actual sign vector belongs to $S_x$, so $\sum_j\ell_j(x)H_j(x,y)=1$. Even on missed entries this expression is at least $-L$. Its mean is therefore at least $1-(1+L)/[4(1+L)]=3/4$. Writing $p_j=(\ell_j(x))_{x\in F}$ and using the real operator norm of each $H_j$ yields
+\[
+ \frac{|\langle p_j,H_j\mathbf1_B\rangle|}{N|B|}
+ \le \frac{\|p_j\|_2\sqrt{N}\sqrt{|B|}}{N|B|}
+ \le \frac{L}{\sqrt{|B|}}.
+\]
+Consequently $3/4\le JL/\sqrt{|B|}$. Combining with $|B|\ge N/(2D)$ gives the finite bound. Taking logarithms gives $n=O(J^2\log(J+1))$ in this case. In the complementary case $m=O(J\log(J+1))$, which at linear precision is stronger than the claimed asymptotic bound. To invert the estimates one may assume $J\le n$, since otherwise the conclusion is immediate.
+\end{proof}
+\noindent\textbf{Limit.} This argument does not decide whether arbitrary permuted diagonal restrictions require exponentially many copies at fixed positive linear precision. No claim is made for nonzero real errors, general linear leg maps, or other values of $\kappa$.
+
+\begin{thebibliography}{1}\small
+\bibitem{eto} T. Eto, \emph{The Integers We Thought We Knew: Arithmetic Tensor Geometry through the Proofs of Alp\"oge and OpenAI}, arXiv:2612.39031v1 (2026), \href{https://arxiv.org/html/2612.39031v1#A3.SS7}{Appendix C.7, Remark C.16}.
+\bibitem{bb} R. C. Bose and R. C. Burton, \emph{A characterization of flat spaces in a finite geometry and the uniqueness of the Hamming and the MacDonald codes}, J. Combinatorial Theory \textbf{1} (1966), 96--104. \href{https://doi.org/10.1016/S0021-9800(66)80007-8}{doi:10.1016/S0021-9800(66)80007-8}.
+\end{thebibliography}
+\end{document}

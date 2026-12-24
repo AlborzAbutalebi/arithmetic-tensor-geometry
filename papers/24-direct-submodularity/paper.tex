@@ -1,0 +1,173 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.93in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\D}{\Delta}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\I}{I^+}
+\newcommand{\J}{J^+}
+\newcommand{\precT}{\preccurlyeq}
+\newcommand{\bd}{\mathbf d}
+\newcommand{\dd}{\mathrm d}
+\title{\vspace{-1.2em}Intersecting submodularity by exact local maps}
+\author{AI-assisted research note}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Bryant and Tupper ask for a direct proof that spectral diversities are
+intersecting submodular. We give an elementary proof using only finite local
+linear maps, a lattice sphere, and rational interpolation. The inequality
+itself follows from the known common-label copying theorem. Here the point is
+to replace its degeneration step by a finite exact restriction at
+subpower overhead.
+\end{abstract}
+
+\section{Statement and finite reduction}
+Write $\D_U(q)=\sum_{h=1}^q\bigotimes_{i\in U}e_h$ for the diagonal on a
+nonempty finite set $U$ of sites, padded by one-dimensional factors
+elsewhere. The symbol $Y\precT X$ means $Y$ is obtained from $X$ by one
+linear map at each site. Products group factors at each common site.
+As always, $\D_U(1)$ is a product tensor; for $|U|=1$ so is $\D_U(q)$
+up to restriction equivalence.
+
+\begin{theorem}
+Let $\delta$ be a real spectral semidiversity in the sense of
+Bryant--Tupper \cite[\S4]{bt}. For finite $A,B$ with $A\cap B\ne\varnothing$,
+\[
+    \delta(A\cup B)+\delta(A\cap B)\le\delta(A)+\delta(B).
+\]
+\end{theorem}
+The only spectral facts needed are monotonicity under ordinary restriction,
+additivity of the price $P$ on tensor products, and
+$P(\D_U(q))=\delta(U)\log_2 q$. Indeed one can work on the ambient set
+$X=A\cup B$. If $\delta(X)=0$ all terms vanish. Otherwise take
+$P=\delta(X)\log_2\phi_X$ for its spectral point. The displayed price rule
+also follows by sandwiching $\D_U(q)^{\otimes n}=\D_U(q^n)$ between binary
+diagonals of lengths $2^{\lfloor n\log_2 q\rfloor}$ and
+$2^{\lceil n\log_2 q\rceil}$, using the defining rule at $q=2$.
+
+Let $\varnothing\ne I\subseteq J$, $z\notin J$, $\I=I\cup\{z\}$, and
+$\J=J\cup\{z\}$. We shall construct
+\begin{equation}\label{eq:restriction}
+ \D_{\J}(q)\otimes\D_I(q)\ \precT\ \D_J(q)\otimes\D_{\I}(L),
+ \qquad \log_2 L\le\log_2 q+O_{|I|}(\sqrt{\log q})
+\end{equation}
+for all sufficiently large $q$. Thus the seed label shared at $J$ is sent
+to $z$ while a separate $q$-label remains available on $I$.
+For $I=\{i\}$, use $L=q$: at $i$ keep the basis pair $(h,k)$ only if $h=k$,
+preserving $h$, then tensor locally with the fixed vector
+$\sum_w e_w$. This proves \eqref{eq:restriction} in that case.
+
+\newpage
+\section{An exact coincidence test}
+Let $I=\{1,\ldots,r\}$ with $r\ge2$. Put $C=\{0,\ldots,b-1\}^d$
+and $K=1+d(b-1)^2$. Some sphere about the origin has a set $S$ of at
+least $b^d/K$ points in $C$: there are at most $K$ squared norms.
+For each $h\in S$, the inner product $\ip{h}{v}$ takes at most $K$ values
+as $v$ ranges over $S$. There is therefore a slice $S_h\subseteq S$ of
+size at least $b^d/K^2$ on which this inner product is constant.
+Assume for now that $b^d/K^2\ge q$. Choose $H\subseteq S$, $|H|=q$,
+and, for every $h\in H$, an injection $\iota_h:[q]\to S_h$.
+The old label $h$ and its new copy $g$ range over $H$; the second,
+independent label will use the ordinary set $[q]$.
+
+\begin{lemma}\label{lem:zero}
+Given $g,h\in H$ and $w_1,\ldots,w_r\in[q]$, set
+$v_i=\iota_h(w_i)$. Then
+\[
+ E:=g-h+(r-1)v_1-\sum_{i=2}^r v_i =0
+ \quad\Longleftrightarrow\quad g=h,\quad w_1=\cdots=w_r .
+\]
+\end{lemma}
+\begin{proof}
+If $E=0$, its inner product with $h$ gives $\ip{h}{g}=\ip{h}{h}$:
+the other inner products cancel on the slice. As $\|g\|=\|h\|$ this
+implies $\|g-h\|^2=0$. Now $(r-1)v_1=\sum_{i=2}^r v_i$; since the $v_i$
+all have the same norm,
+$\sum_{i=2}^r\|v_i-v_1\|^2=0$. The equality of the $w_i$ follows from
+injectivity. The converse is immediate.
+\end{proof}
+Put $M=r(b-1)$ and $N=2M+1$. Every coordinate of $E$ is in $[-M,M]$.
+Choose distinct nonzero rational numbers $a_1,\ldots,a_N$.
+There are rational $c_1,\ldots,c_N$ with
+$\sum_j c_j a_j^e=\mathbf1_{\{e=0\}}$ for every $-M\le e\le M$;
+the coefficient matrix is a Vandermonde with nonzero column scalings.
+For $\alpha\in[N]^d$ set
+\[
+ m_\alpha(x)=\prod_{t=1}^d a_{\alpha_t}^{x_t},
+ \qquad C_\alpha=\prod_{t=1}^d c_{\alpha_t}.
+\]
+Consequently $\sum_\alpha C_\alpha m_\alpha(E)=\mathbf1_{\{E=0\}}$.
+Use $\alpha$ as the label of the supplied $L=N^d$ diagonal on $\I$.
+The following maps, extended linearly, act on the input basis:
+\begin{align*}
+ z:\quad  e_\alpha &\longmapsto
+        \sum_{g\in H} C_\alpha m_\alpha(g)e_g,\\
+ 1:\quad e_h\otimes e_\alpha &\longmapsto
+        e_h\otimes\sum_{w=1}^q m_\alpha\big((r-1)\iota_h(w)-h\big)e_w,\\
+ i=2,\ldots,r:\quad e_h\otimes e_\alpha &\longmapsto
+        e_h\otimes\sum_{w=1}^q m_\alpha(-\iota_h(w))e_w .
+\end{align*}
+Sites of $J\setminus I$ retain $e_h$, and unused sites do nothing. At a fixed
+output tuple $(h,g,w_1,\dots,w_r)$ the sum over $\alpha$ is exactly
+$\mathbf1_{\{E=0\}}$. Lemma~\ref{lem:zero} gives precisely the left tensor
+of \eqref{eq:restriction}, not a limit of tensors. No site needs a label it
+does not locally possess: every site computing $\iota_h$ already sees $h$.
+
+\newpage
+\section{Size, telescoping, and scope}
+Write $m=\lceil\sqrt{\log_2 q}\rceil$, $b=2^m$, $d=m+6$. Since
+$K\le db^2$,
+\[
+ \frac{b^d}{K^2}\ \ge\
+ \frac{2^{m(m+2)}}{(m+6)^2}\ \ge\ 2^{m^2}\ \ge\ q
+\]
+once $m$ is large enough. Also
+\[
+  \log_2 L=d\log_2\big(2r(b-1)+1\big)
+  \le (m+6)\big(m+\log_2(2r+1)\big)
+  =\log_2 q+O_r(\sqrt{\log q}).
+\]
+The resource excess is sublinear on the logarithmic scale on which prices
+are measured. Applying $P$ to the exact restriction, dividing by $\log_2 q$,
+and taking $q\to\infty$ gives
+\[
+ \delta(\J)-\delta(J)\le\delta(\I)-\delta(I).
+\]
+Enumerate $B\setminus A$. Starting with $I=A\cap B$ and $J=A$, add these
+elements in the same order to both sets. The inequalities telescope to
+Theorem~1. The case $B\subseteq A$ gives equality without any steps.
+There is no assumption of intersecting submodularity in the diagonal price
+rule and no use of monotonicity under degeneration.
+
+\paragraph{What is different.}
+The inequality was already known: OpenAI \cite[Prop.~5.2]{oai} proves the
+more general common-label copying inequality. The integer equality used
+here is its copying equation in several coordinates; interpolation is also
+in that proof. Instead of taking two degenerations to remove the extra
+support, the construction encodes the labels on a sphere and a slice so
+that no extra support survives the equality test. It gives rational local
+maps at every finite stage, at cost $q\exp(O_r(\sqrt{\log q}))$ rather than
+the earlier linear auxiliary size with degeneration. This answers the
+request for a direct proof in \cite[\S7, item~1]{bt}. We make no
+priority claim for the sphere device or the resulting proof. No bound on
+the bit sizes or conditioning of the rational coefficients is asserted.
+
+\begin{thebibliography}{9}
+\bibitem{bt} D.~Bryant and P.~Tupper,
+\emph{Euclidean Tensor Geometry and Diversity Theory},
+21 December 2026, \href{https://arxiv.org/abs/2612.34058}{arXiv:2612.34058v1},
+\S\S4,7.
+\bibitem{oai} OpenAI, \emph{Euclidean geometry in the asymptotic spectrum of
+tensors}, 24 November 2026, Prop.~5.2.
+\href{https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf}{Original preprint};
+\href{https://mathcommunity.github.io/oai-math-revised/papers/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf}{community revision, 10 December 2026}.
+\end{thebibliography}
+\small\noindent\emph{Review status:} Mathematical note, independently
+checked by a second AI worker; not human peer reviewed.
+\end{document}

@@ -1,0 +1,101 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=24mm]{geometry}
+\usepackage[T1]{fontenc}\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,xcolor,hyperref,fancyhdr}
+\definecolor{ink}{HTML}{183751}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink,pdftitle={Square saturation for matrix pencils},pdfauthor={AI-assisted research note}}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}\newcommand{\epr}{\operatorname{EPR}}\newcommand{\rk}{\operatorname{rank}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small Arithmetic tensor geometry}\rhead{\small Square saturation}\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}\setlength{\headheight}{15pt}
+\begin{document}
+\begin{center}{\small\color{ink}RESEARCH NOTE \hspace{0.7em}$\cdot$\hspace{0.7em}24 DECEMBER 2026}\\[8pt]
+{\LARGE\bfseries Square saturation for matrix pencils}\\[3pt]
+{\large An opposite-pair rank-two criterion}\end{center}
+\begin{abstract}
+For a rational four-leg tensor on a Euclidean square, we prove that opposite-pair flattening rank at most two and one nonsingular transverse flattening force the maximal value for every preflat. This settles a restricted class of the exact square-lifting problem. The argument triangularizes two regular pencils over a finite splitting field, applies the centre-copy construction there, and descends the resulting rational-endpoint comparison. We also give a binary criterion covering some tensors of opposite-pair rank three.
+\end{abstract}
+\section{The criterion}
+Place $a,a'$ and $b,b'$ at the two pairs of opposite vertices of a square whose vertices are unit distance from its centre. The legs have a common dimension $q\ge2$. Write $U_{ii'jj'}$ for a rational tensor with the legs in this order, and define two reshaped matrices by
+\[
+ R(U)_{(i,i'),(j,j')}=U_{ii'jj'},\qquad
+ M(U)_{(i,j),(i',j')}=U_{ii'jj'}.
+\]
+These are different matrices with the same entries. The first measures separation across opposite pairs; the second is an operator on $\Q^q\otimes\Q^q$.
+\begin{theorem}\label{thm}
+If $\rk R(U)\le2$ and $M(U)$ is nonsingular, then every rational preflat $F$ of \cite[Definition 3.2]{eto} gives $F(U)=4\log q$ at this square.
+\end{theorem}
+Here $\log$ is natural. Only local restriction monotonicity, additivity on tensor \emph{products}, invariance under regrouping colocated legs, and the wire law are needed. In particular the independent sum axiom for flats and the additional modularity axiom are not hypotheses. An $\epr_d$ wire is the two-leg diagonal tensor $\sum_{i=1}^d e_i\otimes e_i$; its price is its Euclidean length times $\log d$.
+\begin{corollary}\label{cor}
+Let $X_q$ be the product of the two opposite $\epr_q$ wires, so that $(X_q)_{ii'jj'}=[i=i'][j=j']$. For integral $U\equiv X_q\bmod 2$, failure of exact square saturation implies $\rk R(U)\ge3$.
+\end{corollary}
+\begin{proof}
+$M(U)$ reduces to the identity modulo two and therefore has odd determinant. Apply Theorem~\ref{thm}.
+\end{proof}
+\newpage
+\section{Reduction over a finite splitting field}
+Rank factorization of $R(U)$ over $\Q$ gives
+$U=\sum_{r=0}^{m-1}A_r\otimes B_r$, where $m=\rk R(U)$ and $A_r,B_r$ are ordinary $q\times q$ matrices on the two opposite pairs. The transverse matrix is their usual sum of Kronecker products. If $m=1$, both factors are nonsingular and invertible local maps directly produce $X_q$. Assume $m=2$.
+\begin{lemma}\label{reg}
+If $A_0\otimes B_0+A_1\otimes B_1$ is nonsingular, each of $\mathrm{span}_{\Q}(A_0,A_1)$ and $\mathrm{span}_{\Q}(B_0,B_1)$ contains a nonsingular matrix.
+\end{lemma}
+\begin{proof}
+Suppose $\det(A_0+xA_1)$ vanishes identically. For invertible $B_0$, multiply on the left by $I\otimes B_0^{-1}$ and use a similarity in the second factor to triangularize $B_0^{-1}B_1$ over $\overline\Q$. Ordering the blocks by the second index makes the resulting matrix block upper triangular with diagonal blocks $A_0+\lambda_jA_1$. All are singular. The conclusion that the Kronecker sum is singular persists for arbitrary $B_0$: replace it by $B_0+tI$. The determinant vanishes for all but finitely many rational $t$, and hence also at $t=0$. This contradicts the hypothesis. A nonzero polynomial cannot vanish at every rational $x$, so the first span contains an invertible member. Interchanging the two factors gives the second.
+\end{proof}
+For either span, choose an invertible member $P$. Left multiplication by $P^{-1}$ gives $\mathrm{span}(I,H)$. A finite splitting field for the characteristic polynomial of $H$ admits a complete invariant flag, even when $H$ is not diagonalizable. Conjugation by a flag basis makes the entire span upper triangular. Carry this out independently for the two spans, in a common number field $K$. Left and right multiplication are separate local basis changes on the tensor legs (the primed-leg map realizes a right multiplier by transpose).
+
+The resulting tensor $U'$ vanishes unless $i\le i'$ and $j\le j'$. Its transverse matrix is upper triangular in lexicographic order and remains nonsingular. Thus $c_{ij}=U'_{iijj}\ne0$ for all $i,j$. Number the local letters from $0$ to $q-1$. Apply diagonal local maps giving a term $(i,i',j,j')$ the weight
+\[
+ t^{q-1-i}\,t^{i'}\,t^{q-1-j}\,t^{j'}
+      =t^{2(q-1)+(i'-i)+(j'-j)} .
+\]
+The least exponent is $2(q-1)$; it occurs exactly when both indices agree with their primed counterparts. Its coefficient is
+\[
+ T_C=\sum_{i,j}c_{ij}e_i\otimes e_i\otimes e_j\otimes e_j .
+\]
+We thereby have a polynomial degeneration $U\leadsto_K T_C$ to a full paired diagonal. The coefficients $c_{ij}$ need not be rational. Accordingly, we do \emph{not} apply a rational preflat to this intermediate tensor.
+\newpage
+\section{Rational endpoints and square saturation}
+\begin{lemma}\label{desc}
+Let $S,T$ be nonzero rational tensors on $h$ legs. If a polynomial local degeneration over a finite extension $K/\Q$ has source $S$ and leading coefficient $T$, then $F(T)\le F(S)$ at every placement for every rational preflat.
+\end{lemma}
+\begin{proof}
+Write the polynomial output as $t^eT+O(t^{e+1})$, of degree at most $D$. Its $n$th tensor power has leading term $t^{ne}T^{\otimes n}$ and degree at most $nD$. Extract that coefficient by interpolation at $nD+1$ distinct rational values of $t$. At each evaluation, write each of the $h$ local matrices for the $n$th power in a fixed rational basis $b_1,\dots,b_d$ of $K$. Taking tensor powers of matrices does not change their coefficient field.
+
+Choose a rational linear functional $\lambda:K\to\Q$ with $\lambda(1)=1$ and apply it coefficientwise to the interpolation identity. Each summand becomes a sum of at most $d^h$ rational local restrictions of $S^{\otimes n}$: the scalar $\lambda(b_{j_1}\cdots b_{j_h})$ and the rational interpolation weight can be incorporated into one local map. The left-hand side is still $T^{\otimes n}$. With $p=(nD+1)d^h$, this gives a rational restriction
+\[
+ T^{\otimes n}\ \le\ \langle p\rangle\otimes S^{\otimes n},
+\]
+where $\langle p\rangle=\sum_{k=1}^p e_k^{\otimes h}$ supplies the same choice of summand to every leg. As $\langle p\rangle\le\langle2\rangle^{\otimes\lceil\log_2 p\rceil}$, its price is $O(\log n)$ by multiplicativity and monotonicity. Divide by $n$ and let $n$ tend to infinity.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{thm}]
+Fix $s\ge1$, put $N=q^s$ and $L=4N-3$, and adjoin to $U^{\otimes s}$ four rational $\epr_L$ wires from the respective corners to the centre. The resulting five-site tensor $S_s$ degenerates over $K$ to $T_C^{\otimes s}$ with those same wires. Its paired-diagonal coefficients are all nonzero. The explicit restriction and polynomial degeneration in the proof of \cite[Theorem 7.8]{eto} take this intermediate source to two opposite $\epr_{N^2}$ wires, with a trivial centre. The construction is valid over $K$: the Vandermonde interpolation constants are rational, and the inverses of the paired coefficients exist in $K$.
+
+These degenerations compose: substitute $t^M$ for the parameter of the first degeneration, with $M$ above the leading degree of the second. Applying the second polynomial local maps then keeps the error strictly above the desired leading coefficient. Both endpoints of the combined degeneration are rational. Lemma~\ref{desc} and the wire law give
+\[
+ 8s\log q \ \le\ F(S_s)=sF(U)+4\log(4q^s-3).
+\]
+The interpolation limit was already taken for each fixed $s$. Dividing now by $s$ and letting $s\to\infty$ proves the lower bound $4\log q$. The upper bound follows by moving all four letters from the centre to their corners at cost at most $\log q$ each \cite[Theorem 7.7]{eto}.
+\end{proof}
+\newpage
+\section{Binary tensors and the boundary of the result}
+\paragraph{A nonsplit integral lift.}
+Take
+\[
+ J=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\qquad
+ H=\begin{pmatrix}0&-2\\1&0\end{pmatrix},\qquad
+ U=I\otimes I+2J\otimes H.
+\]
+The paired-diagonal coefficients are $1$ and the four jointly flipped entries are nonzero and even. Since $J^2=-I$ and $H^2=-2I$, the transverse eigenvalues are $1\pm2\sqrt{2}$, each twice, and its determinant is $49$. Neither normalized pencil has a rational eigenline. In a splitting field their paired coefficients are not all rational. In fact the first slice space has determinant form $x^2+y^2$ and has no nonzero singular rational member. A binary paired diagonal of opposite rank two has the full diagonal slice space, which does have rank-one rational members. Thus our example is not even locally equivalent over $\Q$ to such a tensor. Nevertheless Theorem~\ref{thm} gives $F(U)=4\log2$ for every preflat.
+\begin{corollary}\label{rankthree}
+Suppose $q=2$ and $M(U)$ is nonsingular. If either opposite-pair slice space has, over $\overline{\Q}$, a rank-one matrix in its annihilator, then $F(U)=4\log 2$ for every rational preflat. This also applies to some tensors with $\rk R(U)=3$.
+\end{corollary}
+\begin{proof}
+Such a matrix gives a nonzero pair of covectors whose joint contraction with $U$ is zero. At the corresponding pair of sites use independent basis changes over a finite extension to place that contraction in the $(2,1)$ slice. After reordering the transverse indices, the tensor has the block form $\left(\begin{smallmatrix}A&D\\0&B\end{smallmatrix}\right)$. Transverse nonsingularity makes $A,B$ invertible. Giving the two control indices opposite diagonal weights (shifted to nonnegative powers as in Section~2) removes only the upper-right block at the leading degree. Up to which pair is written first, the result is $A\otimes E_{11}+B\otimes E_{22}$. Normalize $A$ and triangularize $A^{-1}B$ over a further finite extension. The lower coefficient under the weights of Section~2 is again a full paired diagonal. As in Section~3, compose the degenerations and the centre construction \emph{before} descent to rational endpoints.
+\end{proof}
+For instance, take $A=I$, $B=\mathrm{diag}(3,1)$ and $D=2\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$. The three blocks are linearly independent, so the opposite-pair rank is three, and the tensor is congruent to $X_2$ modulo two. When the annihilator lines of both opposite slice spaces are generated by full-rank matrices, Corollary~\ref{rankthree} does not apply.
+
+\paragraph{Scope.} Eto already treats an individual even off-support entry in \cite[Remark 8.6(b)]{eto}; our result is not the first off-support case. The obstruction for $W'_2$ in \cite[Appendix C.6]{eto} is not removed. This is a sufficient criterion for a restricted class in \cite[Problem 7.13]{eto}, not a proof that exact square lifting characterizes modularity or that all flats are modular. The pencil reduction uses standard linear algebra and the centre extraction is Eto's. The note was developed and checked using AI; historical priority and human peer review are not claimed.
+\begin{thebibliography}{1}
+\bibitem{eto} Tokuhiro Eto, \emph{The Integers We Thought We Knew: Arithmetic Tensor Geometry through the Proofs of Alp\"oge and OpenAI}, arXiv:2612.39031v1, Sections 7--8. \href{https://arxiv.org/html/2612.39031v1}{Read the source}.
+\end{thebibliography}
+\end{document}

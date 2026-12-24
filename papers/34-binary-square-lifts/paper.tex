@@ -1,0 +1,63 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref,microtype}
+\geometry{margin=0.9in}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\newtheorem{thm}{Theorem}\newtheorem{lem}{Lemma}
+\newcommand{\Q}{\mathbb Q}\newcommand{\SO}{\mathrm{SO}}\newcommand{\tr}{\operatorname{tr}}
+\title{A two-cell bound for every binary square lift}
+\author{Research note}\date{24 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+A four-qubit tensor with two invertible transverse flattenings, placed at the four tips of the unit coordinate axes in the plane, has price at least $\sqrt{10}\log 2$ under every rational flat. This holds, in particular, for every integral binary parity lift in Eto's square test. Relative to the two-point method, the gain uses both cuts, two translated cells, and copying at the midpoint of their outer terminals. It does not prove the conjectured $4\log 2$ price.
+\end{abstract}
+\section{Statement and geometry}
+Put $A=(-1,0)$, $A'=(1,0)$, $B=(0,-1)$, $B'=(0,1)$ and order each pair horizontally then vertically. A placed tensor $U$ has four binary legs. View it as a gate $K$ from $AB$ to $A'B'$. The other transverse flattening is $AB'|A'B$. A parity lift is integral and agrees modulo two with the tensor $\mathbf 1_{x_A=x_{A'}}\mathbf 1_{x_B=x_{B'}}$.
+\begin{thm}If both transverse flattenings of $U$ are nonsingular over $\Q$, every rational planar flat $F$ satisfies $F(U)\ge\sqrt{10}\log 2$. In particular the bound holds for all binary parity lifts.\end{thm}
+Here a flat is in the sense of Eto [1]; all logarithms are natural. Theorem A.11(c) of [1] gives translation invariance for flats. Remark 7.14 gives $2\sqrt2\log 2$ under just one invertibility assumption. Our additional hypothesis is automatic for parity lifts, since both transverse flattenings are permutation matrices modulo two.
+
+Take two translates centered at $(0,0)$ and $(1,1)$. The first horizontal output coincides with the second vertical input; the other seam is reversed in the same way. Contract the shared legs there using two locally chosen pairings. With $P$ the swap of the two bits, write $B_0=PK$ (not to be confused with site $B$). Then the effective gate is of the form
+\[
+             P B_0\, O\,B_0
+\]
+up to exterior local gates, where $O$ is any product of two one-qubit gates. Local changes and degenerations on each copy of $B_0$ are legitimate on the actual $K$ cells: passing a product through $P$ merely interchanges its factors. Contractions at coincident sites cost no wires. For now work over $\overline{\Q}$; a descent argument below gives the inequality for rational flats.
+
+\section{Orthogonal normal forms}
+Let $\varepsilon=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$. In the two-qubit space the bilinear form $J=\varepsilon\otimes\varepsilon$ is symmetric. In a $J$-orthonormal basis it is the identity. Product gates from $\mathrm{SL}_2^2$ then give exactly $\SO_4$ over $\overline{\Q}$: they preserve $J$, have finite kernel $\{\pm(I,I)\}$ and their image is the connected six-dimensional group of proper isometries. Swap is an isometry of determinant $-1$. Thus a four-qubit gate transforms by proper orthogonal left and right factors. Transposing the input-side action, or conjugating a local action by swap, does not affect the set of permissible operations.
+
+\begin{lem}Every invertible $4\times4$ matrix $C$ over $\overline{\Q}$ degenerates under proper orthogonal left and right operations to an invertible diagonal. Its determinant and the eigenvalues of $C^{\mathsf T}C$ are preserved. The resulting diagonal orbit is determined by these data.\end{lem}
+\begin{proof}
+Write $H=C^{\mathsf T}C$. Since $H$ is invertible, it has a polynomial square root $S=p(H)$: on each primary block take a finite Taylor expansion of a square root at its nonzero eigenvalue and use the Chinese remainder theorem. Then $S$ is invertible symmetric and $Q=CS^{-1}$ is orthogonal. Within each generalized eigenspace of $S$, its nilpotent part $N$ is self-adjoint for a nondegenerate symmetric bilinear form. These generalized eigenspaces are mutually orthogonal. For a maximal chain length $l$, pick $v$ with $\langle v,N^{l-1}v\rangle\ne0$ by polarization. In $v,Nv,\ldots,N^{l-1}v$, normalize the last moment to one and the lower moments to zero: replace $v$ by $(c_0+c_1N+\cdots+c_{l-1}N^{l-1})v$ and solve successively in descending moment order, with nonzero linear coefficient $2c_0\langle v,N^{l-1}v\rangle$. This gives anti-diagonal Gram matrix and a nondegenerate chain; repeat in its invariant orthogonal complement.
+
+Multiplication of $N^iv$ by $t^{2i-l+1}$ gives a proper orthogonal cocharacter $T(t)$ on these chains. It sends $N$ to $t^2 N$ by conjugation. Thus $(QTQ^{-1})CT^{-1}$ tends to $QS_{\rm ss}$. Orthogonal eigenbases of $S_{\rm ss}$ diagonalize this limit by left and right isometries, chosen proper by independent diagonal sign corrections. The limiting squared diagonal entries are the eigenvalues of $H$. Two invertible diagonals with the same squared entries up to permutation and the same determinant differ by simultaneous signed permutation and an even number of sign changes, which are allowed proper operations. This proves the classification of diagonal orbits; it does not assert that every invertible gate is itself diagonalizable in its orbit.
+\end{proof}
+The constant operations lift to product gates over a number field. The orthogonal cocharacters lift through $\mathrm{Spin}_4\to\SO_4$ after replacing $t$ by $t^2$ (the cocharacter-lattice index divides two). This gives Laurent-polynomial local one-qubit operations over a fixed finite extension; clearing denominators gives standard polynomial degenerations. Alternatively diagonalize the paired weights on a maximal orthogonal torus and take half-sums and half-differences for the two $\mathrm{SL}_2$ tori, doubling weights to clear halves.
+
+\section{Producing a diagonal outer gate}
+Apply the lemma to $B_0$ and denote its diagonal descendant by $D=\operatorname{diag}(\lambda_i)$. Determinants of both transverse flattenings of the corresponding $P D$ are nonzero, since these are invariant under the original four $\mathrm{SL}_2$ leg operations and consequently under their affine limits. If all $\lambda_i^2$ are equal, $D$ is scalar times an orthogonal gate. In the proper component $D$ is local, so $PD$ is a local gate times swap: the other transverse cut has rank one, contradicting its invertibility. In the improper component $PD$ itself is scalar times a local invertible gate. This descendant of one cell is equivalent to the two full opposite EPR wires of total price $4\log 2$.
+
+Otherwise permute diagonal entries so $a=\lambda_1^2\ne b=\lambda_2^2$, and put $c=\lambda_3^2,\ d=\lambda_4^2$. Use a seam gate $O=R_1\oplus R_2$ consisting of two plane rotations in the orthonormal basis; this is proper orthogonal, hence a product gate in physical coordinates. Then the outer gate is $G=P D O D$. On the first two coordinates, $G^{\mathsf T}G$ has determinant $(ab)^2$ and trace
+\[
+              2ab+(a-b)^2 x_1^2,
+\]
+where $x_i$ is the upper-left rotation entry and its off-diagonal partner $y_i$ satisfies $x_i^2+y_i^2=1$. Set $x_1^2=-4ab/(a-b)^2$ and $x_2=0$. Over $\overline{\Q}$ the rotations exist, regardless of reality. The squared-spectrum multiset is $s,s,t,t$ with $s=-ab,\ t=cd$, and $\det G=-abcd=st$.
+
+The ordered physical gate $C_*=\operatorname{diag}(s,t,1,1)$ has exactly these invariants: in physical coordinates the adjoint square is $J C_*^{\mathsf T}J C_*=\operatorname{diag}(s,t,t,s)$ and its determinant as a gate is $st$. Its adjoint square is already semisimple, so the proof of the lemma diagonalizes $C_*$ by constant orthogonal operations without a degeneration. The lemma therefore degenerates $G$ to a local equivalent of $C_*$, even if the two rotation blocks were defective. The matching determinant sign is essential. All four diagonal coefficients of $C_*$ are nonzero.
+
+\section{Copying and returning to the rational field}
+The ordered exterior pairs join $(-1,0)$ to $(2,1)$ and $(0,-1)$ to $(1,2)$. Each segment has length $l=\sqrt{10}$, and they have common midpoint $(1/2,1/2)$. The label-copying portion of Eto's Theorem 7.8 [1] depends only on a paired-diagonal tensor with no zero coefficient and uses four radial auxiliary wires to this midpoint. For $n$ copies put $d_n=2^n$. The four radial wires have dimension $4d_n-3$; the two recovered long wires each have dimension $d_n^2$. No inverse of a zero coefficient is needed.
+
+Here one must not assume a rational flat is defined over $\overline{\Q}$. For each fixed $n$, compose the finite local constructions: the rational source consisting of $n$ copies of the two-cell system and the radial wires degenerates to the two \emph{rational} long wires over some number field $L_n$. In a composition, different formal degeneration parameters can be replaced by sufficiently separated powers of a single parameter. On an independent outer tensor power $m$, polynomial interpolation at rational arguments extracts the required leading coefficient with at most $O_n(m)$ evaluations. For any one evaluation write all but one of its site maps in a rational basis for $L_n$, then apply a rational functional $L_n\to\Q$ fixing $1$ to the scalar coefficient times the remaining map. With $k$ sites each evaluation costs at most $[L_n:\Q]^{k-1}$ rational product maps in the sum. The rational target is unchanged. An auxiliary shared diagonal index of size $O_n(m)[L_n:\Q]^{k-1}$ implements the sum; its log-cost per outer copy tends to zero. Thus each fixed-$n$ rational price inequality is justified \emph{before} taking $n\to\infty$. In particular no uniform-in-$n$ bound on interpolation degree is required. The same descent works for the improper-component case that already yields two opposite wires in one cell.
+
+Finally, by the wire law and translation invariance,
+\[
+  2n F(U)+2l\log(4\cdot2^n-3)\ \ge\ 2l\log(2^{2n}).
+\]
+Divide by $n$ and take the limit. This proves the theorem. Without translation invariance the two source prices cannot simply be identified; the one-cell bound is not asserted for an arbitrary preflat.
+
+\medskip\noindent\textbf{Scope.} This is a binary-format lower bound, not the equality $F(U)=4\log2$, an implication for all alphabet sizes, or a priority claim. The manuscript was checked internally and has not been externally refereed.
+
+\begin{thebibliography}{1}
+\bibitem{eto} T. Eto, \emph{The Integers We Thought We Knew: Arithmetic Tensor Geometry through the Proofs of Alp\"oge and OpenAI}, esp.\ Theorems 3.5, 7.8 and A.11(c), Problem 7.13, Remark 7.14 and C.14. \href{https://arxiv.org/abs/2612.39031v1}{arXiv:2612.39031v1}.
+\end{thebibliography}
+\end{document}

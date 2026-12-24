@@ -1,0 +1,68 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=black}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
+\newcommand{\C}{\mathbb C}\newcommand{\E}{\mathrm E}
+\newcommand{\GL}{\mathrm{GL}}\newcommand{\Hom}{\mathrm{Hom}}
+\newcommand{\sgn}{\mathrm{sgn}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.5em}
+\begin{document}
+\begin{center}
+{\Large\bf When symmetry prevents square-tensor extraction}\\[4pt]
+{\small Research note \quad|\quad 24 December 2026}
+\end{center}
+\textbf{Abstract.} For a four-terminal square tensor with a nontrivial cross-ratio, extracting two independent Bell pairs with permutation-equivariant local maps has exact asymptotic rate one, even if a sublinear number of positions are exempt and a subexponential sum of branches is allowed. A quartic polynomial, multiplied by a highest-weight witness, prevents two large Specht components from occurring simultaneously. A vanishing-order variant handles different exceptional positions for prescribed outputs. These are restrictions on a class of protocols, not upper bounds for unrestricted extraction.
+
+\section*{1. The operation and its cost}
+Let $V=\C^2$ and use four legs in order $A,A',B,B'$. Define
+\[
+ T_\kappa=\sum_{i,j=0}^1\kappa^{ij}e_i\otimes e_i\otimes e_j\otimes e_j,\qquad X=T_1,
+\]
+where the coefficient at $i=j=1$ is $\kappa$ and all others are $1$. This is the paired-support tensor in Eto's square extraction problem [1]. A target is $\E_M\otimes\E_L$, where $\E_d=\sum_{i=1}^d e_i\otimes e_i$ is a full bipartite Bell tensor. A $J$-branch extraction sums $J$ products of four local linear maps applied to $T_\kappa^{\otimes n}$. Give each output leg a fixed representation of $S_m$, where $m=n-s$. In each branch require that all maps intertwine the permutations of the same $m$ input positions with these output actions. The other $s$ positions may be used arbitrarily and the branch labels are trivial under the group.
+
+\begin{theorem}\label{th:one}
+If $\kappa\ne1$ and $m\ge5$, then
+\[
+ ML\le J^2\,2^{n+s}\big[(m+1)+(m-1)^2\big].
+\]
+Consequently for $s=o(n)$, $\log_2 J=o(n)$ the supremum asymptotic rate $\limsup_n n^{-1}\log_2(ML)$ of such extractions is exactly one.
+\end{theorem}
+The lower bound does not require symmetry breaking: contract both $B$ legs against the all-zero input word, and transmit all $2^n$ labels on the other wire. In particular, the upper bound is meaningful even if the other wire has output dimension one. There is no integrality or coefficient-height condition on the maps.
+
+\textbf{Square invariant.} Write $\epsilon(e_0,e_1)=-\epsilon(e_1,e_0)=1$ and
+\[
+ H(Y)=\tfrac12 \epsilon^{\otimes4}(Y,Y),\quad D(Y)=\det Y_{AB\mid A'B'},\quad
+ F(Y)=\kappa H(Y)^2-(1+\kappa)^2D(Y).
+\]
+The flattening uses lexicographic order on the two sides. Under local invertible $g=(g_i)$, both summands of $F$ scale by $\prod_i(\det g_i)^2$. Directly $H(T_\kappa)=1+\kappa$, $D(T_\kappa)=\kappa$, $H(X)=2$, $D(X)=1$. Thus $F$ vanishes on the whole local orbit of $T_\kappa$ but $F(X)=-(\kappa-1)^2\ne0$.
+
+\newpage
+\section*{2. Separating full Specht blocks}
+Fix degree $r$ and write $H_r=V^{\otimes r}$. We use Schur--Weyl duality in the form $H_r=\bigoplus_{\lambda=(r-k,k)} U_\lambda\otimes [\lambda]$, where $[\lambda]$ is a self-dual Specht module, $U_\lambda$ is an irreducible $\GL(V)$ module of dimension $r-2k+1$, and the summands are orthogonal in a real orthonormal Schur basis. The diagonal $S_r$ acts simultaneously on all four legs. The \emph{canonical Bell pair on a Specht module} is the identity pairing with its dual. Fix this convention in all four legs.
+
+\begin{lemma}\label{lem:cov}
+For two-row shapes $\lambda=(r-k,k)$, $\mu=(r-l,l)$ and integer $d\ge1$ with $\min(k,l)\ge2d$, there is an $S_r$-invariant functional $c$ on $[\lambda]^{\otimes2}\otimes[\mu]^{\otimes2}$ that is nonzero on the two canonical Bell pairs. For every tensor product $Y_1\otimes\cdots\otimes Y_r$ with at most $d-1$ arbitrary factors and the remaining factors equal to one common locally gauged $gT_\kappa$, its indicated Schur component is annihilated by contracting $c$ and \emph{any} covectors on the four multiplicity factors.
+\end{lemma}
+\textit{Proof.}
+Set $p=r-4d$. On $p$ qubits in an $A$ leg choose the covector $\eta_k$ given by $k-2d$ copies of $\epsilon$ on disjoint slot pairs and $e_0^*$ on the other slots. This is a highest-weight vector (take the Borel fixing the line of $e_0^*$) of shape $(r-k-2d,k-2d)$. Use the identical covector on $A'$, and similarly $\eta_l$ on the other two legs. Evaluate their product on $Y^{\otimes p}$ to get a homogeneous polynomial $h(Y)$. At $X$ it equals $\|\eta_k\|^2\|\eta_l\|^2>0$ in these real coordinates; the empty product is allowed. Define $Q=F^d h$. Its polarization $\widetilde Q$ is the simultaneous slot symmetrization of a multilinear covector and has highest weights $(\lambda,\lambda,\mu,\mu)$: the quartic contributes $(2,2)$ on each leg. Thus $\widetilde Q$ factors in Schur coordinates as four fixed highest-weight \emph{multiplicity} covectors times a single simultaneous-invariant Specht functional $c$, with zero components on other types. This uses the one-dimensional highest-weight line in each irreducible multiplicity module.
+
+Since $X^{\otimes r}=\E_{2^r}\otimes\E_{2^r}$, its paired Schur component is the product of Bell factors on the multiplicity and Specht registers. Hence $Q(X)\ne0$ implies $c(\E_{[\lambda]}\otimes\E_{[\mu]})\ne0$. At every $gT_\kappa$ the polynomial $Q$ vanishes to order at least $d$. Its polarization is zero on any input listed in the lemma: the contraction with $a<d$ arbitrary slots is proportional to an $a$th mixed derivative at that point. Moreover, applying the same new gauge on every position in each of the four legs preserves the list of permitted inputs, while simply moving the four multiplicity covectors in the contraction and leaving $c$ fixed. Their independent $\GL_2$ orbits each span the whole corresponding dual by irreducibility. By multilinearity all four covectors are therefore arbitrary. \hfill$\square$
+
+\textit{Proof of Theorem \ref{th:one}.}
+The input is fixed under simultaneous $S_m$, hence the target is too. Because the two-wire product is decomposable across $AA'|BB'$, each Bell factor transforms by a one-dimensional character, with inverse characters on the two wires. Each output module is a quotient of a sum of $J$ local inputs: its leg support is contained in the sum of the map images and is full by the target's one-leg rank. Only two-row diagrams can appear. A sign-twisted dual pair would require a shape and its transpose both to have at most two rows, impossible when $m>4$. Thus the characters are trivial and the paired output representations are dual under their Bell pairings.
+
+\newpage
+If the first wire contains a shape $\lambda$ with second row at least two and the other wire similarly contains $\mu$, project the four outputs equivariantly onto one copy of each Specht factor, choosing multiplicity covectors paired nontrivially by the corresponding Bell tensor. This produces a nonzero scalar times two canonical Specht Bell pairs. Each local map to a projected irreducible is a multiplicity contraction on the matching Schur block of the $m$ ordinary copies, tensored with a covector on the defect space (or a sum of such maps). Expand the $s$ defect copies in a product basis. Lemma \ref{lem:cov} with $r=m,d=1$ therefore annihilates the result on every summand and every branch, a contradiction. So one complete wire has only the trivial and standard representations. Their multiplicities in each local input are at most $2^s(m+1)$ and $2^s(m-1)$ respectively, and their dimensions are $1$ and $m-1$. Multiply their total dimension by $J$ for that wire; the other wire has dimension at most $J2^n$. This proves the finite bound. \hfill$\square$
+
+\section*{3. If the exceptional positions vary}
+The next statement allows each branch its own exceptional positions. Its outputs are prescribed \emph{full} Specht modules, not arbitrary subspaces or arbitrary $S_{n-s}$-modules.
+\begin{theorem}
+Fix two-row $\lambda,\mu\vdash n$ with $\min(\lambda_2,\mu_2)\ge 2(s+1)$. Give the four outputs their canonical $S_n$ actions on $[\lambda],[\lambda]^*,[\mu],[\mu]^*$. In each branch, suppose the four maps intertwine the subgroup permuting the same $n-s$ positions within that branch (the set may differ between branches). No sum of such branch outputs equals the two canonical Bell pairs, regardless of the branch count.
+\end{theorem}
+\textit{Proof.} Equivariantly embed each full output in the corresponding Schur block of $H_n$, fixing a nonzero multiplicity vector. After this embedding a local map commutes with permutations of the branch's ordinary slots; thus it is in the span of $g^{\otimes(n-s)}\otimes A$, where $g\in\GL_2$ and $A$ acts arbitrarily on the other $s$ slots. This is Schur--Weyl on the ordinary slots, with the defect slots spectators. The commutant is spanned by these collective gauges (the image algebra is spanned by the group), with factors permuted according to the exceptional set. Expand $A$ as a sum of products over individual defect positions. Each resulting four-site tensor has at most $s$ exceptional factors, with every remaining factor equal to the same local gauge of $T_\kappa$. Lemma \ref{lem:cov} with $d=s+1$ annihilates every such product and hence the total after any four multiplicity contractions. But the embedded target, contracted against nonzero duals of the four chosen multiplicity vectors, has nonzero value under $c$. \hfill$\square$
+
+\textbf{Limits.} These obstructions do not justify symmetrizing arbitrary extraction maps. Permutation actions or defects that differ between legs, and arbitrary output subspaces in the last theorem, need not satisfy its hypotheses. We make no claim of a bound below two on the unrestricted exponent, or of publication priority.
+
+\textbf{Reference.} [1] T. Eto, \emph{The Integers We Thought We Knew}, \S7.6 and Appendix C, \href{https://arxiv.org/abs/2612.39031}{arXiv:2612.39031v1}. Representation-theoretic background: Schur--Weyl duality and two-row Specht modules in W. Fulton and J. Harris, \emph{Representation Theory: A First Course}, Springer (1991), Ch.~4 and 6.
+\end{document}

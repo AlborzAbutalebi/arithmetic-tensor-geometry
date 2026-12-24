@@ -1,0 +1,103 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cP}{\mathcal P}
+\DeclareMathOperator{\conv}{conv}
+\title{Radial shared-label prices on metric stars\\ \large A simplex of sharp inequalities and an exact high-valence realization theorem}
+\author{}
+\date{Research note \textbullet\ 24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+What prices can a single tensor spectral system charge for a bit shared by sites at several radii on the same star? We identify the convex hull, over every field, as a simplex whose vertices are realized by individual systems. At fixed radii, every compact subset of the simplex interior is in fact realized without convexification on every sufficiently high-valence equal-arm star. On a whole interval of radii, the attainable normalized deficit curves tend in Hausdorff distance to precisely the nondecreasing concave $1$-Lipschitz functions fixing the origin. We give a uniform $O(n^{-1/2})$ upper bound in the number $n$ of arms. The construction uses point-gluing of actual spectral spaces, not averaging of spectral functionals. This addresses the general realization clause of Zhou's Problem 8.2 on a radial family; it does not classify all profiles at fixed valence.
+\end{abstract}
+\section{Set-up and inputs}
+Fix a field. A compatible tensor spectral system on a metric tree charges $\delta(S)$ for a binary label shared at the points of a finite nonempty set $S$ (the placed two-term diagonal tensor). Two-point prices are the prescribed distances, and singletons cost zero. Prices here are scaled rather than normalized to $1$ on a particular list. The junction and points between the marked sites belong to the underlying tree.
+We use the following preprint results from \cite{grenfell}:
+\begin{itemize}
+\item For tree distance $d$, let $L(S)$ be the length of the spanned subtree. Set \[ C(S)=2\max_{p\in\Delta(S)}\sum_{x,y\in S}p_xp_y d(x,y). \] Then $C(S)\le\delta(S)\le L(S)$. For a connected closed core $K$, there is a compatible spectral realization with
+\begin{equation}\label{core}
+ L(S)-\delta_K(S)=L(\pi_K S)-C(\pi_K S),
+\end{equation}
+where $\pi_K$ denotes nearest-point projection (Theorems 1.1 and 1.3). The construction applies on the full finite metric tree: take the minimum system on $K$, attach the complementary tree pieces with maximum costs, and use point-gluing; equivalently impose the construction on finite marked configurations and pass by compactness (Sections 10 and 12).
+\item Prices are jointly convex when sites move at constant speeds along geodesics. Moving one copy of a bit changes the price by at most the distance it moves (Section 2). Adjoining a mark lying on a segment between two present marks costs nothing.
+\item Compatible spectral systems can be glued at a point preserving the systems on both pieces, with shared-label costs adding on the two projections (Theorem 10.1 and its finite iteration). A cross-piece wire therefore has the sum of its distances to the junction. These are actual compatible systems for tensor restriction, not merely functions satisfying metric inequalities.
+\end{itemize}
+Zhou \cite[Problem 8.2]{zhou} also asks which higher-order price configurations are realizable. We address this latter question on a radial family, not the graph-exponent equality in the first part of the problem. Grenfell already solves the one-set tree interval and several independent-span problems. Here spans at different scales are nested and share their entire smaller star.
+\section{Concentric shells}
+Take $n\ge 3$ branches of lengths $a_i R$ joined at $o$, with $a_i>0$ and $R>0$. Write $S(t)$ for the set of the $n$ points at distances $a_i t$ on their respective branches, $0\le t\le R$. Let $L=\sum a_i$, let $C$ denote the energy for tips with unit-scale distances $a_i+a_j$ ($i\ne j$), and set $h=L-C$. Both comparison bounds are homogeneous. In fact $h>0$: on a star
+\[
+2\sum_{i,j}p_ip_jd_{ij}=4\sum_i a_i p_i(1-p_i)\le L,
+\]
+and equality requires every $p_i=1/2$, impossible for $n\ge3$.
+For any realized system define the normalized deficit
+\[
+ f(t)=(Lt-\delta(S(t)))/h .
+\]
+Write $\cF_R$ for the nondecreasing concave $1$-Lipschitz real functions on $[0,R]$ with $f(0)=0$. Let $u_s(t)=\min(t,s)$. For $0=t_0<t_1<\cdots<t_m\le R$, write $v_j=(u_{t_j}(t_i))_{i=1}^m$, $0\le j\le m$.
+\begin{theorem}\label{finite}
+The convex hull of all realized shell vectors $(f(t_i))_{i=1}^m$ is $\cP=\conv\{v_0,\ldots,v_m\}$. Equivalently, for $y_0=0$ it is cut out by
+\[
+1\ \ge q_1\ge q_2\ge\cdots\ge q_m\ge0,\qquad q_i=\frac{y_i-y_{i-1}}{t_i-t_{i-1}}.
+\]
+Every vertex is attained by one system on the entire star. Thus for arbitrary real weights $w_i$, the maximum of $\sum_i w_i f(t_i)$ over \emph{actual} systems equals $\max_{0\le j\le m}\sum_i w_i\min(t_i,t_j)$.
+\end{theorem}
+\begin{proof}
+Joint convexity of the price makes $f$ concave. Moving all tips out from $s$ to $t$ increases the price by at most $L(t-s)$, so $f$ is nondecreasing. The energy bound gives $f(t)\le t$. Concavity and $f(0)=0$ then imply the Lipschitz bound (every forward secant is dominated by a preceding secant starting at zero). Thus $f\in\cF_R$.
+For $s\in[0,R]$, choose the entire inner star with arm lengths $a_i s$ as core in \eqref{core}. The projected tips form $S(\min(t,s))$ and their deficit is $h\min(t,s)$. This realizes $u_s$ at every radius, also for the one-point core $s=0$.
+In slope coordinates $v_j$ has $j$ initial ones and then zeros. Hence a vector satisfying the displayed slope inequalities has unique barycentric coordinates $\lambda_0=1-q_1$, $\lambda_j=q_j-q_{j+1}$ for $1\le j<m$, and $\lambda_m=q_m$. This gives the simplex and, since its vertices are attainable, the assertion about signed objectives.
+\end{proof}
+\section{Realizing interior profiles, not mixtures}
+Now fix all speeds $a_i=1$ and let the number $n$ of arms vary. Write $\cA_n\subset\cF_R$ for the \emph{actual} normalized radial curves. For $k\ge2$ the unnormalized maximal deficit is
+\[
+ h_k=k-4+4/k:
+\]
+on the unit shell all off-diagonal distances are $2$, giving $C=4(1-\sum_i p_i^2)$ maximized by uniform mass. Define $h_0=h_1=0$ for bookkeeping; a singleton arm attached to the junction contributes no deficit. In particular $h_2=0$, $h_k/k\to1$ and $0\le k-h_k\le4$.
+\begin{lemma}[Block construction]\label{block}
+For any positive integers $k_b$ with $\sum_b k_b=n$, and any caps $s_b\in[0,R]$, the curve $h_n^{-1}\sum_b h_{k_b}u_{s_b}$ belongs to $\cA_n$.
+\end{lemma}
+\begin{proof}
+Partition the arms by the given sizes. On a block of size $k_b\ge2$ use the spectral core system from Theorem~\ref{finite}'s construction (on a line use the segment metric). Its shell price is $k_b t-h_{k_b}u_{s_b}(t)$. When there are other blocks, the projected full shell includes $o$; it lies on the segment between two block tips and does not change that price. A block of size $1$ has projected pair $\{o,x(t)\}$ at cost $t$. Point-gluing all the blocks at $o$ realizes the original star distances, and the projected costs add simultaneously at every radius. Subtract from $nt$ and divide by $h_n$. The one-block case is immediate.
+\end{proof}
+\begin{theorem}[Eventual exactness]\label{exact}
+For a fixed list of positive radii and every compact set $K$ in the interior of the simplex $\cP$ of Theorem~\ref{finite}, there exists $n_0$ such that for every $n\ge n_0$ every $y\in K$ is exactly the shell vector of a single system on the equal-arm $n$-star. The required system may depend on $y$ and $n$.
+\end{theorem}
+\begin{proof}
+Let $\lambda_0,\ldots,\lambda_m$ denote the barycentric coordinates of $y$. They have a common positive lower bound on $K$. Choose an integer $k\ge3$ such that $h_k/k>\sup_{y\in K}(1-\lambda_0)$. For $N=\lfloor n/k\rfloor$ define real masses
+\[
+ b_j=h_n\lambda_j/h_k\ (1\le j\le m),\qquad b_0=N-\sum_{j=1}^m b_j .
+\]
+For large $n$, $b_0\ge0$ uniformly, since $N h_k/h_n\to h_k/k$; every intermediate bin $b_1,\ldots,b_{m-1}$ has length at least one, uniformly. Partition $[0,N]$ into consecutive bins of lengths $b_0,\ldots,b_m$. Each unit interval $[\ell,\ell+1]$ meets at most two bins in positive length, and if it meets two, they are consecutive: no length-one cell can include positive parts on both sides of a middle bin of length at least one.
+Use one $k$-arm block per cell. If the cell lies in bin $j$, set its cap to $t_j$. If it straddles bins $j$ and $j+1$ with lengths $1-\theta,\theta$, set its cap to $s=(1-\theta)t_j+\theta t_{j+1}$. As sampled on the prescribed radii its ramp is exactly $(1-\theta)v_j+\theta v_{j+1}$. Sum over all cells: the unnormalized output is $h_k\sum_j b_jv_j=h_n y$, since $v_0=0$. Attach the $n-kN$ leftover arms singly. Lemma~\ref{block} gives a genuine system and completes the proof.
+\end{proof}
+\section{Uniform functional limit}
+\begin{theorem}\label{limit}
+For $n\ge3$ and every integer $M\ge1$,
+\[
+d_{\mathrm H,\infty}(\cA_n,\cF_R)
+ \ \le\ R\left(\frac1M+\frac{5M+4}{h_n}\right).
+\]
+In particular the distance is $O(R/\sqrt n)$. No passage to convex hulls is made here.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{finite}'s first step proves the inclusion $\cA_n\subset\cF_R$. For any $f\in\cF_R$ let $p$ be its piecewise-linear interpolant through the uniform grid $t_j=jR/M$. The Lipschitz bound gives $\|p-f\|_\infty\le R/M$. The slope-coordinate decomposition in Theorem~\ref{finite} gives $p=\sum_{j=0}^M\lambda_j u_{t_j}$ as functions, since both sides are piecewise linear with the same knots and agree on the grid.
+Allocate $k_j=\lfloor n\lambda_j\rfloor$ arms with cap $t_j$ for $1\le j\le M$, omitting empty blocks. Fill the remaining arms by singleton blocks. Lemma~\ref{block} gives $\tilde f\in\cA_n$. For every $j\ge1$,
+\[
+ |h_{k_j}-h_n\lambda_j|\le |h_{k_j}-k_j|+
+ |k_j-n\lambda_j|+(n-h_n)\lambda_j\le 5+4\lambda_j.
+\]
+Since $u_0=0$ and $\|u_s\|_\infty\le R$, the total approximation error to $p$ is at most $R(5M+4)/h_n$. Add interpolation error, then choose $M=\lceil\sqrt{h_n}\rceil$ for the asymptotic conclusion.
+\end{proof}
+\paragraph{What remains open.}
+The fixed-$n$ hull does not show that its interior is attained at that $n$; no averaging rule for arbitrary spectral systems is assumed here. The high-valence theorem establishes exactness only eventually for each compact interior region and does not settle exact boundary realizability beyond the known vertices and constructions. The functional estimate is an upper bound, not a claim of optimal rate. Neither result settles Zhou's unrestricted question. The argument has been checked internally by AI, not refereed by a journal or human specialist. No claim of publication priority is made.
+\begin{thebibliography}{9}
+\bibitem{zhou} H. Zhou, \emph{Asymptotic Spectral Geometry and the Complexity of Tensors}, \href{https://arxiv.org/html/2611.38525v3}{arXiv:2611.38525v3}, Section 8.
+\bibitem{grenfell} M. Grenfell, \emph{Shared-label prices in the asymptotic spectrum of tensors: Tree minima, point gluing and the four-site boundary}, \href{https://hexagonmath.org/pdf/2612.03435v2}{hexagon:2612.03435v2}, Theorems 1.1, 1.3 and 10.1, Sections 2, 10 and 12.
+\end{thebibliography}
+\end{document}

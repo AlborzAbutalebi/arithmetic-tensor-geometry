@@ -1,0 +1,113 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor,hyperref}
+\definecolor{ink}{HTML}{154E55}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink,pdftitle={Four-site extraction from the Walsh cluster tensor}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\coef}{\mathrm{diag}}
+\newcommand{\tagline}[1]{\noindent{\sffamily\small\color{ink}\bfseries #1}\par}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\begin{document}
+\tagline{RESEARCH NOTE \quad / \quad FOUR-SITE TENSOR RESTRICTIONS}
+{\LARGE\bfseries Four-site extraction from the Walsh cluster tensor\par}
+{\large A spread construction and a sharp bounded-weight grouping exponent\par}
+{\small 24 December 2026 \hfill AI-generated draft; not peer reviewed}\medskip
+
+\textbf{Abstract.} For the Walsh representative of the four-leg cluster tensor,
+we give rational restrictions extracting two EPR pairs whose product of dimensions has exponent $3/2$ per copy. This raises the unrestricted lower bound in Eto's \S7.6 from $\frac14\log_2 44$ to $3/2$.
+A norm estimate gives a matching upper exponent for disjoint groupings of bounded integral weight, even with subexponential weight growth and a subexponential shared auxiliary label. It does \emph{not} give an unrestricted upper bound smaller than $2$.
+
+\section*{1. The four-site question}
+On $G=\FF_2^n$, write $N=2^n$, $H_{xy}=(-1)^{x\cdot y}$ and work over $\QQ$.
+In binary labels, up to a relabeling of the alphabets, the source and target are
+\[
+T_{\rm CZ}^{\otimes n}=\sum_{x,y\in G}H_{xy}e_x\otimes e_x\otimes e_y\otimes e_y,\qquad
+X_{m,k}=\sum_{i=1}^m\sum_{j=1}^k e_i\otimes e_i\otimes e_j\otimes e_j .
+\]
+A restriction is an exact application of a separate rational linear map to each of the four tensor factors. In the notation of \cite{eto},
+\[
+r(-1)=\lim_{\eta\downarrow0}\sup\left\{
+ \tfrac1n\log_2(mk):
+ X_{m,k}\leq\langle J\rangle\otimes T_{\rm CZ}^{\otimes n},\
+ n\geq1,\ 1\leq J\leq 2^{\eta n}\right\},
+\]
+where $\langle J\rangle=\sum_{s=1}^{J}e_s^{\otimes4}$. In particular, an exact construction with $J=1$ for a sequence of $n$ gives a lower bound.
+
+\begin{theorem}\label{thm:spread}
+Let $q=2^d$ with $d\geq1$, $n=2d$, and $1\leq t\leq q$. There is an exact four-site restriction without auxiliary labels, with map entries in $\{0,\pm1\}$, such that
+\[
+m=t+1,\qquad k=(q+1-t)(q-1).
+\]
+Taking $t=q/2$ yields $r(-1)\geq3/2$.
+\end{theorem}
+
+\textbf{Interpretation.} Eto \cite[\S7.6, Rem.~C.10 and Prop.~C.11]{eto} gives a four-copy example of product $44$ and the universal upper bound $2$ on the rate. The unrestricted interval is now $[3/2,2]$; its right endpoint has not been excluded.
+At $n=16$, the two output dimensions here are $129$ and $32{,}895$. Their product $4{,}243{,}455$ exceeds $44^4=3{,}748{,}096$, the product from repeating that specific four-copy example. Neither number is asserted optimal at $n=16$.
+\newpage
+
+\tagline{CONSTRUCTION \quad / \quad A PARTITION AND ITS ANNIHILATORS}
+\section*{2. Why the same sign survives every merge}
+\begin{proof}[Proof of Theorem~\ref{thm:spread}]
+Use any binary linear identification of $G$ with $\FF_q^2$. Its $q+1$ one-dimensional $\FF_q$-subspaces $V$ are binary $d$-dimensional subspaces whose punctures $V\setminus\{0\}$ partition $G\setminus\{0\}$: a nonzero vector spans exactly one line. This is the classical field-reduction spread \cite{spread}. For the ordinary binary dot product put
+\[
+V^\perp=\{y\in G:x\cdot y=0\text{ for all }x\in V\}.
+\]
+Each annihilator has $q$ points. For distinct lines $V,W$ one has $V+W=G$, so $V^\perp\cap W^\perp=\{0\}$. Counting $(q+1)(q-1)=N-1$ proves that the annihilator punctures also partition $G\setminus\{0\}$. No self-dual field basis, or equality between the two spreads, is required.
+
+Choose any $t$ lines $V_1,\ldots,V_t$. The row groups are their punctures and the singleton $\{0\}$; discard all other row labels. Keep as singleton columns exactly the words
+\[
+Y=G\setminus\bigcup_{i=1}^t V_i^\perp .
+\]
+The origin is already excluded from $Y$. The remaining punctures of the annihilator spread give $|Y|=(q+1-t)(q-1)$.
+
+For $y\in Y$, the character $\chi_y(x)=(-1)^{x\cdot y}$ is nontrivial on every $V_i$. Translation by any $x_0\in V_i$ with $x_0\cdot y=1$ pairs opposite signs in the whole-line sum, which is therefore zero. Removing $x=0$ leaves exactly $-1$:
+\[
+\sum_{x\in V_i\setminus\{0\}}H_{xy}=-1\qquad(y\in Y,\ 1\leq i\leq t).
+\]
+On the first leg send the basis vector of each retained word to its row-group label; on the second do the same with a minus sign on punctured groups and a plus sign on the origin. Unretained basis vectors go to zero. On each of the other two legs keep the retained singleton columns, renumbered identically, and kill the rest. All four maps are separate. The punctured row sums become $+1$ and the origin row already has coefficient $+1$. The output is exactly $X_{m,k}$. The optional origin row increases $m$ by one; it never shares a label with a puncture.
+
+With $t=q/2$, the product is $(q/2+1)^2(q-1)=\tfrac14 q^3(1+O(1/q))$. Because $n=2\log_2 q$, dividing its binary logarithm by $n$ gives the asserted limiting exponent. 
+\end{proof}
+
+\textbf{Flat-value caveat.} The spread restriction and \cite[Prop.~C.11(a)]{eto} give the direct certificate $F(T_{\rm CZ})\geq 3\ln 2$ for every flat. This is \emph{not} a new improvement to the flat value: \cite[Thm.~7.8]{eto} already proves $F(T_{\rm CZ})=4\ln 2$ by a five-site argument. Its proof does not establish a corresponding four-site restriction.
+\newpage
+
+\tagline{CONVERSE \quad / \quad WHAT THE UPPER BOUND DOES AND DOES NOT COVER}
+\section*{3. A finite bound for disjoint grouping maps}
+For each shared branch $s\in[J]$, allow a row word $x$ to contribute to at most one output row, with weight $P_{i,(s,x)}$; use $Q_{j,(s,y)}$ on the column side. The weights are the \emph{effective products} of the scalars on the two paired legs. Each of $P,Q$ has at most one nonzero entry in each column. Groups may depend on the branch and may discard words. Before any diagonal rescaling on output labels, the coefficient array is
+\[
+ B=P D Q^{\mathsf T},\qquad D=\coef(H,\ldots,H)\quad (J\text{ blocks}).
+\]
+Exactly when $B$ has rank one with no zero entry, rational diagonal rescaling on one leg in each pair makes every coefficient one: fix a nonzero pivot, factor $B=u v^{\mathsf T}$ over $\QQ$, and divide by the two factors on their respective legs.
+
+\begin{theorem}\label{thm:upper}
+Suppose $P,Q$ are integral with entry magnitudes at most $L_P,L_Q$, respectively, and $B$ is a rank-one $m$-by-$k$ array with no zero entry. Then
+\[
+ mk\leq J L_P L_Q\,N^{3/2}.
+\]
+\end{theorem}
+\begin{proof}
+Write $a_i=\|P_{i,*}\|_2$ and $b_j=\|Q_{j,*}\|_2$. These are nonzero. Within each matrix the row supports are disjoint, including after concatenating all branches. Dividing rows by their norms gives matrices with orthonormal rows. As $HH^{\mathsf T}=NI$, the operator norm of $D$ is $\sqrt N$. Hence the matrix $B'_{ij}=B_{ij}/(a_i b_j)$ has operator norm at most $\sqrt N$. It is rank one, so its squared Frobenius norm equals its squared operator norm. Now $B_{ij}$ is a nonzero integer, and Cauchy--Schwarz gives
+\[
+ N\ \geq\sum_{i,j}\frac{|B_{ij}|^2}{a_i^2 b_j^2}
+ \ \geq\left(\sum_i a_i^{-2}\right)\left(\sum_j b_j^{-2}\right)
+ \ \geq\frac{m^2 k^2}{(\sum_i a_i^2)(\sum_j b_j^2)}.
+\]
+At most $JN$ entries per side are nonzero, so $\sum_i a_i^2\leq JN L_P^2$ and $\sum_j b_j^2\leq JN L_Q^2$. Substituting and taking square roots proves the claim.
+\end{proof}
+
+Thus for sequences with $J,L_P,L_Q=2^{o(n)}$ the supremum of achievable limiting exponents in this class is exactly $3/2$. For rational weights, require one common rational scale for \emph{all} row-side weights and one for \emph{all} column-side weights across every branch, making them integral with the stated magnitude bounds. Merely bounding individual denominators is insufficient for this proof. Neither arbitrary rational weights nor overlapping, general linear maps are covered.
+
+\begingroup\small
+\begin{thebibliography}{2}\setlength{\itemsep}{0pt}
+\bibitem{eto} T. Eto, \emph{The Integers We Thought We Knew}, \href{https://arxiv.org/abs/2612.39031v1}{arXiv:2612.39031v1} (2026), \S\S7.4, 7.6 and Appendix C.
+\bibitem{spread} M. Lavrauw and G. Van de Voorde, \emph{Field reduction and linear sets in finite geometry}, \href{https://arxiv.org/abs/1310.8522}{arXiv:1310.8522}.
+\end{thebibliography}
+\endgroup
+{\footnotesize\itshape Status: internally AI-checked, not externally refereed. No claim of publication priority.}
+\end{document}

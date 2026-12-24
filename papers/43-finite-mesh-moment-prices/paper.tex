@@ -1,0 +1,89 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.82in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue}
+\newtheorem{thm}{Theorem}\newtheorem{lem}[thm]{Lemma}\newtheorem{cor}[thm]{Corollary}
+\newcommand{\R}{\mathbb R}\newcommand{\dd}{\,\mathrm d}
+\title{Exact finite-site prices for binary moment tensors on a line}
+\author{Research note and independent AI proof check}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a positive finite mixture of powers of distinct real binary vectors in affine coordinates, on an arbitrary ordered mesh, every compatible Euclidean spectral price is the sum of the gap lengths times the logarithms of the corresponding flattening ranks. A tensor-train construction proves the upper bound. In the opposite direction, nested covers by rectangular alphabets give exact decoders with asymptotically optimal auxiliary wire dimensions. Positive Gaussian quadrature removes minimum mesh-size restrictions. We obtain the exact deficit on the uniform grid and the divergent growth rate for a positive measure of infinite support. The result is specific to this moment family, not a cut formula for arbitrary tensors.
+\end{abstract}
+
+\section{Statement}
+Throughout $\log=\log_2$. We use a compatible real Euclidean spectral price $H$ in the sense of Bryant and Tupper~\cite[Thm.~6]{BT}. The proof uses only monotonicity under sitewise linear maps, additivity on tensor products, compatibility under grouping at the same site and unit padding, and the price $|u-v|\log q$ of the wire $E_{uv}(q)=\sum_{i=1}^q e_i\otimes e_i$. Orthogonality, positivity, or norm bounds on the local maps are \emph{not} stipulated. A nonzero local scalar or one-site tensor has zero price.
+\begin{thm}\label{main}
+Let $x_1<\cdots<x_N$ be any finite mesh on the real line, $d_j=x_{j+1}-x_j$. Fix distinct $\lambda_1,\ldots,\lambda_r\in\R$, $c_a>0$ and $v_a=(1,\lambda_a)$. Place one leg of $T_N=\sum_{a=1}^r c_a v_a^{\otimes N}$ at each site. Then
+\[
+ H(T_N)=\sum_{j=1}^{N-1} d_j\log \min\{r,j+1,N-j+1\}.
+\]
+The empty sum for $N=1$ is zero.
+\end{thm}
+
+\paragraph{Upper bound.} The flattening across the $j$th gap factors through the weighted Vandermonde matrices of degrees $j$ and $N-j$: repetitions of rows and columns correspond to binary words of equal Hamming weight. Its rank is at most $b_j=\min(r,j+1,N-j+1)$. It is exactly $b_j$: the leading $b_j$-square moment block is the Gram matrix of the first $b_j$ monomials in the positive discrete measure, hence is positive definite. The tensor-train factorization of Oseledets~\cite[Thm.~2.1]{TT} realizes $T_N$ as local linear images of the product of adjacent wires of these dimensions. Indeed, pair the auxiliary indices of adjacent cores by each wire and apply each core as a map to its physical leg. This gives $H(T_N)\le\sum_j d_j\log b_j$. Rank alone does not justify the reverse inequality.
+
+\section{A constructive lower bound}
+First suppose the tensor is given with $s\ge2$ distinct nodes of nonzero weights and $N\ge2s-2$. In $m$ copies let
+\[
+ u_a=v_{a_1}\otimes\cdots\otimes v_{a_m},\quad
+ w_a=\prod_{i=1}^m c_{a_i},\quad a\in[s]^m .
+\]
+After grouping at each site the tensor is $\sum_a w_a u_a^{\otimes N}$. Contract all sites other than the first and last $s-1$ with the $m$th power of the covector $(1,0)$. This preserves all the $w_a$. The two reserved groups never overlap.
+
+\begin{lem}[Nested rectangular covers]\label{cover}
+For each box $B=\prod_i B_i$ with $|B_i|=t\ge3$, one can cover it by at most
+\[
+ L_t=\left\lceil\left(\frac{t}{t-1}\right)^m(m\ln t+1)\right\rceil
+\]
+children, each omitting one letter from each coordinate.
+\end{lem}
+\begin{proof}
+Omit a uniformly random letter independently in each coordinate. A fixed word survives with probability $p=((t-1)/t)^m$. Sampling $L_t$ children independently, the probability of missing any word is at most $t^m(1-p)^{L_t}\le e^{-1}<1$.
+\end{proof}
+
+Start from $B=[s]^m$ and apply Lemma~\ref{cover} separately at each node, down to size-two alphabets. Keep different paths as different indices even if the same box occurs twice. For every node define a real-valued mask on all words: $f_{\rm root}=1$; for a child $C$ of $B$ which omits $b_i$ from coordinate $i$, put
+\[
+ f_C(a)=f_B(a)\prod_{i=1}^m (\lambda_{a_i}-\lambda_{b_i}).
+\]
+By induction $f_C$ is nonzero exactly on $C$.
+
+\paragraph{Local construction and wire accounting.} Work outward starting at site $x_{s-1}$, where the input index is the dimension-one root. At site $x_{t-1}$, for $t=s,s-1,\dots,3$, the arriving index is the vector $\sum_B f_B(a)e_B$ for nodes at side $t$. Together with the local physical $u_a$, it is mapped to $\sum_C f_C(a)e_C$. Row $C$ is the parent coordinate covector times $\bigotimes_i(-\lambda_{b_i},1)$ on the physical space. This is a single linear map, not a choice of operation depending on an unknown word. Pass the new index over edge $j=t-2$ to $x_{j}$. There are at most
+\[
+ M_j=\prod_{t'=j+2}^{s}L_{t'}
+ \le \left(\frac{s}{j+1}\right)^m(m\ln s+2)^{s-j-1}
+\]
+such indices. If necessary pad to $M_j$. To transmit the index, multiply by $E_{x_jx_{j+1}}(M_j)$ and contract the two indices at the sender by the Kronecker pairing; the receiving copy is precisely the transmitted vector. This local restriction costs $d_j\log M_j$, not zero. Repeat the mirror protocol in the right block, across edges $N-j$ with costs $d_{N-j}\log M_j$.
+
+\paragraph{Exact endpoint decoding.} For each word $a$ choose one size-two leaf $B(a)$ containing it. On this leaf the $2^m$ vectors $u_{a'}$, $a'\in B(a)$, form a basis of $(\R^2)^{\otimes m}$: in each coordinate two distinct affine points give independent vectors. In the output row labeled $a$, read only the index of $B(a)$, apply the dual basis covector for $a$, and divide by $f_{B(a)}(a)$. For input $a'$ outside the leaf its mask kills the contribution; for $a'$ inside the leaf the dual basis kills it unless $a'=a$. These simultaneous fixed output rows yield $e_{a'}$ exactly. Use this decoder independently at both endpoints. For $s=2$ the untransmitted root itself is already a leaf. Thus one obtains $\sum_a w_a e_a\otimes e_a$, locally equivalent to a rank-$s^m$ end-to-end wire since every $w_a\ne0$. All costed restrictions compose; no measurements, probabilistic postselection, approximate maps or free remote contractions are required. Hence
+\[
+ mH(T_N)+\sum_{j=1}^{s-2}(d_j+d_{N-j})\log M_j
+ \ \ge\ m(x_N-x_1)\log s .
+\]
+Divide by $m$ and let $m\to\infty$ with $s,N$ fixed. On boundary edge $j\le s-2$ the deficit is at most $d_j\log(s/(j+1))$, and likewise at the other end. Every other edge contributes its full $d_j\log s$. This proves the lower bound with $s$ in place of $r$. The case $s=1$ is a product tensor.
+
+\section{Removing the mesh restriction}
+Set $s=\min(r,\lfloor N/2\rfloor+1)$ for $N\ge2$. If $s=r$ the preceding proof applies. Otherwise use positive $s$-node Gaussian quadrature for the measure $\mu=\sum_a c_a\delta_{\lambda_a}$. Here is a brief proof. The monic degree-$s$ polynomial $p_s$ orthogonal to degrees below $s$ exists since the corresponding moment Gram matrix is positive definite. It has $s$ distinct real roots in the interior of the convex hull of the support: if fewer, multiply $p_s$ by the product of the factors at its interior sign changes. The product then has fixed sign on the support and nonzero integral (more than $s$ support points), contradicting orthogonality. Write the roots as $z_i$, and set $\gamma_i=\int \ell_i\dd\mu$ for the degree-$s-1$ Lagrange cardinal polynomials. Division by $p_s$ and orthogonality give $\int h\dd\mu=\sum_i\gamma_i h(z_i)$ for $\deg h\le2s-1$. Taking $h=\ell_i^2$ proves $\gamma_i>0$. The entries of $T_N$ are moments up to degree $N\le2s-1$, so the new mixture gives the same tensor. Now $N\ge2s-2$ and $\min(s,j+1,N-j+1)=b_j$ on every cut. This includes $N=2$. The same proof works for positive finite Borel measures of infinite support provided all moments used exist; assuming finite absolute moments of every order suffices and avoids truncation qualifications at even $N$.
+
+\begin{cor}[Uniform sampling]
+For $x_j=(j-1)/(N-1)$ with $N\ge\max(2,2r-2)$, the deficit from $\log r$ is exactly
+\[
+ \log r-H(T_N)=\frac{2}{N-1}\sum_{q=2}^{r-1}\log(r/q),
+\]
+with empty sums zero. For an infinite-support positive measure with all absolute moments finite, the same mesh satisfies
+\[
+ H(T_N)=\log N-\log(2e)+O((\log N)/N).
+\]
+\end{cor}
+\begin{proof}
+For finite $r$, only the two boundary segments have smaller ranks; sum their logarithmic deficits. For infinite support Theorem~\ref{main} holds with $r=\infty$ by the quadrature reduction. Writing $N=2h$ or $2h+1$, the product of the $N-1$ cut ranks is respectively $(h!)^2(h+1)$ or $((h+1)!)^2$. Stirling's formula after taking logarithms and dividing by $N-1$ gives the claimed constant.
+\end{proof}
+\paragraph{Scope and attribution.} The construction addresses a particular finite-marginal question motivated by the continuum direction of Bryant and Tupper~\cite[\S7]{BT}. The positive moment and binary local hypotheses matter. Our results neither settle the full continuum problem nor identify a universal price rule on arbitrary line tensors. Tensor-train upper bounds, moment matrix ranks and Gaussian quadrature are classical; the substantive lower-bound argument here is the explicit masked decoder with accounted auxiliary wires. The argument was independently re-derived by an AI reviewer, not externally peer-reviewed. No priority claim is made.
+
+\begin{thebibliography}{9}
+\bibitem{BT} D.~Bryant and P.~Tupper, \emph{Euclidean Tensor Geometry and Diversity Theory}, \href{https://arxiv.org/html/2612.34058v1#S6}{arXiv:2612.34058v1}, Thm.~6 and \S7 (2026).
+\bibitem{TT} I.~V. Oseledets, \emph{Tensor-train decomposition}, SIAM J. Sci. Comput. 33 (2011), 2295--2317, Thm.~2.1, \href{https://doi.org/10.1137/090752286}{doi:10.1137/090752286}.
+\end{thebibliography}
+\end{document}

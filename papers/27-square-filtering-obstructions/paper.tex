@@ -1,0 +1,94 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=.90in]{geometry}\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{thm}{Theorem}\newtheorem{lem}{Lemma}
+\DeclareMathOperator{\rank}{rank}\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\tr}{tr}
+\newcommand{\C}{\mathbb C}\newcommand{\F}{\mathbb F_2}\newcommand{\op}{\mathrm{op}}\newcommand{\Sym}{\mathrm{Sym}}\newcommand{\ket}[1]{\lvert#1\rangle}
+\setlength\parindent{1em}\setlength{\parskip}{3pt}
+\begin{document}
+\begin{center}{\LARGE Two obstructions to filtering the square tensor \(W'_2\)}\\[6pt]
+{\small Mathematical note \(\cdot\) 24 December 2026 \(\cdot\) AI-assisted, not peer reviewed}
+\end{center}
+\noindent{\bf Abstract.} We study a proposed route from powers of a four-qubit tensor to full-support paired-diagonal tensors. For conjugately matched compression in a specified local basis, the exact minimum opposite flattening rank is a binary-cube sumset minimum. The compressed tensor has closed determinant-one orbit, so semistable degeneration does not remove this obstruction. With four independent stabilizer projections we prove a different bound, \(3^{n-o(n)}\), whenever the combined check dimension is \(o(n)\). Neither result decides the flat price or the unrestricted asymptotic problem.
+
+\section{Conventions and normal forms}
+In leg order \(a,a',b,b'\), write \(T_C=\sum c_{ij}\ket{i\,i\,j\,j}\), \(X_2=T_{\boldsymbol 1}\) for the binary all-ones coefficient matrix, and \(W'_2=X_2+2\ket{0101}+2\ket{1010}\). In Eto's terminology this lift is the example in Remark 7.14 and Appendix C.6 of \cite{eto}; the one-copy full-format obstruction there is prior work. Call the grouping \((a,b)|(a',b')\) transverse, and \((a,a')|(b,b')\) opposite. All groups and tensor products in this note are over \(\C\), except for binary labels. Group \(n\) copies sitewise at the four legs. The target of a \emph{full-format} projective degeneration has the same local spaces as the source after the specified filtering; no further projection to lower local dimensions is allowed.
+
+The transverse matrix is \(K=I_4+2(E_{14}+E_{41})\) in lexicographic order. For Pauli \(X,Y,Z\), swap \(P\) and \(J=iY\), direct multiplication gives
+\[
+(I\otimes Z)(I\otimes X)K(I\otimes X)(Z\otimes I)
+=2P-I=X\otimes X+Y\otimes Y+Z\otimes Z .
+\]
+In this display the two matrix factors are on the two opposite pairs of legs. Conjugating the second matrix factor by \(J\) sends \(\sigma\) to \(-\bar\sigma\) for \(\sigma=X,Y,Z\). Absorb the common minus sign. The opposite flattening is now \(\sum_\sigma |\sigma\rangle\langle\sigma|\), vectorizing matrices by their two indices. The three matrices can equivalently be the real \(X,Z,XZ\); their phases do not affect the Gram matrix. Call this the \emph{Weyl basis form}. Right-multiplying each of the two matrix factors by real \(J\) gives three orthogonal symmetric matrices \(\sigma J\) of Hilbert--Schmidt norm \(\sqrt2\); their Gram sum is \(2\Pi_{\Sym^2\C^2}\). Call this the \emph{symmetric basis form}. All these changes are products of one-site unitary maps. The physical changes, up to phases, are Pauli matrices, so stabilizer sectors are carried to stabilizer sectors.
+
+\section{Matched filters and product spaces}
+Let \(V=(\C^2)^{\otimes n}\). The symmetric basis form, up to a nonzero scalar, is the opposite Gram matrix \(Z_0=\Pi_{\Sym^2\C^2}^{\otimes n}\) on \(V\otimes V\), with the evident permutation of factors. Compress the row sites by arbitrary surjections \(A:V\to\C^a,\ B:V\to\C^b\), and the column sites by their complex conjugates, respectively. In these bases the filtered Gram matrix is
+\(Z=(A\otimes B)Z_0(A\otimes B)^*\).
+Matching in this statement is with respect to the indicated Gram identification, not an arbitrary unmatched quadruple on \(W'_2\).
+
+\begin{thm}\label{t:min}
+The minimum of \(\rank Z\) over these filters equals
+\[
+\min_{\substack{S,T\subseteq\{0,1\}^n\\|S|=a,\ |T|=b}}|S+T|,\qquad S+T\subseteq\mathbb Z^n .
+\]
+In particular \(\rank Z\ge(ab)^{\log_4 3}\); the exact minimum for \(a=b=2^k\) is \(3^k\).
+Every such filtered tensor has closed orbit under the product of the four local special linear groups.
+\end{thm}
+\begin{proof}
+Identify vectors in \(V\) with multiaffine polynomials by the monomial basis. In each coordinate symmetrization maps the four basis vectors indexed by \((s,t)\) into the three symmetric vectors indexed by \(s+t\); up to an invertible diagonal change of output basis it maps \(\ket{s,t}\) to \(x^{s+t}\). Thus \(\rank Z=\rank(Z_0(A\otimes B)^*)=\dim(UV')\), where \(U=\mathrm{im}(A^*)\), \(V'=\mathrm{im}(B^*)\) and \(UV'\) denotes the ordinary product span. Echelon bases in any monomial order give distinct leading exponents \(S,T\) within each basis. Products attain every element of \(S+T\) as a leading exponent, so at least \(|S+T|\) products are linearly independent. Monomial spaces attain this for any chosen \(S,T\) and can be realized as the two images. The cube sumset estimate is Woodall's two-set inequality \cite{bm}; a common coordinate \(k\)-subcube attains \(3^k\).
+
+A polynomial ring is an integral domain, so \(Z_0(A^*u\otimes B^*v)\ne0\) for nonzero \(u,v\). Hence \(\langle u\otimes v,Z(u\otimes v)\rangle\ge c>0\) on unit product vectors by compactness. For \(H=C\otimes D\), \(C\in\mathrm{SL}_a,\ D\in\mathrm{SL}_b\), evaluation on a pair of top left singular vectors gives
+\[
+\|HZH^*\|_F\ge c\,\|C\|_{\op}^2\|D\|_{\op}^2 .
+\]
+The two operator norms are at least one. A norm-minimizing sequence is thus bounded and has a convergent subsequence in the determinant-one groups. At its minimum the four one-leg marginals of the vectorized Hermitian matrix are paired by complex conjugation. Differentiation in any traceless Hermitian direction \(L\) at a row site and \(\bar L\) at the paired column site therefore gives twice the corresponding one-leg derivative; it vanishes. Both row marginals and their conjugates are scalar. The moment map for the full product of four special linear groups vanishes, proving closedness by Kempf--Ness \cite{kn}.
+\end{proof}
+
+We use two standard affine invariant-theory facts. Each affine orbit closure for the product \(G\) of local special linear groups has a unique closed \(G\)-orbit, and a point is semistable exactly when some positive-degree homogeneous invariant is nonzero there. If \(y\ne0\) is a semistable limit in projective space, write \(\lambda_i g_i x\to y\) with \(g_i\in G\). An invariant \(f\) nonzero at \(y\) gives \(\lambda_i^{\deg f} f(x)\to f(y)\ne0\). A subsequence of \(\lambda_i\) converges to a finite nonzero scalar, so a scalar multiple of \(y\) belongs to the affine orbit closure of \(x\). This also applies to full-format limits of arbitrary local matrices since invertible local matrices are dense and their determinant scalars can be absorbed in \(\lambda_i\).
+
+For a full-support \(T_C\) of format \(D^4\), the transverse determinant is a nonzero invariant, while its opposite rank is \(\rank C\le D\). Theorem~\ref{t:min} and closedness exclude it from projective degenerations of every matched filtered source with \(a=b=D>1\). The strict inequality here is already implied by \(|S+T|\ge |S|+|T|-1\), by ordering both sets lexicographically and concatenating two increasing translated chains.
+
+\section{Independent stabilizer sectors}
+Let \(N=2^n\), \(\mathcal V=\F^{2n}\) with the standard symplectic form. Use real Weyl matrices \(E_{(x,z)}=X^x Z^z\), coordinatewise. In the Weyl basis form, the tensor is proportional to
+\[
+W=\sum_{v\in\Omega} \ket{E_v}\otimes\ket{E_v},\qquad
+\Omega=(\F^2\setminus\{0\})^n .
+\]
+Choose any four isotropic check spaces \(S_i\le\mathcal V\) and, independently, a consistent joint eigenspace of their phase-adjusted Weyl checks. Denote the orthogonal code projectors by \(P_i\), their images by \(H_i\), and set \(B=S_1+\cdots+S_4,\ r=\dim B\). We examine \(x=(\bigotimes_i P_i)W\) in the retained format \(\bigotimes_i H_i\). Invertible logical changes of basis do not matter.
+
+\begin{thm}\label{t:stab}
+Every nonzero semistable same-format projective degeneration \(y\) of \(x\) satisfies
+\[
+\rank_{\rm opposite}(y)\ \ge\ 2^{-r}\,3^{\,n-3r\log 2/\log(16/15)} .
+\]
+When \(r=o(n)\), the lower bound is \(3^{n-o(n)}\). In particular a full-support paired-diagonal target of compatible retained format, whose opposite rank is at most \(2^n\), is excluded for all sufficiently large \(n\).
+\end{thm}
+\begin{proof}
+For \(\ell\in B^\perp\), conjugation by \(E_\ell\) sends each matrix \(E_v\) to \(\pm E_v\), so simultaneous conjugation fixes \(W\). The conjugation action on vectorized matrices is \(E_\ell\otimes E_\ell\) since the Weyl matrices are real orthogonal. Each \(P_i\) commutes with \(E_\ell\), so \(x\) is fixed by the induced finite unitary symmetry on its four legs.
+
+Let \(G=\prod_i\mathrm{SL}(H_i)\). In each factor take the subgroup commuting with all restricted \(E_\ell\), and let \(G_0\) be their product. Every commuting operator on \(H_i\) extends by zero to a physical operator commuting with every \(E_\ell\). Expand it in the full Weyl basis: conjugation characters show that only \(E_b\) with \(b\in(B^\perp)^\perp=B\) occur. In particular the affine closure of \(G_0x\), embedded in the physical space, lies in
+\[
+\mathcal U=\mathrm{span}\{(\otimes_{i=1}^4 E_{b_i})W:\ b_i\in B\}.
+\]
+For any \(u\in\mathcal U\), write its opposite matrix in the two Weyl bases. For a generator, each nonzero entry has row index \(w=v+b_1+b_2\) and column index \(w+t\) with \(t=b_1+b_2+b_3+b_4\). Thus there are at most \(2^r\) shifted diagonal bands. For each fixed \(t\), at most \(2^{3r}\) quadruples contribute, as the first three determine the fourth. Its vector of coefficients indexed by \(w\) is a sum of at most that many product vectors. Each local vector is proportional to one of the sixteen four-entry vectors
+\[
+ \big((-1)^{\ell(v)}{\bf1}_{v\ne h}\big)_{v\in\F^2},
+ \qquad \ell\in(\F^2)^*,\ h\in\F^2 .
+\]
+Indeed the original full-weight condition omits one local symbol after translation, and left and right Weyl multiplication produce a linear-character sign up to a constant. All these vectors have support three.
+
+For clarity, a nonzero sum of \(M\) product vectors on \(n\) sites from a dictionary of at most \(h>1\) local rays of support at least \(s\) has support at least \(s^{\,n-\log M/\log(h/(h-1))}\). At the first site select a most frequent ray, appearing at least \(M/h\) times. If the sum factors through that ray, remove it, gaining a factor \(s\) in support and not increasing the number of terms. Otherwise contract by a linear functional annihilating the ray but not the sum. The support of the nonzero contraction cannot exceed the original support, and the term count drops by a factor at most \(1-1/h\). Iterating allows at most \(\log M/\log(h/(h-1))\) of the latter steps. This proves the asserted estimate. Applying it on any nonzero band, its number of nonzero entries is at least \(3^{n-3r\log2/\log(16/15)}\); all occupy distinct columns. Every basis row of the total matrix covers at most \(2^r\) columns. The union of the supports of any row basis covers every nonzero column, proving the bound for every nonzero \(u\in\mathcal U\).
+
+Finally, a semistable target forces \(x\) semistable by the projective normalization above. A minimal-norm point \(z\) in the closed set \(\overline{G_0x}\) exists and is nonzero, since otherwise \(x\) would be unstable. This point is fixed by the finite unitary symmetry. Its marginal \(\rho_i\) commutes with all restricted \(E_\ell\). Varying \(z\) with the exponential of the traceless Hermitian part of \(\rho_i\) in \(G_0\) yields
+\(\tr[(\rho_i-(\tr\rho_i)I/\dim H_i)^2]=0\).
+Thus all one-site marginals are scalar and \(Gz\) is closed. Up to a scalar it is the closed orbit in the affine closure of \(Gy\), by uniqueness and projective normalization. Matrix rank cannot increase on passage to that closure; hence \(\rank(y)\ge\rank(z)\), and the lower bound above applies. The opposite rank is unchanged by embedding logical spaces isometrically in physical spaces. For compatible rectangular \(T_C\) the diagonal transverse determinant is again a nonzero special-linear invariant, and its opposite rank is at most the smaller pair dimension.
+\end{proof}
+
+\paragraph{Scope.} The common check span, not the number of input copies alone, controls Theorem~\ref{t:stab}. It need not be isotropic itself. Matched filters need not be stabilizer filters; independent filters in the second theorem need not be matched. General unmatched nonstabilizer projections, arbitrary dimension losses, auxiliary sites and the price of \(W'_2\) for all flats are not settled. These are AI-checked results, with no priority or publication claim.
+
+\begin{thebibliography}{9}\small
+\bibitem{eto} T. Eto, \emph{The integers we thought we knew}, \href{https://arxiv.org/html/2612.39031v1}{arXiv:2612.39031v1}, Remark 7.14 and Appendix C.6 (2026).
+\bibitem{bm} D. R. Woodall, A theorem on cubes, \emph{Mathematika} 24 (1977), 60--62. See also L. Becker, P. Ivanisvili, D. Krachun and J. Madrid, \href{https://arxiv.org/abs/2404.04486}{Discrete Brunn--Minkowski inequality for subsets of the cube} (2024).
+\bibitem{kn} G. Kempf and L. Ness, The length of vectors in representation spaces, in \emph{Algebraic Geometry}, Lecture Notes in Mathematics 732 (1979), 233--243.
+\end{thebibliography}
+\end{document}

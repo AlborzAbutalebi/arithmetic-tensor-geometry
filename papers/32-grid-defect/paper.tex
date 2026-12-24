@@ -1,0 +1,162 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\al}{\alpha}
+\title{\vspace{-18pt}How often can a flat underprice a square lift?}
+\author{Mathematical research note}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a geometric flat, a uniform grid of integral lifts of the crossed-wire tensor
+has few points of any fixed positive price deficit. The exceptional fraction is
+at most \(1/(N\alpha)\), where \(N\) is the number of choices per coordinate
+and \(\alpha\) depends only on the normalized deficit. The estimate comes
+from bounding how many derivatives of a tensor-power family can be separated
+from a maximal-price value, and then counting polynomial zeros with
+multiplicity. The exceptional set can depend on the flat.
+\end{abstract}
+
+\section*{The defect bound}
+Use the square placement \(y=(({-1},0),(1,0),(0,{-1}),(0,1))\), the
+same \(q\)-element alphabet on all four legs (\(q\ge 2\)), and
+\(X_q=\sum_{i,j=1}^{q}e_i\otimes e_i\otimes e_j\otimes e_j\).
+All logarithms are natural. Write \(w>0\) for the normalized mean width
+of the placement and \(M=4\log q\). Two inputs from Eto \cite{eto} are
+essential: every nonzero rational tensor \(T\) in this format has
+\(0\le F(T)\le M=F(X_q)\); and for a flat \(F\), the function
+\(\phi(T)=\exp(F(T)/w)\), with \(\phi(0)=0\), is subadditive for
+ordinary sums, multiplicative for sitewise tensor products, and invariant
+under nonzero rational scalar multiplication and local basis permutations.
+The sum law is why this statement is for flats, not all preflats.
+
+Let \(h(u)=-u\log u-(1-u)\log(1-u)\), with continuous endpoint values.
+Define \(\al(d)\) as the inverse on \([0,\infty)\) of
+\(u\mapsto h(u)/(1-u)\), \(0\le u<1\); set \(\al(\infty)=1\).
+The derivative \(-\log(u)/(1-u)^2\) proves strict increase on \((0,1)\).
+
+\begin{theorem}\label{thm}
+Let \(T(t)=X_q+L(t)\) for any rational linear map \(L\) from
+\(\Q^k\) into the square format (\(k\ge1\)). Let \(\mathcal S=S_1\times
+\cdots\times S_k\), where each \(S_i\subset\Q\) has \(N\) distinct
+elements. For \(t\) uniform in \(\mathcal S\) write
+\(d_t=(M-F(T(t)))/w\), or \(+\infty\) if \(T(t)=0\). For each flat \(F\),
+\[
+ \E_t\,\al(d_t)\le N^{-1},\qquad
+ \Pr_t[d_t\ge d]\le \min\{1,(N\al(d))^{-1}\}\quad(d>0).
+\]
+The estimate has no dependence on \(q,k\), or coefficient heights.
+\end{theorem}
+\newpage
+\section*{Proof}
+Put \(C=M/w\). For every grid site with \(d_t>0\) fix
+\(0\le b_t<\al(d_t)\), and put \(b_t=0\) elsewhere. For \(v\in\Q^k\),
+the \(j\)-th directional coefficient of \(T(t+zv)^{\otimes n}\) is an
+ordinary sum of \(\binom{n}{j}\) tensors, local permutations of
+\(T(t)^{\otimes(n-j)}\otimes L(v)^{\otimes j}\). If \(T(t)\ne0\), then,
+writing \(u=j/n\), its \(\phi\)-value is bounded by
+\[
+ \binom{n}{j}\exp\!\big((n-j)(C-d_t)+jC\big)
+ \ \le\ \exp\!\big(n[C-(1-u)d_t+h(u)]\big).
+\]
+For \(0\le u\le b_t\) and \(d_t>0\) finite, \((1-u)d_t-h(u)>0\)
+by the choice of \(b_t\). Compactness and finiteness of the grid give
+a strictly positive uniform margin \(\eta\) across these sites. At a
+zero tensor all coefficients with \(j<n\) vanish. Thus every coefficient
+with \(0\le j<b_t n\) has \(\phi\)-value at most \(e^{n(C-\eta)}\);
+if all such coefficients vanish, any \(\eta>0\) works.
+
+All the directional coefficients belong to the span of the coefficient
+tensors of the single vector-valued polynomial
+\(P_n(x)=T(x)^{\otimes n}\) of total degree at most \(n\).
+The rational span of the designated small coefficients therefore has
+dimension at most \(\binom{n+k}{k}\), even though \(v\) ranges over
+infinitely many directions. Choose its basis \emph{from those coefficients}.
+Any rational linear combination of basis elements has \(\phi\)-value
+at most \(\binom{n+k}{k}e^{n(C-\eta)}\). For all large \(n\) this is
+strictly less than
+\(\phi(X_q^{\otimes n})=e^{nC}\); here \(k\) and the grid are fixed.
+
+There is a rational linear functional \(\ell_n\) vanishing on that span
+and nonzero at \(X_q^{\otimes n}\). Then \(p_n=\ell_n\circ P_n\)
+is a scalar polynomial of total degree at most \(n\), nonzero because
+\(p_n(0)\ne0\). At each \(t\), its directional coefficients in all
+degrees \(j<b_tn\) vanish for every rational \(v\). Each such coefficient
+is the corresponding homogeneous Taylor polynomial in \(v\); since
+\(\Q\) is infinite, all its coefficients vanish. In particular the
+ordinary vanishing multiplicity of \(p_n\) at \(t\) is at least
+\(\lfloor b_t n\rfloor\). The multiplicity Schwartz--Zippel bound
+\cite{dkss} yields
+\[
+ \sum_{t\in\mathcal S}\lfloor b_t n\rfloor\le n N^{k-1}.
+\]
+For completeness, if a nonzero polynomial has leading coefficient
+\(a(x_1,\ldots,x_{k-1})\) in its last variable of degree \(l\) in that
+variable, differentiate in the first \(k-1\) variables to the first
+nonzero coefficient of \(a\) at the base point, of order \(r\).
+On this fiber the resulting univariate polynomial has degree \(l\) and
+root multiplicities at least the original point multiplicities minus
+\(r\). Thus the sum on the fiber is at most \(Nr+l\). Induction on
+\(k\), using \(\deg a\le n-l\), gives the displayed bound.
+Dividing by \(n\), sending \(n\) to infinity and then increasing each
+\(b_t\) to \(\al(d_t)\) proves the mean bound. The tail bound follows by
+monotonicity. \hfill\(\square\)
+
+\newpage
+\section*{Simultaneous product bound and application}
+\begin{corollary}
+Suppose \(N\ge2\) and all tensors on the grid are nonzero. Form
+\(V_{\mathcal S}=\bigotimes_{t\in\mathcal S}T(t)\) with legs grouped
+sitewise. For all flats simultaneously,
+\[
+ 0\le M-\frac{F(V_{\mathcal S})}{N^k}
+ \le 2w h(1/N)+\frac{2M}{N}.
+\]
+\end{corollary}
+\begin{proof}
+Write \(a_t=\al(d_t)\). As \(F(T(t))\ge0\), we have \(d_t\le C\).
+For \(a_t\le1/2\), \(d_t=h(a_t)/(1-a_t)\le2h(a_t)\).
+Meanwhile \(\Pr(a_t>1/2)\le2/N\). Jensen's inequality, the mean bound,
+and monotonicity of \(h\) on \([0,1/2]\) imply
+\[
+ \E d_t\le 2\E h(a_t)+2C/N\le 2h(1/N)+2C/N .
+\]
+Multiply by \(w\) and use product additivity.
+\end{proof}
+
+For the square-lift application take one coordinate per tensor entry,
+choose each entry of \(R\) independently from an \(N\)-element set of
+integers, and set \(T=X_q+2R\). All grid tensors are nonzero because
+their reductions modulo two are \(X_q\bmod 2\). For any fixed \(F\)
+and any fixed \(d>0\), at most a fraction \(1/(N\al(d))\) have price
+below \(M-wd\). For example, \(h(1/2)/(1-1/2)=2\log 2\):
+a normalized deficit of at least \(2\log 2\) occurs with probability
+at most \(2/N\). The same fixed tensor product in the corollary works
+for every flat, without a union bound over choices of \(F\). Its price
+per grid factor tends uniformly to \(M\) as \(N\to\infty\) at fixed \(q\).
+
+\paragraph{What this does not prove.}
+There is no assertion of a single exceptional set valid for all
+flats, of equality for any specified lift, or of the modular-minorant
+conjecture. The result quantifies possible deficits rather than excluding
+each of them. Eto's Proposition B.3 \cite{eto} gives qualitative
+Zariski-closedness of fixed-format sublevels by a tensor-power span
+argument. Here the added step is to bound \emph{multiplicities} of a
+separating polynomial to obtain a dimension-independent grid inequality.
+No assertion of publication priority or human peer review is made.
+
+\begin{thebibliography}{9}\small
+\bibitem{eto} T. Eto, \emph{The integers we thought we knew: Arithmetic tensor
+geometry through the proofs of Alp\"oge and OpenAI}, \S\S3, 7.3--7.5, 8.3
+and Proposition B.3. \href{https://arxiv.org/abs/2612.39031}{arXiv:2612.39031v1}.
+\bibitem{dkss} Z. Dvir, S. Kopparty, S. Saraf and M. Sudan,
+\emph{Extensions to the method of multiplicities, with applications to Kakeya
+sets and mergers}. \href{https://arxiv.org/abs/0901.2529}{arXiv:0901.2529}.
+\end{thebibliography}
+\end{document}
+

@@ -1,0 +1,90 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern}\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue}
+\newtheorem{theorem}{Theorem}\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}\newcommand{\ZZ}{\mathbb Z}\newcommand{\E}{\mathrm E}
+\DeclareMathOperator{\rk}{rank}
+\title{Removing both arithmetic errors for a single bipartite target}
+\author{Working note}
+\date{24 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+On a fixed finite party set, take an arbitrary rational source tensor and a target supported on just two parties, where it is an identity matrix. A two-error arithmetic witness with \(m\) copies at power \(n\) gives an exact rational restriction at the same power with at most \(C m\) copies. The factor \(C\) is independent of \(n\) for fixed height rate, precision and copy-budget exponent. Thus the two preorders in Eto's Question~4.13 coincide for this target class, even when arbitrarily many independent helper parties occur in the source. No equivalence for general targets, especially targets with two independent wires, follows. This is an internally prepared subcase, not a claim of publication priority.
+\end{abstract}
+
+\section{The arithmetic-to-exact step}
+Let \(V\) be a finite set with distinct \(a,b\in V\). The source \(T\) has finite nonempty alphabets \(Y_v\) and rational entries. The target \(\E_R\), for an integer \(R\ge1\), has entry \({\bf1}_{i=j}\) at \(a,b\) and singleton indices elsewhere. Write \(\langle m\rangle T\) for the direct sum of \(m\) copies with a common copy label at every party. At power \(n\) an exact restriction is a product of rational local matrices acting on \(\langle m\rangle T^{\otimes n}\). Thus it is a sum of \(m\) product images, with a single helper covector per helper in each summand. Exact asymptotic restriction \(\lesssim\) allows a subexponential number of copies and puts no height cap on these matrices.
+
+In the arithmetic preorder \(\preceq_M\) \cite[Def.~4.1]{eto}, for every \(\varepsilon>0\) and integer \(c\ge1\), some \(K\) works for every sufficiently large \(n\). A witness uses \(m\le2^{\varepsilon n}\) copies, dyadic local matrices of height \(\le Kn\), a high error with entries in \(2^{cn}\ZZ\), and a low error with entries of magnitude \(\le2^{-cn}\). In particular each local coefficient has magnitude at most \(2^{Kn}\). We use the denominator condition only as part of the definition; the determinant argument itself only needs magnitude control and rationality of the maps.
+
+\begin{theorem}[Same-power conversion]\label{th}
+Set \(h=|V|,\ D=\prod_{v\in V}|Y_v|,\ t=\max(1,\|T\|_{\max})\). Fix \(\varepsilon>0,\ K\ge0\), and an integer \(c>\log_2 R\). Define
+\[
+ d=c-\log_2R,\qquad
+ B=1+\log_2R+\varepsilon+\log_2D+\log_2t+hK.
+\]
+At every positive power \(n\) for which there is an arithmetic witness with these parameters and \(m\) copies, there is an exact rational restriction to \(\E_R^{\otimes n}\) with at most
+\(\left\lceil(1+B/d)m\right\rceil\) copies of \(T^{\otimes n}\).
+The construction uses rational row reduction of one summand of the given witness.
+\end{theorem}
+
+\begin{proof}
+Set \(N=R^n\). The target has only two nonsingleton indices, so the witness is a matrix identity \(I_N=P+G+L\), with \(P=\sum_{j=1}^{m}P_j\). Each \(P_j\) is an individual rational product image of \(T^{\otimes n}\) and is an \(N\times N\) matrix. The matrix \(A=P+L=I_N-G\) is integral and reduces to \(I_N\) modulo \(2\); hence \(\det A\) is odd and \(|\det A|\ge1\).
+
+The expansion of each entry of \(P\) has at most \(mD^n\) products. Each product contains one input entry of magnitude at most \(t^n\) and \(h\) local coefficients. Consequently
+\[
+ \|P\|_{\max}\le mD^nt^n2^{hKn},\quad
+ \|A\|_{\rm op}\le N(\|P\|_{\max}+2^{-cn})\le 2^{Bn}.
+\]
+Also \(\|L\|_{\rm op}\le N\|L\|_{\max}\le2^{-dn}\).
+Let \(r=\rk P\). On its kernel, of dimension \(N-r\), \(A\) acts as \(L\). By the min--max characterisation of singular values, the least \(N-r\) singular values of \(A\) are at most \(2^{-dn}\). Thus
+\[
+ 1\le|\det A|\le2^{Bnr-dn(N-r)},\qquad r\ge\frac{dN}{B+d}.
+\]
+In particular \(m>0\). Rank subadditivity gives a summand \(P_j\) of rank \(s\ge r/m\). Rational endpoint operations send this summand to \(I_s\); combine them with its local maps and retain its particular helper covectors. On \(\ell=\lceil N/s\rceil\) copies use these maps copywise, retain the copy label in disjoint blocks at the two endpoints, and merge the copy labels at the singleton helpers. This yields exactly \(I_{\ell s}\); projecting to \(N\) rows and columns gives \(I_N\). Finally \(\ell\le\lceil(1+B/d)m\rceil\). No bound on the heights of the new rational endpoint operations is asserted.
+\end{proof}
+
+\begin{corollary}
+For every rational source on \(V\), \(\E_R\preceq_M T\) if and only if \(\E_R\lesssim T\).
+\end{corollary}
+\begin{proof}
+In the forward direction apply Theorem~\ref{th} with half any desired positive copy exponent and with fixed integer \(c>\log_2 R\); the constant factor is absorbed at sufficiently large powers. The reverse implication for \(T\ne0\) is Eto's Proposition~4.12. If \(T=0\), exact comparison fails; the arithmetic comparison cannot supply an odd determinant as in the proof with \(P=0\).
+\end{proof}
+
+The same statement holds for any nonzero rational target with at most two nontrivial flattenings. Such a target is locally equivalent over \(\Q\) to a matrix in rank normal form padded by scalar parties. In making this reduction one uses transitivity and exact-restriction-implies-arithmetic, rather than assuming an arbitrary rational basis change preserves high errors entrywise.
+
+\section{The controlling rank and an example}
+Let \(q_n(T)\) be the largest rank of the \(a,b\) matrix obtained by contracting every other party of \(T^{\otimes n}\) independently against a rational covector. For \(T\ne0\), a nonzero coordinate gives \(q_n\ge1\), and tensoring contractions gives \(q_{n+k}\ge q_nq_k\). Thus \(Q(T)=\lim_nq_n^{1/n}=\sup_n q_n^{1/n}\) exists and is finite. The minimum exact copy count at power \(n\) is precisely
+\[
+              \left\lceil R^n/q_n(T)\right\rceil .
+\]
+The lower bound is rank subadditivity. For the converse take a contraction of rank \(q_n\) and use the same direct-sum construction as above. This proves equivalence of both comparisons to \(Q(T)\ge R\), including equality even when the one-copy ranks never reach \(R^n\). The ordinary tripartite maximal-Schmidt-rank interpretation precedes this note \cite{lqwd}; the arithmetic conversion, not that interpretation, is the point here.
+
+\begin{corollary}[Arithmetic monotonicity]\label{mono}
+Extend \(Q(0)=0\). For any rational \(S\preceq_M T\) on the same parties, \(Q(S)\le Q(T)\), for each chosen pair of terminals.
+\end{corollary}
+\begin{proof}
+For each \(k\) with \(q_k(S)>0\), \(\E_{q_k(S)}\) is exactly obtainable from \(S^{\otimes k}\). Also \(S^{\otimes k}\preceq_M T^{\otimes k}\): take the original witnesses at powers \(kn\), use copy exponent \(\varepsilon/k\), and regroup \(k\) consecutive letters on each leg. The height bound becomes \(kKn\), and precision \(ckn\) is at least \(cn\). By transitivity, \(\E_{q_k(S)}\preceq_M T^{\otimes k}\), whence \(q_k(S)\le Q(T^{\otimes k})=Q(T)^k\) by the rate characterisation and the defining subsequence limit. Take \(k\)-th roots and the supremum. If \(S=0\) the inequality is automatic.
+\end{proof}
+
+Consider an illustrative \(3\times3\times4\) tensor, with helper basis \(f_{ij}\), given by
+\[
+ T=\sum_{(i,j)\in\{(0,1),(0,2),(1,0),(2,0)\}}e_i\otimes e_j\otimes f_{ij}.
+\]
+Both cuts separating the endpoints have rank three. At power \(n\), each supported endpoint word pair uniquely identifies its helper word. Contractions therefore range over all matrices with that allowed support. Rows whose nonzero positions equal a fixed set of size \(k\) can interact only with columns having the complementary nonzero positions. This is a full \(2^k\)-by-\(2^{n-k}\) block; the blocks are on disjoint rows and columns and each achieves its maximum rank over \(\Q\). Hence
+\[
+ q_n=\sum_{k=0}^n\binom nk\,2^{\min(k,n-k)}.
+\]
+Bounding all exponents by \(n/2\) from above and taking the central binomial term from below gives \(Q(T)=2\sqrt2\). Thus \(\E_3\not\preceq_M T\), even though all endpoint-separating cut ranks are large enough. The example illustrates the arithmetic obstruction; no novelty is claimed for its ordinary matrix-space calculation. The maximal compression space obtained by adding the \((0,0)\) entry has this same rate in \cite[Thm.~15 and Lem.~18]{lqwd}; the spaces themselves are distinct.
+
+\section*{Scope and related results}
+The determinant mechanism is adapted from the matrix argument of \cite[\S5.1]{openai}; see also \cite[Rem.~B.1(c)]{eto}. Eto notes the ordinary two-party-domain equivalence, and Gehring \cite{gehring} treats three-party tensors with all flattening ranks of one tensor bounded by two, or a full three-party diagonal target and tight supply. A single wire of arbitrary rank with arbitrary independent helpers is not the full diagonal on all parties. The distinction matters for the proof: after the helper maps, each copy is a matrix whose exact resource is its rank. Two separate simultaneous wires have no such one-pair rank normal form. The argument has had a separate AI proof check. Neither independent scholarly priority nor external peer review is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{openai} OpenAI, \emph{Arithmetic tensor geometry}, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{11 December 2026 edition}, \S5.1.
+\bibitem{eto} T. Eto, \emph{The Integers We Thought We Knew: Arithmetic Tensor Geometry through the Proofs of Alp\"oge and OpenAI}, \href{https://arxiv.org/html/2612.39031v1}{version 1}, Definition 4.1, Proposition 4.12, Question 4.13 and Appendix B.
+\bibitem{gehring} D. Gehring, \emph{Two cases of Eto's Question 4.7}, \href{https://hexagonmath.org/pdf/2612.06053v1}{preprint}, December 2026. The question is numbered 4.13 in the Eto version above.
+\bibitem{lqwd} Y. Li, Y. Qiao, X. Wang and R. Duan, \emph{Tripartite-to-bipartite entanglement transformation by stochastic local operations and classical communication and the structure of matrix spaces}, \href{https://arxiv.org/abs/1612.06491}{arXiv:1612.06491}.
+\end{thebibliography}
+\end{document}

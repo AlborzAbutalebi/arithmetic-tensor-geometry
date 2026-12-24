@@ -1,0 +1,131 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor,hyperref,fancyhdr}
+\definecolor{ink}{HTML}{183B46}
+\hypersetup{colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink}
+\pagestyle{fancy}\fancyhf{}\lhead{\small RESEARCH NOTE}\rhead{\small Arithmetic tensor geometry}\cfoot{\thepage}
+\setlength{\headheight}{15pt}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}\newtheorem{corollary}{Corollary}
+\newcommand{\Cr}{\operatorname{Cr}}\newcommand{\GHZ}{\mathrm{GHZ}}\newcommand{\EPR}{\mathrm{EPR}}
+\newcommand{\width}{\operatorname{w}}\newcommand{\rk}{\operatorname{rank}}
+\begin{document}
+\begin{center}
+{\small\color{ink} PLACED TENSORS \quad / \quad THE SQUARE WITH ONE MISSING CELL}\\[9pt]
+{\LARGE\bfseries Exact prices on a line and a square obstruction}\\[5pt]
+{\large Shared labels, orthogonal projection and a limit on distillation}\\[6pt]
+{\small 24 December 2026 \quad $\cdot$ \quad AI-assisted draft; not peer reviewed}
+\end{center}
+
+\noindent\textbf{Abstract.} We construct a global Euclidean preflat by averaging an existing flat over one-dimensional orthogonal projections. On the three-cell square tensor its value is a one-dimensional integral, strictly less than the usual Crofton preflat. This proves that the preflat axioms do not fix this tensor's value, even with homogeneity and invariance under rigid motions. It also bounds what one class of proof can certify with auxiliary sites. Independently, we determine the price for every genuine flat on a line when the intervals carrying the basis labels share a point, for arbitrary support and nonzero coefficients. The prices of \emph{genuine planar flats} on this tensor are not determined here.
+
+\section{Problem and axioms}
+Work over $\mathbb Q$ and use natural logarithms. Place the row-label sites at $(\pm1,0)$ and the column-label sites at $(0,\pm1)$. Up to relabelling, the tensor in question is
+\[
+ T_0=\sum_{(x,y)\in\{(0,0),(0,1),(1,0)\}}
+           e_x\otimes e_x\otimes e_y\otimes e_y.
+\]
+Eto \cite[\S7.5]{eto} identifies the missing coefficient as an obstruction to the full-support square theorem. For a placement $z$, write $\width(z)$ for half the perimeter of its convex hull; a segment has width its length.
+
+A \emph{preflat} $F$ \cite[Def.~3.2]{eto} has $F(0)=0$, is monotone under rational local linear restrictions of nonzero tensors, adds on tensor products of nonzero tensors at the same legs, and is unchanged by regrouping legs at a common position or inserting unused one-dimensional legs (the push law). A binary wire at $p,q$ costs $|p-q|\log2$. Every preflat charges $\width(S)\log q$ for a diagonal $q$-label copied on $S$. A \emph{flat} also satisfies $F(B+C)\le\max(F(B),F(C))+\width(z)\log2$ for nonzero $B,C,B+C$. Equivalently, at positive width $w$, disjoint direct sums satisfy
+\[
+ F\!\left(\bigoplus_i B_i\right)=w\log\sum_i e^{F(B_i)/w}.
+\]
+We use existence of a homogeneous flat and the readable-label copying inequality \cite[Thm.~1.1, Prop.~5.2]{euclid}; the relevant geometric consequences and the restrictions/degeneration proof of copying are explained in \cite[\S\S3.1--3.3, 7.3]{eto}. In particular, adding or removing a copy of a basis label at a point between two existing copies has zero net price. For the construction it suffices to choose the homogeneous price system of \cite{euclid}.
+
+\newpage
+\section{Projection and evaluation}
+Fix that homogeneous flat $H$. For $u_\theta=(\cos\theta,\sin\theta)$, project every site $p$ to the point $(p\cdot u_\theta,0)$ of the same fixed line. Write $\pi_\theta z$ for the resulting placement and set
+\[
+ M(T;z)=\frac14\int_0^{2\pi}H(T;\pi_\theta z)\,d\theta.
+\]
+\begin{theorem}
+$M$ is a homogeneous, rigid-motion-invariant preflat. On the square above it has the value
+\[
+ M(T_0)=4\int_0^{\pi/4}\cos\theta\,\log(1+2^{\tan\theta})\,d\theta
+ \;<\;4(\sqrt2-1)\log2+(4-2\sqrt2)\log3=\Cr(T_0).
+\]
+The integral and Crofton value are approximately $2.40798208$ and $2.43554821$.
+\end{theorem}
+\begin{proof}
+Zero, product, monotonicity and push hold pointwise before integrating. The placement is continuous in $\theta$, as is its price: moving a leg of dimension $D$ from $p$ to $q$ costs at most $|p-q|\log D$, in either direction, by adjoining a wire and contracting locally. Ties in projected positions thus cause no problem. The wire law follows from $\tfrac14\int_0^{2\pi}|v\cdot u_\theta|\,d\theta=|v|$. Homogeneity is inherited. Translation invariance of $H$ and invariance of angular measure under orthogonal transformations give rigid-motion invariance of $M$.
+
+On $0<\theta<\pi/4$ put $c=\cos\theta$ and $s=\sin\theta$. The two row sites are at $\pm c$, and the two column sites at $\pm s$ are between them. Copy the row label $x$ to both column sites at zero cost. Every site can now distinguish the branch $x=0$ from $x=1$. The first branch carries a rank-two wire on the column pair; the second is a rank-one product. At projected width $2c$, the direct-sum law gives
+\[
+ H(T_0;\pi_\theta z)=2c\log\big(1+e^{(2s\log2)/(2c)}\big).
+\]
+Swapping the two label types or interchanging the two copies of either label leaves the three-cell tensor unchanged. The same expression in $c=\max(|\cos\theta|,|\sin\theta|)$, $s=\min(|\cos\theta|,|\sin\theta|)$ works in all eight sectors, giving the integral.
+
+In the standard Crofton preflat \cite[App.~B.3]{eto}, the two outer threshold gaps of length $c-s$ have flattening rank 2; the central one of length $2s$ has rank 3. Thus its angular cost is $2(c-s)\log2+2s\log3$. The function $t\mapsto\log(1+2^t)$ is strictly convex, hence below the chord between its endpoint values $\log2$ and $\log3$ when $0<t<1$. Substituting $t=s/c$ gives strict angular separation almost everywhere. Integrating the two linear terms gives the displayed closed form.
+\end{proof}
+Convex combinations of $M$ and $\Cr$ satisfy the same preflat axioms, so every value in the interval between these two numbers is attained by a preflat. We do not claim that these are the endpoints of the set of all preflat values.
+
+\newpage
+\section{What this excludes for proofs about flats}
+Call a \emph{resource monomial} a tensor product of diagonal shared labels supported on arbitrary subsets of a finite set of sites (wires are included). Denote its known geometric price by $P(Q)$. It is the same for all Euclidean preflats. For a direct sum of nonzero resource monomials $B=\bigoplus_i Q_i$ at width $w>0$, all genuine flats have the price $P(B)=w\log\sum_i\exp(P(Q_i)/w)$.
+
+\begin{lemma}
+$M(B)\ge P(B)$ for each such direct sum. $M$ is not itself a flat.
+\end{lemma}
+\begin{proof}
+Let $w_\theta$ be the diameter after projection. The measure $d\nu=w_\theta\,d\theta/(4w)$ is a probability measure by the planar mean-width formula. Set $h_{\theta,i}=H(Q_i;\pi_\theta z)$. Directions with $w_\theta=0$ have zero mass. The projected direct-sum law gives
+\[
+ M(B)=w\int\log\sum_i e^{h_{\theta,i}/w_\theta}\,d\nu
+ \ \ge\ w\log\sum_i\exp\!\left(\frac{M(Q_i)}{w}\right)=P(B)
+\]
+by convexity of log-sum-exp. For strictness take the direct sum of the binary horizontal and vertical diagonal wires on the same square (pad with trivial legs). Their angular price difference divided by $w_\theta$ varies with $\theta$. Strict convexity in the difference of the two arguments gives $M(B)>P(B)$, contrary to the direct-sum law for a flat.
+\end{proof}
+
+\begin{corollary}
+Suppose an asymptotic rational restriction or a degeneration, allowing arbitrary finitely many auxiliary sites, converts $T_0^{\otimes n}\otimes A\otimes K$ into $B\otimes K$, where $A$ is a resource monomial, $B$ is a direct sum of resource monomials, and $K\ne 0$ is any cancelling catalyst. Then
+\[
+ \frac{P(B)-P(A)}n\le M(T_0).
+\]
+\end{corollary}
+\begin{proof}
+Preflats respect these conversions \cite[Thm.~3.5]{eto}. Apply $M$, cancel $M(K)$, use the lemma and $M(A)=P(A)$. Padding placements with unused sites changes no price. The width used for a direct sum is its actual ambient placement, with the branch distinction at every direct-sum leg.
+\end{proof}
+The corollary limits this particular way of proving a \emph{lower bound}. It is \textbf{not} an upper bound on the value of $T_0$ under a genuine flat. Distinct preflats on other tensors were already exhibited in \cite[App.~B.3]{eto}; no priority or publication claim is made.
+
+\newpage
+\section{An exact formula for genuine flats on a line}
+Let $Z_1,\ldots,Z_m$ be finite-alphabet labels, $E$ a nonempty set of allowed joint tuples, and $C(z)\in\mathbb Q^\times$ arbitrary for $z\in E$. At site $v$ a specified collection $L(v)$ of the coordinates is readable in the computational basis. Consider precisely the tensor
+\[
+ T=\sum_{z\in E} C(z)\bigotimes_v |z_{L(v)}\rangle .
+\]
+All marked sites lie on a line; group coincident sites. Each $j$ is marked at least once. Write $I_j$ for the closed interval between its extreme marked sites, possibly one point. Assume all the intervals share a point $o$. Insert $o$ as a marked site if necessary. In the sorted list of distinct sites between the extremes, let $e$ run over consecutive gaps, let $\ell_e$ denote their lengths, and let $J_e=\{j:e\subset I_j\}$ where the endpoints of a gap are included. Write $P_{J_e}$ for the marginal of a probability law $P$ on $E$. Singleton intervals and zero marginal probabilities are allowed.
+\begin{theorem}[Common-point interval formula]
+Every genuine planar flat $F$, restricted to this collinear placement, has the same price:
+\[
+ \boxed{\displaystyle F(T)=\max_{P\in\Delta(E)}\;\sum_e \ell_e\,H(P_{J_e}).}
+\]
+Here $H$ is Shannon entropy in nats. A single-site placement gives zero. Unused sites outside the span can be discarded by the push law.
+\end{theorem}
+\begin{proof}
+Copy each label to every site in its interval \cite[Cor.~4.1]{atg}; its price does not change. In particular $o$ reads the whole tuple. A repeated local copy is restriction-equivalent to a single one.
+
+In $T^{\otimes n}$ fix joint counts $(n_z:z\in E)$ summing to $n$. Projection at $o$ isolates precisely that type. Let $N=n!/\prod_z n_z!$ and $n_u=\sum_{z:z_{J_e}=u}n_z$ for each $e$. The number of words seen on $e$ is $D_e=n!/\prod_u n_u!$; every such word has exactly $N/D_e$ extensions of the joint type. These numbers are integers by permuting the $n$ positions. All surviving coefficients equal the same nonzero rational $\prod_z C(z)^{n_z}$, a harmless scalar.
+
+For the upper bound, place an $\EPR_{D_e}$ wire along each gap carrying one of its projected words. At each site, reject a pair of incident wire words unless their overlaps agree, then emit the tuple at that site. Because occurrences of each label form an interval, consistent assignments propagate unchanged to $o$. There, reject anything outside the prescribed joint type. If coordinates occur \emph{only} at $o$, its local map sums the basis vectors for all type-compatible completions. Each joint word now contributes exactly one basis term, and each such term has exactly one wire assignment. Thus the type tensor is a restriction of this wire product and costs at most $\sum_e\ell_e\log D_e$.
+
+\newpage
+For the reverse inequality, start with the type tensor at these sites. Travel outwards from $o$, one edge at a time. If the inner endpoint knows the full word and the outer endpoint sees its $J_e$-projection, provide a wire of dimension $N/D_e$. In the lexicographic enumeration of extensions of that projected word, the inner endpoint keeps only the wire index of the actual word. The outer endpoint uses the same index and its projection to recover and append a full copy. This is a local linear restriction on the basis states. After all edges, every site knows the whole word; its previous registers are determined by it. Removing redundant registers therefore leaves $\GHZ_N$ on the full span, at price $(\sum_e\ell_e)\log N$. Subtracting all the additional wire prices gives the claimed reverse bound \emph{exactly} at each finite type.
+
+The type projections are restrictions of $T^{\otimes n}$, and their ordinary sum is $T^{\otimes n}$, itself a restriction of their disjoint direct sum. The latter has at most $(n+1)^{|E|}$ branches. The difference between $nF(T)$ and the largest type price therefore lies between zero and $(\sum_e\ell_e)|E|\log(n+1)$. Divide by $n$. The multinomial entropy estimate $\log D_e=nH((n_z/n)_{J_e})+O(|E|\log(n+1))$, continuity and density of empirical distributions give the formula.
+\end{proof}
+
+\paragraph{Example.}
+On each side of $0$ put a unit interval. Mark row $X$ at $-1,0$ and column $Y$ at $0,1$, with five allowed pairs
+\[
+ (0,0),\ (1,0),\ (2,0),\ (0,1),\ (0,2).
+\]
+The two gap ranks are both three, but the price is $3\log2$, strictly less than $2\log3$. Indeed the objective is $H(X)+H(Y)$. Concavity and symmetry allow equal probabilities $a$ at the four off-centre pairs, $0\le a\le1/4$. Both marginals then have probabilities $(1-2a,a,a)$, whose entropy is increasing on this interval; it is maximized at $a=1/4$.
+
+\paragraph{Scope and prior work.}
+This theorem treats arbitrary nonzero coefficients on the given support but requires all label intervals to meet. It says nothing about separated intervals or the original two-dimensional square price. The additive subgroup/coset tensors of \cite[App.~A]{atg} are a related previously studied class, not the general arbitrary support allowed here. No assertion of chronological priority is made.
+
+\begin{thebibliography}{9}\small
+\bibitem{eto} T. Eto, \emph{The Integers We Thought We Knew: Arithmetic Tensor Geometry through the Proofs of Alp\"oge and OpenAI}, arXiv:2612.39031v1 (2026). \href{https://arxiv.org/html/2612.39031v1}{Primary text}.
+\bibitem{euclid} OpenAI, \emph{Euclidean geometry in the asymptotic spectrum of tensors}, 24 Nov.\ 2026. \href{https://github.com/openai/math/tree/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026}{Primary manuscript and sources}.
+\bibitem{atg} OpenAI, \emph{Arithmetic tensor geometry}, 11 Dec.\ 2026. \href{https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026}{Primary manuscript and sources}.
+\end{thebibliography}
+\end{document}

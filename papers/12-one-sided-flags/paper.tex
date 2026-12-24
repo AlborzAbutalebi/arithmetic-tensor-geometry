@@ -1,0 +1,91 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref,microtype}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\D}{\mathsf D}
+\newcommand{\E}{\mathsf E}
+\newcommand{\bvec}{\operatorname{vec}}
+\title{A one-sided flag criterion for exact crossed-wire tensor prices}
+\author{Mathematical research note}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For four planar sites we bound tensor price below by the sum of the two opposite wire prices when one opposite pair admits a complete matrix-space flag and a transverse flattening is invertible. Equality holds whenever the opposite segments intersect. This answers Eto's square test for the integral lifts meeting the flag hypothesis without modularity; the other pair need not admit any common flag. We use one additional copy of a readable block index to invert a controlled matrix, and give the explicit transfer and rational descent. The copying device is prior work. The full square test remains open.
+\end{abstract}
+
+\section{The criterion}
+Fix four named sites $a,a',b,b'$ in the plane, with placement $y$. Write $\D_n(J)=\sum_{h=1}^{n}\bigotimes_{v\in J}e_h$ for the size-$n$ shared diagonal on the nonempty site set $J$, extended by trivial registers elsewhere; write $\E_n(v,w)=\D_n(\{v,w\})$. Tensor products group registers at the same site. A rational preflat $F$ is taken in the sense of \cite{Eto}: it is monotone under products of sitewise rational linear maps (restrictions), additive on tensor products of nonzero tensors, compatible with grouping sites, and satisfies the Euclidean wire law. For fixed $J,y$,
+\[
+ F(\D_n(J);y)=\delta_F(J;y)\log n,\qquad
+ F(\E_n(v,w);y)=|v-w|\log n .
+\]
+The first identity follows by monotonicity and tensor powers, squeezing $n^k$ between neighboring powers of $2$; no formula for $\delta_F$ is necessary. We suppress $y$ when fixed.
+
+A rational tensor $U$ has dimensions $p,p,r,r$ on $(a,a',b,b')$. Write its entries as $U_{ij;k\ell}$. The transverse flattening $L(U)$ has row $(i,k)$ and column $(j,\ell)$. A \emph{one-sided complete flag on $a,a'$} means that independent bases at $a,a'$ over $\overline{\Q}$ make the $r$-by-$r$ blocks $[U_{ij;k\ell}]_{k,\ell}$ vanish for $i>j$. This is simultaneous upper triangularity of the slice matrices on the first pair, under left/right equivalence, with no common bases required for the blocks on the other pair. A single finite extension contains the relevant basis entries.
+\begin{theorem}\label{thm}
+Suppose $p,r\ge2$, $L(U)$ is invertible, and $U$ admits a one-sided complete flag on $a,a'$. For every rational preflat,
+\[
+ F(U;y)\ \ge\ |a-a'|\log p+|b-b'|\log r.
+\]
+If $[a,a']$ and $[b,b']$ intersect, equality holds. In particular, for $p=r=q$ on Eto's square with opposite distances $2$, the price is $4\log q$.
+\end{theorem}
+By symmetry the flag may instead be on $b,b'$. In the square test \cite[\S7.5, Problem 7.13]{Eto}, $U\equiv X_q\pmod2$, with $X_q=\E_q(a,a')\otimes\E_q(b,b')$, guarantees the invertibility of $L(U)$ since it is the identity modulo $2$. The congruence does not in general guarantee a flag.
+
+\section{Rational endpoints}
+A degeneration over $K$ is given by polynomial local matrices whose product on the source yields $t^e(T+O(t))$ with $T$ the target; Laurent maps may first be multiplied by scalar powers. Restrictions are the constant case. A finite chain composes: for two stages use independent parameters, then replace the first by the $M$th power of the second. Once the outer matrices are polynomial, $M$ greater than their lead output order places the first error strictly beyond the second leading coefficient.
+\begin{lemma}\label{des}
+Suppose $S,T$ are nonzero rational tensors on $m$ sites. If $S$ degenerates to $T$ over a finite extension $K/\Q$, then $F(T)\le F(S)$ for every rational preflat.
+\end{lemma}
+\begin{proof}
+Put $d=[K:\Q]$ and bound the total output degree by $D$. After $n$ tensor powers in a common variable, the coefficient at degree $ne$ is $T^{\otimes n}$. Interpolating at $nD+1$ distinct rational values writes it as a rational weighted sum of products of local $K$-matrices applied to $S^{\otimes n}$. Fix a rational basis of $K$. At each evaluation expand each of the $m$ local matrices in this basis, producing at most $d^m$ products of rational matrices. Apply a rational linear functional $\lambda:K\to\Q$ with $\lambda(1)=1$ to every scalar coefficient; this preserves the rational target. Hence $T^{\otimes n}$ is a sum of at most $(nD+1)d^m$ rational restrictions of $S^{\otimes n}$. Appending a shared diagonal of that size on all sites implements the sum as one restriction: each leg reads the same summand index, with its coefficient absorbed at one site. The extra price divided by $n$ is at most $\delta_F(\mathrm{all})\log((nD+1)d^m)/n\to0$.
+\end{proof}
+
+\section{The local maps}
+\begin{proof}[Proof of Theorem \ref{thm}]
+Choose the flag bases over $K$. The transverse flattening is block upper triangular and nonsingular, so every diagonal block $B_i$ is invertible. Local factors $t^{-i}$ and $t^j$ at $a,a'$ give a degeneration onto
+\[
+ \sum_{i=1}^p e_i^a e_i^{a'}\otimes\bvec(B_i),\qquad
+ \bvec(B)=\sum_{k,\ell} B_{k\ell}e_k^b e_\ell^{b'} .
+\]
+We never evaluate $F$ on this possibly nonrational tensor.
+
+Fix $s\ge1$, put $N=p^s$, $R=r^s$, and enumerate the $s$-letter words from $0$ to $N-1$. On taking $s$ powers all controlled blocks $C_h=B_{i_1}\otimes\cdots\otimes B_{i_s}$ are invertible $R$-by-$R$ matrices. Put $J=\{a,a',b\}$, $L=4(N-1)+1$; our rational source is $S_s=U^{\otimes s}\otimes\D_L(J)$. Append independent all-ones vectors, indexed by $v$ at $a$, $w$ at $a'$ and $g$ at $b$, each in $\{0,\ldots,N-1\}$. These are free local maps. We adapt the two-reader weight construction of \cite[Lemmas A.2--A.3]{Eto}; see also \cite[Corollary 4.1]{OAI} for the readable-label principle. The indices of $C_h$ are spectators.
+
+First retain the terms satisfying $g-h+v-w=0$. Consume the shared index of $\D_L(J)$ by interpolating the local weights
+\[
+ (N-1-h+v)_a,\qquad (N-1-w)_{a'},\qquad g_b .
+\]
+Their sum is $\Phi=2(N-1)+g-h+v-w\in[0,L-1]$. At $L$ distinct nonzero rational numbers $\tau_j$ take rational Vandermonde weights $c_j$ such that $\sum_j c_j\tau_j^d$ equals $1$ at $d=2(N-1)$ and $0$ at the other integers in $[0,L-1]$. At each site of $J$ the map multiplies a letter by $\tau_j$ to its local weight and forgets $j$, with the factor $c_j$ included at $a$. This gives the prescribed slice.
+
+Next assign the local exponents
+\[
+  (-h^2+2hv)_a,\qquad (-2hw)_{a'},\qquad (g^2)_b .
+\]
+On this slice $v-w=h-g$, so their sum is $(g-h)^2$. The leading term of the local power maps thus enforces exactly $g=h$ and $v=w$. At $b$ apply $e_g\otimes e_k\mapsto e_g\otimes C_g^{-1}e_k$. This converts $\bvec(C_h)$ to $\bvec(I_R)$ while retaining the copy of $h$ at $b$. Up to register order the output is the rational tensor
+\[
+ T_s=\D_N(J)\otimes\E_N(a,a')\otimes\E_R(b,b').
+\]
+Lemma \ref{des} applied to these rational endpoints gives
+\[
+ F(U)\ \ge\ |a-a'|\log p+|b-b'|\log r
+ -\frac{\delta_F(J)}s\log((4N-3)/N).
+\]
+The remote copy was not free: keeping it returns a three-site diagonal nearly as large as the one consumed. Taking $s\to\infty$ proves the lower bound. Descent was applied first for fixed $s$; its degree bound need not be uniform in $s$.
+
+If the two segments meet at $o$, put four wires to $o$, of sizes $p,p,r,r$ from $a,a',b,b'$, respectively. The central functional with coefficients $U_{ij;k\ell}$ contracts them to $U$. Monotonicity gives the matching upper bound because $|a-o|+|o-a'|=|a-a'|$ and likewise for $b,b'$. When $o$ coincides with an endpoint the local registers there are grouped, or the length-zero wire omitted.
+\end{proof}
+
+\section{Integral examples}
+For $q\ge3$ take $D=\operatorname{diag}(1,\ldots,q)$ and $P$ the cyclic shift of the standard basis. The controlled tensor with $B_1=I$, $B_2=I+2D$, $B_3=I+2P$ and $B_i=I$ for $i>3$ is integral and congruent to $X_q$ modulo $2$. All blocks are invertible (the eigenvalues of $P$ are roots of unity). The opposite-pair flattening $(a,a')|(b,b')$ has rank $3$, the dimension of the span of $I,D,P$. Even over $\overline{\Q}$ the blocks on $b,b'$ do not have a common triangular form under left/right equivalence. Since $I$ belongs to their span, such an equivalence would imply simultaneous upper triangularity by conjugation after normalizing the image of $I$. Yet every $D$-invariant subspace is spanned by a subset of its distinct eigenvectors, and no proper nonempty such subset is invariant under $P$.
+
+The opposite-pair rank can even attain $q(q+1)/2$. Set $B_j=I+2D^{j-2}$ for $4\le j\le q$ instead; the diagonal blocks are invertible and span the $q$-dimensional space generated by $I,D,\ldots,D^{q-2},P$. In each strictly upper position place twice a standard matrix unit successively enlarging this span. There are enough units since they span all $q^2$ matrices and the total required is $q(q+1)/2\le q^2$. Keeping lower positions zero preserves the flag, transverse nonsingularity and the congruence.
+
+\paragraph{Scope.} The method applies a known copying construction; we do not claim that construction as new. Eto's Theorem 7.8 concerns scalar coefficients on two paired diagonals. Here a mutually nontriangularizable family of matrix blocks is allowed, and only one additional controlled endpoint is needed. We have not ruled out every other prior criterion on the examples, established publication priority, or removed the flag hypothesis. This note has undergone an independent AI algebraic audit of the core theorem, not human peer review.
+\begin{thebibliography}{9}
+\bibitem{Eto} T. Eto, \emph{The Integers We Thought We Knew: Arithmetic Tensor Geometry through the Proofs of Alp\"oge and OpenAI}, arXiv:2612.39031v1. \url{https://arxiv.org/html/2612.39031v1}.
+\bibitem{OAI} OpenAI, \emph{Arithmetic tensor geometry}, 11 December 2026. \url{https://mathcommunity.github.io/oai-math-revised/papers/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}.
+\end{thebibliography}
+\end{document}

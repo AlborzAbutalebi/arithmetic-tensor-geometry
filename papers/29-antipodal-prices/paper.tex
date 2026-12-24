@@ -1,0 +1,69 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,hyperref,microtype}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue}
+\newtheorem{theorem}{Theorem}\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}\newcommand{\conv}{\operatorname{conv}}
+\title{\bfseries Spectral diversity is rigid on\\centrally symmetric Euclidean distance tables}
+\author{Research note}\date{24 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Let a finite configuration have the distances of a centrally symmetric Euclidean set. On this metric there is exactly one spectral diversity over any given field: the normalized mean width of each subset. The reason is geometric: in a complete CAT(0) realization all diametrically opposite marked pairs have the same midpoint, and an equality case of the variance inequality forces a flat convex hull. The known convex-region diagonal law then fixes the prices. On the unit octahedron, truncating normalized mean width at $3.2$ gives a nonspectral diversity whose restriction to any five of its six labels is spectral. These are consequences of cited preprint theorems, not a general solution to recognition of spectral diversities.
+\end{abstract}
+\paragraph{Question.} Bryant and Tupper \cite[\S7(4)]{bt} ask how to characterize spectral diversities. Here the field is fixed. On a finite set, a spectral diversity prices each nonempty subset $S$ as the cost of a binary diagonal tensor shared exactly by its sites, using one scaled logarithmic spectral point for all subsets \cite[Cor.~4]{bt}. Pair prices give its wire metric. Normalize Euclidean mean width $W$ so that the width of a segment is its length; equivalently $W(S)=\sqrt{2\pi}\,\E\max_{s\in S}\langle g,s\rangle$ for a standard Gaussian $g$. Set $W(\varnothing)=0$.
+
+\begin{theorem}\label{t}
+Let $V=-V$ be a finite subset of a real Euclidean space, and let $V\subseteq X\subseteq\conv(V)$ be a finite set of marked sites. Among the spectral diversities $\delta$ on $X$ over any fixed field for which $\delta(\{x,y\})=\|x-y\|$, the only possible profile is $\delta(S)=W(S)$ for all $S\subseteq X$. That profile exists.
+\end{theorem}
+\begin{proof}
+Existence follows directly from the all-field Euclidean pricing theorem \cite[Thm.~6]{bt}. For necessity, realize a spectral diversity in a complete geodesic CAT(0) spectral space $Y$ preserving all prices \cite[Thm.~3.15(1)]{zhou}. Write $x_v$ for the point representing $v$. The case of a singleton is trivial; take a nonzero $u\in V$ and write $o$ for the midpoint of $x_u,x_{-u}$. The CAT(0) squared midpoint inequality gives
+\[
+ d(o,x_v)^2\le \tfrac12\|u-v\|^2+\tfrac12\|u+v\|^2-\|u\|^2=\|v\|^2 .
+\]
+Apply this also to $-v$. Since $d(x_{-v},x_v)=2\|v\|$, the triangle inequality is sharp and $o$ is the midpoint of every such pair. For every $y\in Y$, the same midpoint inequality yields
+\[
+ \tfrac12\bigl(d(y,x_v)^2+d(y,x_{-v})^2\bigr)\ \ge\ d(y,o)^2+\|v\|^2 .
+\]
+Thus $o$ is the barycenter of the uniform probability law on the $x_v$. If $v,w$ are independent uniform draws on $V$, the symmetry gives $\E v=0$, and therefore
+\[
+ \E d(x_v,x_w)^2=\E\|v-w\|^2=2\E\|v\|^2=2\E d(o,x_v)^2 .
+\]
+Lytchak's variance rigidity theorem \cite[Prop.~1.4]{ly} now makes the closed convex hull of the $x_v$ isometric to a convex subset of Hilbert space. There the marked distances recover the Gram matrix after fixing an origin at a marked point. Finite Euclidean congruence therefore identifies the entire hull with $\conv(V)$, respecting the labels.
+
+For a further label $z=\sum_v\lambda_vv$, with $\lambda_v\ge0$ and $\sum_v\lambda_v=1$, let $p$ be the point with coordinate $z$ in the flat hull. The CAT(0) variance inequality for the barycenter $p$ of the weighted marks gives
+\[
+ d(x_z,p)^2\le\sum_v\lambda_v\bigl(d(x_z,x_v)^2-d(p,x_v)^2\bigr)=0.
+\]
+Here the barycenter computed in a closed convex hull agrees with the ambient one, since nearest-point projection into the hull is distance-nonincreasing. Thus all the marks are in this Euclidean convex patch. The flat diagonal law \cite[Thm.~4.2]{atg} applies to convex regions, \emph{not only whole Euclidean flats}; on every finite subconfiguration the binary diagonal costs $W$. This proves necessity.
+\end{proof}
+
+\begin{corollary}
+An intersecting-submodular diversity can fail to be spectral over every field even though its metric is the Euclidean unit octahedron and all its proper restrictions are spectral.
+\end{corollary}
+\begin{proof}
+On $V=\{\pm e_1,\pm e_2,\pm e_3\}$, set $\delta_c(S)=\min\{c,W(S)\}$, with $c=16/5$. To compute $W$, a three-dimensional convex polytope with edge lengths $\ell_e$ and angles $\theta_e$ between the outward normals of the two adjacent facets satisfies
+\[
+ W(P)=\frac{1}{2\pi}\sum_e \ell_e\theta_e .
+\]
+For example this follows by extracting the $r^2$ coefficient of the parallel body's volume: each edge supplies a cylindrical sector $\ell_e\theta_e r^2/2$, whereas the coefficient for a segment of length $s$ is $\pi s$; the first intrinsic volume is the segment-normalized mean width. The octahedron has twelve edges of length $\sqrt2$ with normal scalar product $1/3$. Removing one vertex gives a square pyramid with four edges of this type and four whose normals have scalar product $-1/\sqrt3$. Hence
+\begin{align*}
+ W(V)&=(6\sqrt2/\pi)\arccos(1/3)\simeq 3.32476,\\
+ W(V\setminus\{v\})&=(2\sqrt2/\pi)\bigl(\arccos(-1/\sqrt3)+\arccos(1/3)\bigr)\simeq 3.07659 .
+\end{align*}
+Alternatively, choose $c$ to be the exact midpoint between these widths: strict separation follows because deleting an exposed vertex strictly decreases the support function on an open cone of directions. Every proper subset has width below $c$, so pair distances and all proper restrictions are unchanged. Every proper restriction is spectral by Euclidean realization. The full profile violates Theorem~\ref{t}.
+
+For completeness $\delta_c$ is a diversity: monotonicity and positivity off singletons are immediate. For intersecting $A,B$, $W$ satisfies submodularity (maximum and minimum projections on a shared point, integrated over directions). Its cap also does: if neither term on the right is capped, use the old inequality; if $W(A)\ge c$, then $\delta_c(A\cup B)=\delta_c(A)=c$ and monotonicity handles the intersection. The standard diversity triangle inequality for a nonempty bridge $B$ follows by applying intersecting submodularity to $A\cup B,B\cup C$ and dropping the nonnegative intersection term.
+\end{proof}
+
+The same argument with any $d$-dimensional cross-polytope, $d\ge2$, and a cap strictly between its largest proper and its full width gives minimally nonspectral examples on $2d$ sites. Every vertex is exposed, so the interval is nonempty. This is a fixed-metric classification on the specified family, not a characterization of all spectral diversities or of spectral values for nondiagonal tensors.
+
+\paragraph{Context.} The patch pricing theorem is not new. Grenfell \cite[Lem.~3.1, Thm.~14.4]{gr} treats planar patches and certain finite planar tables. The recognition step here combines antipodal midpoint equality and an existing general CAT(0) rigidity theorem with the all-dimensional patch pricing law. No priority claim is made. This note has been checked internally, not peer-reviewed or submitted.
+
+\begin{thebibliography}{9}\small
+\bibitem{bt} D. Bryant and P. Tupper, \href{https://arxiv.org/abs/2612.34058}{Euclidean Tensor Geometry and Diversity Theory}, 2026.
+\bibitem{zhou} \href{https://arxiv.org/abs/2611.38525}{Asymptotic Spectral Geometry and the Complexity of Tensors}, arXiv:2611.38525v3, Thm.~3.15.
+\bibitem{ly} A. Lytchak, \href{https://arxiv.org/abs/2611.13159}{Euclidean filling inequalities in CAT(0) spaces}, 2026.
+\bibitem{atg} OpenAI, \href{https://mathcommunity.github.io/oai-math-revised/papers/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{Arithmetic tensor geometry}, Dec.\ 11, 2026, Thm.~4.2.
+\bibitem{gr} M. Grenfell, \href{https://hexagonmath.org/pdf/2612.03435v2}{Shared-label prices in the asymptotic spectrum of tensors}, 2026.
+\end{thebibliography}
+\end{document}

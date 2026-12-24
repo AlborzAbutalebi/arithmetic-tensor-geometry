@@ -1,0 +1,94 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[letterpaper,margin=0.92in]{geometry}
+\usepackage{xcolor,hyperref,fancyhdr}
+\definecolor{ink}{HTML}{223449}
+\hypersetup{colorlinks=true,urlcolor=ink}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\color{ink} Arithmetic tensor geometry}\rhead{\small\color{ink} Research note}\cfoot{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parskip}{.22em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\F}{\mathbb F_2}
+\begin{document}
+{\small\color{ink}\textsf{DRAFT \quad / \quad 24 DECEMBER 2026}}\par
+{\LARGE\bfseries Character twists bound\\[2pt]Walsh-tensor extraction}\par
+\medskip
+\noindent\textbf{Abstract.}
+A Fourier modulation turns the crossed output flattening of a restricted Walsh tensor into a sum of low-rank matrices. If, on just one leg of each output pair, row-wise character removal leaves matrices of ranks $d_A,d_B$, then extracting paired identities of dimensions $M,L$ from $n$ copies requires $ML\le 2^n d_A d_B$. The two partner filters are completely unrestricted. We prove a coherent-branch extension and derive a rate bound for a fixed number of branches with different linear phases. The unrestricted extraction exponent is not determined.
+
+\section*{One phase for each output label}
+Let $G=\F^n$, $N=2^n$, and $\chi_u(v)=(-1)^{u\cdot v}$. We work over $\mathbb Q$ or $\mathbb C$. In Eto's square extraction problem [1], the source at parameter $-1$ has tensor power
+\[
+  W_n=\sum_{x,y\in G}\chi_x(y)\,e_x\otimes e_x\otimes e_y\otimes e_y .
+\]
+An exact single-branch restriction uses local matrices $A,A',B,B'$ producing
+\[
+ R_{aa'bb'}=\sum_{x,y} A_{ax}A'_{a'x}B_{by}B'_{b'y}\chi_x(y)
+       =\delta_{aa'}\delta_{bb'} .
+\]
+Indices $a,a'$ run through $M$ labels; $b,b'$ run through $L$. For arbitrary maps $f:[M]\to G$, $g:[L]\to G$, set
+\[
+ d_A=\rank [A_{ax}\chi_{f(a)}(x)]_{a,x},\qquad
+ d_B=\rank [B_{by}\chi_{g(b)}(y)]_{b,y}.
+\]
+Neither map must be injective or linear.
+
+\begin{theorem}\label{th:main}
+Every exact extraction as above satisfies $ML\le N d_A d_B$.
+\end{theorem}
+\begin{proof}
+Start with a rank-one term from each modulated matrix: thus $A_{ax}=s_a u_x\chi_{f(a)}(x)$ and $B_{by}=t_b v_y\chi_{g(b)}(y)$. Write $p_{a'}(x)=u_x A'_{a'x}$, $q_{b'}(y)=v_y B'_{b'y}$. Use the unnormalized transform $\widehat p(z)=\sum_x p(x)\chi_z(x)$. Summing $x$ first and setting $z=y+f(a)$ gives, for this term,
+\[
+ \chi_{f(a)}(g(b))R_{aa'bb'}
+   =\sum_{z\in G}
+       \underbrace{t_b\chi_{g(b)}(z)\widehat p_{a'}(z)}_{(a',b)}
+       \underbrace{s_a q_{b'}(z+f(a))}_{(a,b')}.
+\]
+Here $\chi_{g(b)}(y)=\chi_{g(b)}(z)\chi_{f(a)}(g(b))$, and the square of a character is one. Flattening with rows $(a',b)$ and columns $(a,b')$, the right side has rank at most $N$.
+
+For general matrices, decompose each modulated matrix into $d_A$ and $d_B$ rank-one terms, respectively. All $d_A d_B$ pairs use the same twist; by subadditivity of matrix rank, the twisted sum has crossed rank at most $N d_A d_B$. On the exact target this flattening is diagonal with nonzero sign entries, hence has rank $ML$.
+\end{proof}
+
+\noindent\textbf{Choice of basis and sharpness.}
+The inequality holds after any output changes $U,V$ on $A,B$ if their partners are simultaneously changed by $U^{-\mathsf T},V^{-\mathsf T}$. This preserves the two identity tensors, even over $\mathbb C$ (the contraction is bilinear). Therefore one may optimize the bound over these gauges as well as over $f,g$.
+
+If $d_A,d_B=2^{o(n)}$, the exponent $\limsup n^{-1}\log_2(ML)$ is at most one, sharply. Take $M=N$, $L=1$, $A_{ax}=\chi_a(x)$, $A'_{a'x}=N^{-1}\chi_{a'}(x)$, and fix $y=0$ on the other pair. Orthogonality gives the target and $d_A=d_B=1$. Thus this rate-one ceiling allows arbitrary coefficients and dense partner matrices. It is a filter-structure constraint, not a sparsity or positivity constraint.
+
+\section*{Coherent sums with changing phases}
+Now require only $\sum_{j=1}^J R^{(j)}_{aa'bb'}=\delta_{aa'}\delta_{bb'}$, with four arbitrary local maps in each branch. This includes assistance by a common $J$-level diagonal label. Choose $f_j,g_j$ separately and write $K_j(a,b)=\chi_{f_j(a)}(g_j(b))$. Let $d_{A,j},d_{B,j}$ be the corresponding modulated ranks.
+
+\begin{theorem}\label{th:multi}
+For any $M$-by-$L$ matrix $C$ with no zero entries, writing $\circ$ for entrywise product, one has
+\[
+ ML\le N\sum_{j=1}^J d_{A,j}d_{B,j}\,\rank(C\circ K_j).
+\]
+In particular, if all $K_j$ are identical, take $C=K_1$; each twist costs rank one.
+\end{theorem}
+\begin{proof}
+Multiply the exact sum by $C(a,b)$. The crossed matrix on the target is again a nonsingular diagonal matrix. In branch $j$, first multiply by $K_j$ to get rank at most $N d_{A,j}d_{B,j}$ by the proof of Theorem~\ref{th:main}; no exactness for an individual branch was needed there. Then multiply by $C\circ K_j$, which preserves the desired total multiplier since $K_j^2=1$ entrywise. A rank-$r$ multiplier on $(a,b)$ is a sum of $r$ functions of $b$ times functions of $a$, hence a sum of $r$ independent row/column scalings on the crossed matrix. Its rank increases by a factor of at most $r$. Sum over $j$.
+\end{proof}
+
+\begin{corollary}[Fixed linear-phase branches]\label{cor:block}
+Let the output labels be $a\in\F^m$, $b\in\F^\ell$, and suppose all $f_j,g_j$ are binary linear maps in these common coordinates. If $J$ is fixed and all modulated ranks are $2^{o(n)}$, then
+\[
+ \max(m,\ell)+\frac{\min(m,\ell)}J\le n+o(n).
+\]
+In particular the total rate is at most $2J/(J+1)$, and at most $4/3$ for $J=2$.
+\end{corollary}
+\begin{proof}
+Suppose $m\le\ell$, transposing if not. Each phase is $K_j(a,b)=(-1)^{a^\mathsf T S_j b}$ for an $m$-by-$\ell$ binary matrix $S_j$. Partition the $m$ row indices among the $J$ branches, with each part containing at least $\lfloor m/J\rfloor$ rows. Make a common matrix $S$ by taking on each part the corresponding rows of $S_j$. Then $\rank_{\F}(S+S_j)\le m-\lfloor m/J\rfloor$. Put $C(a,b)=(-1)^{a^\mathsf T S b}$. The character table of the bilinear form $S+S_j$ has ordinary rank $2^{\rank_{\F}(S+S_j)}$: its distinct rows are distinct Walsh characters, which are linearly independent. Theorem~\ref{th:multi} now gives
+\[
+  m+\ell \le n + m-\lfloor m/J\rfloor + o(n).
+\]
+This proves the first assertion. Since $\max(m,\ell)\ge(m+\ell)/2$, the left side of that assertion is at least $(1+J^{-1})(m+\ell)/2$.
+\end{proof}
+
+\noindent\textbf{Scope.} For one common twist and subexponential summed residual rank, the rate is exactly one. For different twists the fixed-$J$ bounds above are upper bounds, not claims of sharpness. Arbitrary maps can have large residual ranks, and general branch phases need not admit a common low-rank correction. Nothing here bounds the unrestricted assisted rate by a constant strictly below two.
+
+\medskip\noindent\textbf{Reference.} [1] T. Eto, \emph{The integers we thought we knew: Arithmetic tensor geometry through the proofs of Alp\"oge and OpenAI}, \S7.6 and Appendix C, \href{https://arxiv.org/abs/2612.39031}{arXiv:2612.39031v1} (2026).
+
+\medskip\noindent{\small\color{ink} AI-assisted mathematical note; independently checked within the research swarm. No peer-review or priority claim.}
+\end{document}

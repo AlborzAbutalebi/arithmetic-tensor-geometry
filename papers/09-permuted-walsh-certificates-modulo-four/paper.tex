@@ -1,0 +1,125 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref,booktabs}
+\geometry{margin=1.04in}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\val}{\nu}
+\setlength{\parindent}{1em}
+\title{\textbf{How many permuted Walsh copies suffice modulo four?}}
+\author{Research note}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the minimum number of independently row- and column-relabelled Walsh matrices, with arbitrary dyadic row and column weights, whose sum is entrywise one modulo four. In order $2^n$ the minimum is two for $n=1,2$ and three for every $n\ge3$. A two-copy construction in order four uses nonintegral weights and cannot be lifted to modulus eight with two copies. Three copies give exact equality in order four. The obstruction in higher orders permits arbitrary nonlinear permutations and does not bound the height of the weights. This settles a fixed-precision subproblem of the zero-real-error square-tensor certificate problem, not the question at precision growing linearly with $n$.
+\end{abstract}
+
+\section{The model and result}
+Let $V=\F^n$, $N=|V|$, and $\mathbf{1}$ denote the $N$-by-$N$ all-ones matrix. A permuted Walsh matrix is $H(x,y)=(-1)^{f(x)\cdot g(y)}$, for bijections $f,g:V\to V$. Each copy can use its own pair of bijections. We call $a(x)b(y)H(x,y)$ a weighted copy; $a,b$ are arbitrary functions to $\Z[1/2]$ and may vanish. A row or column sign applied to $H$ can be absorbed into the weights. Congruence modulo $4$ means the difference belongs to $4\Z_2$. For dyadic quantities this is exactly membership in $4\Z$.
+
+\begin{theorem}\label{main}
+The least number of weighted copies whose sum is $\mathbf{1}$ modulo $4$ is one for $n=0$, two for $n=1,2$, and three for $n\ge3$.
+\end{theorem}
+
+\begin{theorem}\label{extend}
+For $m\ge2$, an order $N=2^n$ certificate modulo $2^m$ with at most two copies exists exactly when $N\le2$ or $(N,m)=(4,2)$.
+\end{theorem}
+
+This matrix formulation is the paired support of the square test at $\kappa=-1$ in Eto's Remark C.16 \cite{eto}, with zero real error and monomial leg maps (diagonal weights and basis permutations). In coordinates the source is $\sum_{x,y} (-1)^{x\cdot y}e_x\otimes e_x\otimes e_y\otimes e_y$ and the target has the same expression with all signs positive. A mismatch between the two permutations on a pair of legs contributes zero on the paired support and is absorbed into the corresponding row or column weight. Conversely, apply the same permutation to both legs of each pair and put the weights on one leg of each pair; this realizes the matrix certificate without introducing other support. Our constructions have bounded entry heights. Arbitrary linear leg maps or nonzero real errors are not covered.
+
+\section{A rank obstruction on rectangles}
+\begin{lemma}\label{rank}
+Suppose on nonempty $A\times B\subseteq V\times V$ a matrix $R$ with entries in $\Z_2$ and rank at most $r$ over $\Q_2$ satisfies $R\equiv H\pmod4$ for a permuted Walsh matrix. Then $|A||B|\le 2^{r-1}N$.
+\end{lemma}
+\begin{proof}
+Fix $x_0\in A$, $y_0\in B$. The pivot $R_{x_0y_0}$ is odd. Subtract its rank-one pivot matrix:
+\[
+ S_{xy}=R_{xy}-R_{xy_0}R_{x_0y_0}^{-1}R_{x_0y}.
+\]
+By Schur elimination $S$ has rank at most $r-1$; all entries are even. Writing $H_{xy}=1-2h_{xy}$ with $h_{xy}\in\{0,1\}$, reduction of $S/2$ modulo two yields
+\[
+ h_{xy}+h_{xy_0}+h_{x_0y}+h_{x_0y_0}
+ =(f(x)-f(x_0))\cdot(g(y)-g(y_0)).
+\]
+Reduction of an integral matrix cannot increase rank, by its minors. The two difference spans have dimensions $d_A\ge\log_2|A|$ and $d_B\ge\log_2|B|$; injectivity gives the two size bounds. The rank of the restricted dot pairing is at least $d_A+d_B-n$, since its left kernel lies in a space of dimension $n-d_B$. Thus $d_A+d_B-n\le r-1$, as required.
+\end{proof}
+
+\section{Two copies cannot cover order eight or higher}
+Suppose
+\begin{equation}\label{two}
+ pH+qK\equiv\mathbf{1}\pmod4,\qquad p(x,y)=a(x)b(y),\quad q(x,y)=c(x)d(y)
+\end{equation}
+for permuted Walsh matrices $H,K$. Use $\val=v_2$ and $\val(0)=+\infty$. At each position there are precisely two possibilities: both products are integral and exactly one is odd, or both have the same strictly negative valuation. Unequal negative minima cannot sum to a unit.
+
+\paragraph{Integral rectangles.} On any rectangle where both products are integral, the odd positions of $p$ form a rectangle (possibly empty); when nonempty, they are the rows of minimum $\val(a)$ times the columns of minimum $\val(b)$. The same holds for $q$. These rectangles partition the original rectangle. On a $p$-odd rectangle the sign of $K$ is immaterial since $q$ is even. Consequently
+\[
+ H\equiv p^{-1}(1-q)\pmod4,
+\]
+where inversion is entrywise. The right-hand side has rank at most two: it is a difference of two separable matrices and its entries are integral. Lemma~\ref{rank} bounds the area of this rectangle by $2N$. The other odd rectangle obeys the same bound with $H,K$ interchanged. Hence an integral rectangle has area at most $4N$. In particular, if no negative products occur then $N\le4$.
+
+\paragraph{Geometry of the negative set.}
+If there is a negative position, the negative positions are exactly $A\times B$ for nonempty $A,B$. Indeed their row neighborhoods are nested, being the strict sublevel sets $\val(b(y))<-\val(a(x))$ for the nonzero incident rows. Hence the bipartite graph of incident rows and columns is connected. All four factors are nonzero at a negative position and
+\[
+ \val(a(x))-\val(c(x))=\val(d(y))-\val(b(y)).
+\]
+Connectivity propagates a single common value to every incident vertex. The products therefore have equal valuations on the entire product of incident vertices. That common valuation must be negative: two units sum to an even element, and two nonunits of nonnegative valuation cannot sum to a unit either. Furthermore, one cannot have both $r\notin A$ and $s\notin B$: for $(i,j)\in A\times B$,
+\[
+ p(r,s)=p(r,j)p(i,s)/p(i,j),\qquad q(r,s)=q(r,j)q(i,s)/q(i,j)
+\]
+are both even, since the cross terms are integral and the denominators have negative valuation. This also handles zero cross terms. Thus the negative set is all positions or a full row or column strip.
+
+\paragraph{Sign reduction on the negative set.}
+Write $k=-\val(p)=-\val(q)>0$ and $P=2^kp,\ Q=2^kq$ pointwise on the negative rectangle. For an odd unit $t$, write $\chi(t)=1$ for $t\equiv1\bmod4$ and $-1$ for $t\equiv3\bmod4$. This is a multiplicative sign. Reducing $PH+QK\equiv2^k\bmod4$ shows that the actual sign $K/H$ equals $-\chi(P/Q)$ when $k\ge2$, and $+\chi(P/Q)$ when $k=1$. Here $2$ times any odd unit is $2$ modulo $4$. Since the unit part of a product factors, $\chi(P/Q)$ is a row sign times a column sign.
+
+If all positions are negative, the set $k=1$ is empty or a rectangle: $\val(p)\le-1$ everywhere, and equality at $-1$ is attained precisely at the product of the maximal-valuation rows and columns if the maximum is $-1$. Hence $K/H$ is a separable sign times one minus twice the indicator of a rectangle; it has rank at most two. Multiplying \eqref{two} entrywise by $H$ gives $H\equiv p+q(K/H)\bmod4$. The right-hand side has integral entries and rank at most three. Thus $N^2\le4N$ by Lemma~\ref{rank}.
+
+Suppose instead the negative set is a proper row strip $A\times V$ (transpose for a column strip). All column weights $b,d$ are nonzero and $\val(d)-\val(b)$ is constant. Fix any outside row $r$. The minimum valuation of its two products is zero at every column. This minimum equals $\val(b(y))$ plus a constant depending only on $r$, even if one of the two row factors at $r$ is zero; both cannot vanish. Therefore $\val(b)$ and $\val(d)$ are separately constant. In the negative strip $k$ now depends only on the row, so $K/H$ is a separable sign, without the rank-two correction. Thus $p+q(K/H)$ there has rank at most two, and $|A|N\le2N$. The complement is an integral rectangle and has area at most $4N$. It follows that $N\le 2+4=6$. In every case, two copies are impossible at $N\ge8$.
+
+\section{Matching constructions}
+One copy would make $H$ congruent to a rank-one integral matrix: multiplying the certificate by $H$ gives $H\equiv a(x)b(y)\bmod4$. The full-rectangle bound then forces $N\le1$. At $N=1$ one copy plainly works. At $N=2$ take a separate copy for each row, choosing its row permutation to give frequency zero on that row and its row weight to be supported there.
+
+\paragraph{Order four: the exceptional construction.} Let $x=(i,u), y=(j,v)$ be pairs of bits. Use
+\[
+ H=(-1)^{uj+iv+ij},\qquad K=H(-1)^{i+j+ij}.
+\]
+The core bilinear forms $uj+iv+ij$ and $uj+iv$ are nonsingular; the extra row and column signs of $K$ are allowed as weights. Set
+\[
+ U=\begin{cases}2u&i=0,\\1+4u&i=1,\end{cases}\qquad
+ V'=\begin{cases}2v&j=0,\\1+4v&j=1,\end{cases}
+\]
+and take separable dyadic weights $p=(1+4U)(1+4V')/2^{1+i+j}$, $q=1/2^{1+i+j}$. Now
+\[
+ p+q(K/H)=\frac{(1+4U)(1+4V')-1+2\,\mathbf{1}_{i=j=0}}{2^{1+i+j}}.
+\]
+In blocks $(i,j)=00,01,10,11$ the residues are $1,\ 1+2u,\ 1+2v,\ 3+2u+2v$, exactly those of $H$. Thus $pH+qK\equiv\mathbf{1}$. The integer output in lexicographic order is
+\[
+ \begin{pmatrix}1&5&1&5\\5&41&-11&-47\\1&-11&-3&13\\5&-47&13&-55\end{pmatrix}.
+\]
+
+\paragraph{Three copies in every order $2^n$, $n\ge2$.}
+Identify binary words with $\mathbb F_{2^n}$. Choose a two-dimensional binary subspace $W$ and write $\operatorname{Tr}$ for the field trace to $\F$. For each nonzero $w\in W$ take the negative of $H_w(x,y)=(-1)^{\operatorname{Tr}(wxy)}$, a relabelled Walsh matrix by nondegeneracy of the trace pairing. Summing the full character over the four elements of $W$ gives four or zero. Omitting zero and negating therefore gives $-3$ or $1$, both $1\bmod4$. This completes Theorem~\ref{main}.
+
+\section{The exceptional pair does not lift}
+We prove Theorem~\ref{extend}. Only $N=4$, $m\ge3$ remains: reducing any such certificate modulo four gives the cases already described. First, if the grid is integral and only one odd rectangle is nonempty, the rank-two bound gives $N\le2$. If both odd rectangles are nonempty and partition the grid, they are row strips or column strips. Indeed two rectangles covering the grid disjointly must either have disjoint row projections, in which case both span all columns, or share some row, in which case they have disjoint column projections and both span all rows. Transpose if necessary. In the row case the presence of $p$-odd and $q$-odd strips forces $b,d$ to have constant valuation over the columns. Absorb these constant powers of two into $a,c$, so $b,d$ are units. On any row where $p$ is odd and $q$ is even, $qK$ equals a row constant modulo four: zero if its valuation is at least two and two if its valuation is one. Thus the row of $H$ is exactly a sign times $\chi(b(y))$, using the fact every unit is its own inverse modulo four. Distinct full Walsh rows are orthogonal, so such a strip has at most one row, and the analogous $q$-odd strip has at most one. Thus the integral case cannot have $N=4$.
+
+Next suppose the negative row strip $A\times V$ is proper, with $b,d$ normalized to units as above. Its factor $K/H=\sigma_x\tau_y$ is a row sign times a column sign. Rows of the rank-two lift of $H$ on $A$ therefore lie in the $\Q_2$-span of $b$ and $d\tau$. An outside $p$-odd row of $H$ equals a sign times $\chi(b)$, and hence has a lift in the same span, namely that sign times $b$. On the enlarged row set the lift still has rank at most two, so Lemma~\ref{rank} gives $|A|+1\le2$. If the outside row is $q$-odd, exchange the copies and apply the same argument lifting $K$. There is at most one outside row of each type, by orthogonality. A proper strip thus implies $N\le3$. The column case follows by transposition.
+
+Finally suppose all entries are negative, and $N=4$. We obtained an integral matrix $R=p+q(K/H)$ of $\Q_2$-rank at most three. The identity of actual signs used to construct $R$ is exact, so \eqref{two} at modulus eight gives $R\equiv H\bmod8$. This is impossible: the order-two Walsh matrix is integrally unimodularly equivalent to $\mathrm{diag}(1,2)$ by row and column subtraction and a sign change. Tensoring that equivalence with itself gives $D=\mathrm{diag}(1,2,2,4)$ for $H$ in order four, also allowing permutations. Applying the same invertible operations to $R$ gives $D+8E$ with $E$ integral over $\Z_2$. Since $D^{-1}(D+8E)$ reduces to the identity modulo two, it is invertible over $\Q_2$, contradicting $\operatorname{rank}(R)\le3$. This proves the stated two-copy classification. For $N=4$ the exact minimum at every $m\ge3$ is in fact three, even if equality is required over the integers. To see this, write $\mathbb F_4=\{0,1,\omega,\omega^2\}$ with $\omega^2+\omega+1=0$ and use the trace matrices $H_w$ above. The matrix $D'=H_1-H_{\omega^2}$ has zero row at $x=0$; its three nonzero-index rows sum to zero, since multiplying $x$ by $\omega^2$ permutes them. Thus
+\[
+ D'=(e_1-e_{\omega^2})\otimes D'_1+(e_\omega-e_{\omega^2})\otimes D'_\omega
+\]
+is a sum of two separable integer matrices (the subscripts on $D'$ denote whole rows). Entrywise multiplication, denoted by $\circ$, gives $H_1\circ D'=\mathbf 1-H_\omega$, because $1+\omega^2=\omega$. Accordingly $\mathbf 1=H_\omega+H_1\circ D'$ is realized by three integer-weighted copies exactly. Tensoring this identity across pairs of bits and using the two-row identity for a leftover bit gives an exact upper bound $3^{\lfloor n/2\rfloor}2^{n\bmod 2}$, not an optimality assertion in higher dimensions. No exact minimum for $m\ge3$, $N\ge8$ follows.
+
+\paragraph{Scope.} At precision $2^m$ with $m$ proportional to $n$, the argument excludes two copies but supplies no exponential lower bound. No resolution of the general relabelled problem or claim of publication priority is made. This is an AI-assisted note with independent AI checking, not a peer-reviewed paper.
+
+\begin{thebibliography}{1}
+\bibitem{eto}
+T.~Eto, \emph{The Integers We Thought We Knew: Arithmetic Tensor Geometry through the Proofs of Alp\"oge and OpenAI}, arXiv:2612.39031v1, 23 December 2026, Remark~C.16.
+\url{https://arxiv.org/abs/2612.39031v1}.
+\end{thebibliography}
+\end{document}

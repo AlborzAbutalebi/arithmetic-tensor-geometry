@@ -1,0 +1,109 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs,xcolor,hyperref}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=black}
+\newcommand{\E}{\mathbb E}\newcommand{\I}{\mathsf I}\newcommand{\HH}{\mathsf H}
+\newcommand{\D}{\mathsf D}\newcommand{\RR}{\mathbb R}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\begin{document}
+{\small\color{teal}\textsf{RESEARCH NOTE \hfill 24 DECEMBER 2026}}
+\begin{center}{\LARGE A rate-budget floor for hierarchical\\[3pt]common-label synthesis on the square}\end{center}
+\textbf{Result.} A natural family of upper-bound certificates for a square tensor uses a common label and two private marginal words, possibly repeatedly and at relay sites. We prove a lower bound of \(2.48563232\ldots\) nats per copy on the budget of this architecture, even for arbitrary finite hierarchies, blocks and relay placements. It is a limitation of one proof strategy, \emph{not} a lower bound on the price under a planar flat.
+
+\section{What is being bounded?}
+The three supported label pairs are \(00,10,01\); the \(X\)-label is needed at \((\pm1,0)\), the \(Y\)-label at \((0,\pm1)\). This is the missing-corner paired-support square tensor \(T_0\) in the notation of Eto \cite{eto}. We study a precise budgeting model in the spirit of Gray and Wyner's common/private descriptions \cite{gw}. All logarithms are natural. At a node, conditioned on its past, the residual pair \((X,Y)\) has some finite joint law; the four decoders have known positions. A finite tree permits:
+\begin{itemize}
+\item \emph{Split.} Choose an arbitrary finite random label \(U\) by a channel of \((X,Y)\). Charge the half-perimeter of the hull of the four positions times \(\I(U;X,Y)\), then recurse on the posterior law at each child. This corresponds to furnishing a single common index to all four decoders.
+\item \emph{Move.} Relocate any decoders. Each move is charged its Euclidean distance times the corresponding current marginal entropy \(\HH(X)\) or \(\HH(Y)\).
+\item \emph{Stop.} Supply the \(X\)-word between the two \(X\)-sites, and likewise for \(Y\), charging the respective separations times the marginal entropies. The two supplied words may be checked centrally without further charge.
+\end{itemize}
+Charges are averaged over the tree. Scheduling and placements are functions of the publicly revealed history, not of uncharged private observations. The model allows arbitrary finite depth, terminal rules, and latent alphabets.
+
+\begin{theorem}\label{th}
+Let \(P(00)=1/4,\ P(10)=P(01)=3/8\). For \(n\) independent copies, any such tree has expected budget at least \(nC\), where \(h\) is binary entropy and
+\[
+ C=4h(3/8)-\tfrac23\{2h(3/8)-h(3/4)-\tfrac34\log2\}
+ =2.48563232178\ldots\, .
+\]
+The auxiliary labels may depend jointly on \((X^n,Y^n)\).
+\end{theorem}
+\newpage
+\section{Reduction to nested extents}
+Let \(a\) be half the absolute horizontal separation of the two \(X\)-sites and \(b\) half the vertical separation of the \(Y\)-sites. The boundary of a convex polygon has total absolute coordinate variations equal to twice its coordinate widths, including degenerate hulls by continuity. The triangle inequality applied to the vectors of absolute edge increments shows that its half-perimeter is at least \(2\sqrt{a^2+b^2}\). Movement costs at least \(2|\Delta a|\HH(X)+2|\Delta b|\HH(Y)\), and the stop charge is at least \(2a\HH(X)+2b\HH(Y)\). Replacing each extent by its running minimum along the history, starting at \(a=b=1\), only decreases these bounds: each downward movement of the minimum is at most the corresponding movement of the original extent. Thus assume \(a,b\in[0,1]\) decrease along every path. A stop is a final move to zero.
+
+Put \(r=\sqrt{a^2+b^2}\), \(s=2(a+b-r)\), \(S=4-2\sqrt2\), and introduce the potential
+\[
+ L_{a,b}=2a\HH(X)+2b\HH(Y)-s\I(X;Y).
+\]
+For a move, the charge plus the new potential minus the old equals \((s_{\rm old}-s_{\rm new})\I(X;Y)\). For a split the charge plus the expected posterior potential minus the old equals
+\[
+ 2(r-b)\I(U;Y\mid X)+2(r-a)\I(U;X\mid Y).
+\]
+These identities are conditional at every history, by the entropy chain rule. Both types of excess are nonnegative; summing telescopes all potentials except the root and the zero terminal value.
+
+\section{Sharp information contraction}
+\begin{lemma}
+For \(P_B=(1-2B,B,B)\) on \((00,10,01)\), \(0<B<1/2\), set \(\rho=B/(1-B)\). For any latent \(U\), including one computed from an i.i.d.\ block, 
+\[
+ \I(U;Y\mid X)+\I(U;X\mid Y)\ge (1-\rho)\I(U;X,Y).
+\]
+Here \(X,Y\) denote the full marginal blocks when blocking is used.
+\end{lemma}
+\begin{proof}
+Write \(\mu=\mathrm{Bernoulli}(B)\), \(p=1+\rho,\ p'=1+1/\rho\). For \(Kf(y)=\E[f(X)\mid Y=y]\), we claim \(\|Kf\|_{p'}\le\|f\|_p\), with \(\mu\)-norms. Positivity and continuity reduce to \(f=(1,u)\), \(u>0\), giving \(Kf=(v,1)\), \(v=1-\rho+\rho u\). On differentiating,
+\[
+ \frac {d}{du}\log\frac{\|f\|_p}{\|Kf\|_{p'}}
+ =\frac{\rho u^\rho}{1+\rho u^{1+\rho}}-
+ \frac{\rho v^{1/\rho}}{v^{1+1/\rho}+\rho}.
+\]
+The sign is that of \(g=1-\rho+\rho v^{-1/\rho}-u^{-\rho}\). Weighted AM--GM gives \(v\ge u^\rho\), so \(g'=\rho(u^{-1-\rho}-v^{-1-1/\rho})\ge0\). Since \(g(1)=0\), the log ratio has its minimum, zero, at 1.
+\newpage
+For products this contraction tensorizes: apply the one-coordinate bound at one site, commute the inner \(p\)-norm past the outer \(p'\)-norm by mixed-norm Minkowski (\(p\le p'\)), then apply the bound at the next site. H\"older gives
+\[
+ \E_P[f(X)g(Y)]\le\|f\|_p\|g\|_p ,
+\]
+also for the product law \(P=P_B^{\otimes n}\) and functions of blocks. For \(Q\ll P\), substitute \(f=(dQ_X/dP_X)^{1/p}\) and the analogous \(g\). Relative entropy's variational inequality yields
+\[
+ \D(Q_X\Vert P_X)+\D(Q_Y\Vert P_Y)\le p\D(Q\Vert P).
+\]
+Use \(Q=P_{\mid U}\) and average. Subtract from \(2\I(U;XY)\) to obtain the lemma. The coefficient is optimal even for one copy: take \(U\) equiprobable with posteriors \(P_B\pm(0,\epsilon,-\epsilon)\). The second-order divergence ratio of the sum of marginal divergences to the joint divergence tends to \(1/(1-B)=1+\rho\).
+\end{proof}
+
+\section{Accounting across adaptive histories}
+At almost every level \(v\in(0,S)\), let \(H_v\) be the transcript of labels up to the first move below \(s=v\); thus it includes exactly the splits at levels at least \(v\) on that path. Set
+\[
+ m(v)=\I(X;Y\mid H_v),\quad D_v=\I(H_v;Y\mid X)+\I(H_v;X\mid Y),\quad I_0=\I(X;Y).
+\]
+By the chain rule \(D_v=\I(H_v;XY)-I_0+m(v)\). Applying the lemma to the whole transcript, without assuming the posterior still has law \(P_B\), gives
+\[
+ D_v\ge \frac{1-\rho}{\rho}[I_0-m(v)]_+ .
+\]
+The expected move excess is \(\int_0^S m(v)\,dv\): each path crosses a given level once, with the posterior indexed by \(H_v\). 
+
+For a split at level \(s\ge v\), both split coefficients are at least
+\[
+ c(v)=2(\sqrt{1+t^2}-1),\qquad 2(1+t-\sqrt{1+t^2})=v,\quad 0\le t\le1.
+\]
+Indeed, suppose \(a\ge b\) and put \(u=b/a\). Then \(s=2a(1+u-\sqrt{1+u^2})\), whence \(u\ge t\) as \(a\le1\). The smaller coefficient \(2(r-a)\) divided by \(s\) equals \(u/(\sqrt{1+u^2}+1-u)\), an increasing function of \(u\). The other ordering follows by symmetry.
+
+At each split use \(c(s)=\int_0^s dc(v)\) as a lower bound for both coefficients. Within the finite tree, conditional chain rules say the expected sums of the conditional split informations down to level \(v\) equal \(D_v\): one may pad stopped transcripts with deterministic dummy symbols. Hence expected split excess is at least \(\int_0^S D_v\,dc(v)\). Adding move excess gives
+\[
+ \mathrm{budget}-L_{1,1}\ \ge\
+ I_0\int_0^S\min\!\left(1,\frac{1-\rho}{\rho}c'(v)\right)\,dv.
+\]
+Indeed \(m+k[I_0-m]_+\ge I_0\min(1,k)\) for \(m,k\ge0\).
+\newpage
+\section{Evaluation and interpretation}
+Since \(c'(v)=t/(\sqrt{1+t^2}-t)\) is increasing, for \(B=3/8,\ \rho=3/5\) the integrand becomes 1 at \(t=3/4,\ v=1,\ c(1)=1/2\). Its integral is \((2/3)c(1)+(S-1)=S-2/3\). Adding \(L_{1,1}\) proves Theorem \ref{th}, because \(I_0=n[2h(B)-h(2B)-2B\log2]\). Nothing here assumes memorylessness of the auxiliaries within an \(n\)-letter block.
+
+\paragraph{What happens on type classes?} Revealing the joint empirical type to all four decoders at the start costs at most \(2\sqrt2\log\binom{n+2}{2}=O(\log n)\). Conditional on the type, the i.i.d.\ law is uniform on that type class. Thus a worst-case budget \(c_n\) across one certificate for every type would give an i.i.d.\ budget at most \(c_n+O(\log n)\). Consequently \(\liminf c_n/n\ge C\). This deduction is not an assertion of the same entropy contraction for each individual conditioned law.
+
+\paragraph{How to read the number.} A related internal upper-bound construction for \(T_0\) charges about \(2.539506\) nats per copy. The present result bounds how much that \emph{class of budgets} can improve; it does not establish optimality of either number. Schemes using different side information at different decoder subsets, general joint or coherent coding rather than marginal word transport, or arbitrary tensor networks need not satisfy these accounting rules. In particular \(C\) is not a universal lower bound on \(F(T_0)\). The broader square-price question remains open.
+
+\begin{thebibliography}{9}
+\bibitem{eto} T.~Eto, \emph{The integers we thought we knew: Arithmetic tensor geometry through the proofs of Alp\"oge and OpenAI}, \S7, \href{https://arxiv.org/abs/2612.39031}{arXiv:2612.39031v1} (2026). Context for the paired-support square problem.
+\bibitem{gw} R.~M.~Gray and A.~D.~Wyner, \emph{Source coding for a simple network}, Bell System Technical Journal \textbf{53} (1974), 1681--1721. \href{https://doi.org/10.1002/j.1538-7305.1974.tb02812.x}{doi:10.1002/j.1538-7305.1974.tb02812.x}. Motivation for common and private descriptions; the relay budget here is defined separately.
+\end{thebibliography}
+\vfill{\small\color{teal}\textsf{Checked by a separate AI reviewer. Not peer reviewed. No priority claim.}}
+\end{document}

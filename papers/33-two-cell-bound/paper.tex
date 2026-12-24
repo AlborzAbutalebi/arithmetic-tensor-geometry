@@ -1,0 +1,91 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,tikz,xcolor,hyperref}
+\definecolor{ink}{HTML}{183B4B}\definecolor{teal}{HTML}{007F77}\definecolor{rust}{HTML}{B75A2C}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=ink,pdftitle={A two-cell lower bound for the square tensor}}
+\newtheorem{thm}{Theorem}\newtheorem{lem}{Lemma}
+\newcommand{\Q}{\mathbb Q}\newcommand{\W}{W'_2}
+\newcommand{\dd}{\operatorname{diag}}\newcommand{\EPR}{\mathrm{EPR}}
+\begin{document}
+\noindent{\color{teal}\sffamily RESEARCH NOTE \hfill 24 DECEMBER 2026}
+\vspace{4mm}
+\begin{center}{\LARGE\bfseries\color{ink} A two-cell lower bound for the square tensor}\\[2mm]
+{\large A rational contraction and a four-leg degeneration}
+\end{center}
+\noindent\textbf{Abstract.} The elementary two-point estimate for the square tensor $\W$ has coefficient $2\sqrt{2}$. Two translated copies admit a local contraction to a triangular gate. A rational degeneration of that gate, followed by the full-support copying construction of Eto, improves the coefficient to $\sqrt{10}$ for every rational planar flat. No arithmetic hypothesis on the flat is needed.
+
+\begin{thm}\label{main}
+Place $a,a',b,b'$ at $(-1,0),(1,0),(0,-1),(0,1)$, respectively. Write $X_2=\EPR_2(a,a')\otimes \EPR_2(b,b')$ and
+$\W=X_2+2e_{0101}+2e_{1010}$ in leg order $(a,a',b,b')$. For every planar flat of rational tensors in the sense of Eto,
+\[
+                  \sqrt{10}\log 2\ \le F(\W)\ \le 4\log 2.
+\]
+The lower bound also holds for every translation-invariant preflat. Without translation invariance we prove a bound on the \emph{sum} of two translated prices.
+\end{thm}
+
+\noindent\textbf{Placement.} Take the given cell and its translate by $(1,1)$. Starting at the lower left, take the left and bottom vertices as inputs, and the right and top as outputs, in that order on each cell. The first cell's two outputs coincide with the second cell's inputs in \emph{reverse} order.
+\begin{center}
+\begin{tikzpicture}[scale=1.08,every node/.style={font=\small}]
+\draw[ink!55,thick] (-1,0)--(0,-1)--(1,0)--(0,1)--cycle;
+\draw[ink!55,thick] (0,1)--(1,0)--(2,1)--(1,2)--cycle;
+\draw[teal,dashed,thick] (-1,0)--(2,1);
+\draw[rust,dashed,thick] (0,-1)--(1,2);
+\fill[ink] (0,1)circle(2.4pt) (1,0)circle(2.4pt);
+\fill[teal] (-1,0)circle(2.4pt) (2,1)circle(2.4pt);
+\fill[rust] (0,-1)circle(2.4pt) (1,2)circle(2.4pt);
+\fill[ink] (.5,.5)circle(1.5pt);
+\node[left] at(-1,0){$A$};\node[right] at(2,1){$A'$};
+\node[below] at(0,-1){$B$};\node[above] at(1,2){$B'$};
+\node[above left] at(0,1){$U$};\node[below right] at(1,0){$V$};
+\end{tikzpicture}
+\end{center}
+\noindent The two dark points $U,V$ are sites of ordinary local contractions. The dashed segments join the output label pairs; these segments are not resources supplied to the contraction.
+
+\newpage
+\section*{1. The two-cell contraction}
+Use the ordered basis $00,01,10,11$, and let $P$ interchange the factors of $\Q^2\otimes\Q^2$. As a map from inputs to outputs, one cell has matrix
+$K=I+2(E_{14}+E_{41})$, where matrix indices start at $1$. With $X$ the bit flip and $Z=\dd(1,-1)$,
+\[
+ (I\otimes Z)(I\otimes X)\,K\,(I\otimes X)(Z\otimes I)=2P-I=:K_0.
+\]
+These four-leg changes of basis are invertible over $\Q$. The reversal of the two physical wires when joining the cells supplies $P$ between their matrices, at no additional cost. Explicitly, at shared site $U$ contract the first cell's top output and the second cell's left input with a bilinear form $M=\dd(-4,1)$. At $V$ contract the first right output with the second bottom input by the identity pairing. Thus the effective gate is
+\[
+ D=K_0(M\otimes I)P K_0=P B_0(M\otimes I)B_0,\qquad B_0=2I-P.
+\]
+There is no physically separate SWAP operation: $P$ records the reversal of tensor-factor ordering in this wiring diagram. In the middle two coordinates $B_0$ is $\left(\begin{smallmatrix}2&-1\\-1&2\end{smallmatrix}\right)$ and $M\otimes I$ restricts to $\dd(-4,1)$. Hence
+\[
+ D=\begin{pmatrix}
+ -4&0&0&0\\0&6&0&0\\0&-15&6&0\\0&0&0&1
+ \end{pmatrix}.
+\]
+Apply $\dd(1,t)\otimes I$ on the left and $\dd(t,1)\otimes I$ on the right. The resulting matrix is
+\[
+ t\,\dd(-4,6,6,1)-15t^2 E_{32}.
+\]
+This is a polynomial degeneration over $\Q$ to a weighted paired-label tensor $T_C$, where
+$C=\left(\begin{smallmatrix}-4&6\\6&1\end{smallmatrix}\right)$. Its entries are \emph{all} nonzero. Since restriction at a shared site is allowed after regrouping its legs and preflats are monotone under degeneration [1, Thm.~3.5(a)], we have
+\[
+ F(\W;y)+F(\W;y+(1,1))\ \geq\ F(T_C;A,A',B,B').
+\]
+Here $A=(-1,0),\,A'=(2,1),\,B=(0,-1),\,B'=(1,2)$. The paired segments have length $\sqrt{10}$ and common midpoint $O=(1/2,1/2)$.
+
+\newpage
+\section*{2. Geometry of the copying step}
+\begin{lem}\label{copy}
+Let the paired segments $AA'$ and $BB'$ meet at a point $O$ lying on both. Set $s=|A-A'|+|B-B'|$. For $q$ labels on each segment and any rational $q\times q$ matrix $C$ with no zero entry, every preflat gives the paired-label tensor $T_C$ price $s\log q$.
+\end{lem}
+\begin{proof}
+The upper bound follows by initially placing all four endpoints at $O$ and transporting each of their $q$-dimensional legs to its endpoint; the sum of the four radii is $s$ [1, (T4)]. For the reverse inequality take $n$ copies, set $d=q^n$, and use the copying construction of [1, Thm.~7.8] with label matrix $C^{\otimes n}$. It only uses that corresponding endpoints share a label and that every entry of the matrix is nonzero. Four additional wires of dimension $4d-3$ link $O$ to the endpoints. Equalize the two auxiliary indices for each pair at $O$; the finite rational Vandermonde interpolation and polynomial degeneration in that theorem copy both shared labels to $O$, where the inverse coefficient removes their weight. The resulting unweighted wires between the two respective pairs each have dimension $d^2$. The construction is algebraic; only the wire accounting changes with the angle. Equivalently this is the pointwise copying inequality of [1, Rmk.~E.1]. Thus
+\[
+ 2s\log d\ \leq\ nF(T_C)+s\log(4d-3).
+\]
+Divide by $n$ and take $n\to\infty$. The case $q=1$ is immediate.
+\end{proof}
+
+\noindent\textbf{Conclusion.} Applying Lemma~\ref{copy} gives a sum bound $2\sqrt{10}\log 2$ for the two translated copies. Every flat is translation invariant by [1, Thm.~A.11(c)]; division by two proves the lower bound in Theorem~\ref{main}. The upper bound is the usual transport of four binary legs from the centre of the unit diamond. In particular the original lower coefficient $2\sqrt{2}$ from [1, Rmk.~7.14] increases strictly; the modular value $4\log 2$ is not proved for general flats. Only rational maps are used, with no rotation or scale invariance.
+
+\medskip\noindent\textbf{Source.} [1] Tokuhiro Eto, \emph{The Integers We Thought We Knew: Arithmetic Tensor Geometry through the Proofs of Alp\"oge and OpenAI}, arXiv:2612.39031v1 (2026), in particular Theorems 3.5, 7.7, 7.8 and A.11, Remarks 7.14 and E.1. \href{https://arxiv.org/html/2612.39031v1}{Primary text}.
+
+\medskip\noindent{\small\color{ink}AI-assisted manuscript. Independently checked within the research swarm, not human peer-reviewed. No publication-priority claim.}
+\end{document}
+

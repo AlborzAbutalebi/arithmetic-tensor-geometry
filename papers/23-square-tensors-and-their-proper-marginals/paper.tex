@@ -1,0 +1,111 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.84in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,urlcolor=MidnightBlue]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}\lhead{\small Square tensors and their proper marginals}\rhead{\small Research note}\cfoot{\thepage}
+\setlength{\headheight}{15pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ot}{\otimes}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Di}{\mathrm D_4}
+\newcommand{\trinfty}{\|\cdot\|_\infty}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.35em}
+\begin{document}
+{\footnotesize\textcolor{MidnightBlue}{ARITHMETIC TENSOR GEOMETRY \hfill 24 DECEMBER 2026}}
+\begin{center}{\LARGE\bfseries Square tensors and their proper marginals}\\[4pt]
+{\large An exact restriction bound and a conditional normal form}\end{center}
+\textbf{Summary.} For the four-site crossed-pair tensor, we compute exactly the minimum price over all perturbations that are sums of lower-order functions. In the complementary direction, a hypothetical failure of the modular-minorant property can be realized by positive tensors with \emph{identical proper marginals} to an exactly maximal positive tensor. This does not exhibit or establish such a failure. The hypotheses concern algebraic tensors, not statistical estimation. This is an AI-generated mathematical note, not human peer reviewed; priority is not asserted.
+
+\paragraph{Setup.} Work over $\Q$. Put the four sites at the vertices of the radius-one square with cyclic labels $1,2,3,4$. For an alphabet $Q$ of size $M$, write $X_Q=(I_M)_{13}\ot(I_M)_{24}$: each diagonal's two indices agree, independently of the other diagonal. A matrix placed across a diagonal has price $2\log\rk$ when nonzero. Eto's conventions for a preflat $G$ give restriction monotonicity, additivity under tensor product, nonzero scalar invariance, and $G(X_Q)=4\log M$. All four-site tensors of this format have price at most $4\log M$. For flats, ordinary sums of nonzero summands satisfy
+\[
+ G\Big(\sum_i T_i\Big)\le \max_i G(T_i)+w\log(\#\{i\}),\qquad w=2\sqrt2,
+\]
+when the sum is nonzero: an ordinary sum is a restriction of the direct sum, and the exponential at mean width $w$ is additive there. Zero summands may be dropped. Logs are natural.
+
+\begin{theorem}[Sharp lower-order envelope]\label{envelope}
+Let $Q=A^d$, $a=|A|\ge2$, $d\ge1$, and $c\in\Q^\times$. Let $\mathcal L$ be the span of arrays each independent of at least one of the $4d$ individual $A$-coordinates. For \emph{every preflat},
+\[
+ \min_{R\in\mathcal L}G(cX_Q+R)=4d\log(a-1).
+\]
+No positivity, parity, approximation or height constraint is imposed in this minimum.
+\end{theorem}
+\begin{proof}
+Let $P=I_a-uu^t/a$ with $u=(1,\ldots,1)^t$. Then $P$ is an orthogonal rational projection with kernel $\Q u$, rank $a-1$. The tensor product $P^{\otimes4d}$ is a local map (use $P^{\otimes d}$ at each of the four sites); its kernel equals $\mathcal L$ by the direct sum $\Q^a=\Q u\oplus u^\perp$. Restricted by this map, every $cX_Q+R$ becomes $c(P^{\otimes d})_{13}\ot(P^{\otimes d})_{24}$, since $P P^t=P$. Both matrices have rank $(a-1)^d$. Its price is the claimed lower bound. For equality use the projected tensor itself: its difference from $cX_Q$ lies in the kernel by idempotence.
+\end{proof}
+\newpage
+\begin{lemma}[Exact positive benchmark]\label{benchmark}
+For positive rationals $b,c$, the tensor $H=cX_Q+b\one$, where $\one$ is the constant all-ones array, has price $4\log M$ under every preflat.
+\end{lemma}
+\begin{proof}
+Use a rational invertible matrix $V$ whose first row is $u^t/M$ and whose other rows span $u^\perp$ (now $u$ has length $M$). Then $Vu=e_1$, $V^{-t}u=Me_1$. On both diagonals apply $V$ and $V^{-t}$ to their two endpoints. The crossed identity tensor stays fixed; the constant term becomes $bM^2 e_1^{\otimes4}$. The transformed tensor is diagonal-pair supported with weights $c$ other than the single weight $c+bM^2$. All are nonzero, so Eto's copying theorem [1, Thm.\ 7.8] applies.
+\end{proof}
+
+\begin{theorem}[Conditional normal form]\label{normal}
+Suppose a homogeneous flat $G$ has \emph{no modular minorant}, in the sense of [1, Def.\ 8.7]. There are an integer $q\ge2$ and a $\delta>0$ such that the following holds. Fix $m\ge1$, $d=8m$, and desired exponents $p,L>0$. For all sufficiently large $n$ divisible by $m$, let $a=q^{n/m}$, $Q=A^d$, $|A|=a$, $M=|Q|$. There exist a positive integer $b$, a dyadic positive tensor $D$, and an integral array $Z$ such that, for $H=\tfrac12 X_Q+b\one$,
+\begin{align*}
+ &\|D-\tfrac12X_Q-Z\|_\infty\le M^{-p},&
+ &\max(\|D/b-\one\|_\infty,\|H/b-\one\|_\infty)\le M^{-L},\\
+ &G(H)=4\log M,&
+ &G(D)\le(4-\min\{\delta,2/d\})\log M+O_d(1).
+\end{align*}
+All proper atomic marginals of $D$ and $H$ agree exactly: summing over any nonempty set of atomic coordinates gives the same array. Both tensors are invariant under a simultaneous dihedral action: permute the four sites and also permute the eight blocks of $m$ alphabet coordinates at all sites. The coefficient magnitudes of $D,H,Z$ are polynomial in $M$ with exponent independent of $p$ ($L,m,G$ fixed). This is \emph{not} a bound on dyadic denominators.
+\end{theorem}
+
+\paragraph{1. Input and error quantifiers.} By Eto [1, Thm.\ 8.10], for some $q=2^k\ge2$ and placed integral $T$, the arithmetic restriction $X_q\preceq_{\rm A}T$ holds while $\Delta=4\log q-G(T)>0$. In [1, App.\ E.2], write $N=q^n$. For any $\eta\in(0,1]$ and $C\ge6\log q$, all sufficiently large $n$ admit
+\[
+ \tfrac12 X_N=D_n+Z_n+E_n,\qquad Z_n\text{ integral},\ D_n\text{ dyadic},\
+ \|E_n\|_\infty\le e^{-Cn},\quad \|D_n\|_\infty\le N^t
+\]
+where $t=(1+\log\|T\|_1)/\log q$; here $\|T\|_1$ is the sum of absolute entries. Moreover $G(D_n)\le nG(T)+\lceil \eta n/\log 2\rceil G(\langle2\rangle_\Lambda)$. Choose $\eta$ fixed small enough to absorb the ceiling term into $n\Delta/2$ for all sufficiently large $n$. Thus $G(D_n)\le(4-\beta)\log N$ where $\beta=\Delta/(2\log q)$. For arbitrarily large fixed $s$, set $C\ge s\log q$. The integer $U_n=X_N-2Z_n$ is congruent to $X_N\bmod2$ and satisfies $\|2D_n-U_n\|_\infty\le2N^{-s}$. The threshold in $n$, not the exponent $t$, may depend on $s$.
+
+\newpage
+\paragraph{2. Orbit product.} The eight symmetries $g\in\Di$ of the square preserve $X_N$. Make the sitewise product
+\[
+ B=\tfrac12\bigotimes_{g\in\Di}g(2D_n),\qquad V_*=\bigotimes_{g\in\Di}gU_n,\qquad M=N^8.
+\]
+Each alphabet is the product of the eight $N$-letter alphabets; site permutations act by permuting the eight factors simultaneously on all four legs, by the regular action. Hence $B,V_*$ have the claimed joint invariance, without requiring $G$ to be rotation invariant. $V_*$ is integral and $V_*\equiv X_M\bmod2$. The identity factor contributes the known price loss; the other seven cost at most $4\log N$ apiece, by [1, Thm.\ 7.7]. Thus $G(B)\le(4-\delta)\log M$ for $\delta=\beta/8$. For $N$ large, both $2D_n$ and $U_n$ have entries bounded in absolute value by $3N^t$. Telescoping the eight factors gives
+\[
+ \|B-\tfrac12 V_*\|_\infty\le 8(3N^t)^7 N^{-s},\qquad
+ \|B\|_\infty\le 2^7 N^{8t}.
+\]
+Here and below, an isomorphism $[q]^n\simeq A^m$ identifies each orbit block with $m$ atoms.
+
+\paragraph{3. Repair all marginals simultaneously.} Choose one dummy symbol $*$ in $A$. Write $I=(A\setminus\{*\})^d$, let $j e_i=e_i-e_*$ for $i\ne*$, and put $J=j^{\otimes d}$. Subscript $I$ restricts all four legs to $I$. Set $c=1/2$ and
+\[
+ S=cX_Q+J^{\otimes4}(B_I-cX_I).
+\]
+Summing over any one atomic coordinate kills the second term because $\sum j e_i=0$. The embeddings commute with the simultaneous block permutations. And $(V_{*,I}-X_I)/2$ is integral, so $S-cX_Q$ differs from an integral tensor by at most $M^4\|B-cV_*\|_\infty$: every row sum of absolute coefficients of $J^{\otimes4}$ is at most $M^4$. Choose $s>7t+8(p+4)+1$ to absorb the fixed prefactor. The size bound $\|S\|_\infty\le c+ M^4(\|B\|_\infty+c)$ does not depend on this choice.
+
+\paragraph{4. Price of the repair.} Put $K=JJ^t=(jj^t)^{\otimes d}$. The matrix $I_a-jj^t$ is supported on the star row and column, so has rank at most two. Telescoping over the $d$ factors gives
+\[
+ \rk(I_M-K)\le 2d\,a^{d-1}=2d\,M^{1-1/d}.
+\]
+(The letter $I_M$ denotes an identity matrix, not the interior alphabet.) Expand the repair:
+\[
+ S=J^{\otimes4}B_I+c(I_M-K)_{13}\ot(I_M)_{24}
+                +cK_{13}\ot(I_M-K)_{24}.
+\]
+The first term is a local image of $B$. Each of the last two, when nonzero, costs at most $(4-2/d)\log M+2\log(2d)$ by the two diagonal ranks. Soft summation gives the claimed loss up to $O_d(1)$.
+
+\newpage
+\paragraph{5. Positivity and exact-data variant.} Choose
+$b=\lceil2M^L\max(1,\|S\|_\infty)\rceil$ and put $D=S+b\one$.
+All entries are positive, both near-constant bounds follow, and adding the same constant to both tensors preserves their equal marginals. The price of a nonzero constant array is zero, so this last addition costs at most $w\log 2$ beyond the larger price. Integer shifting preserves the approximation modulo integers. Lemma~\ref{benchmark} gives the exact price of $H$. This proves Theorem~\ref{normal}.
+
+\smallskip
+\textbf{Separate exact hypothesis.} If a flat fails [1, property (Ex)], start with its offending \emph{integral} tensor $U\equiv X_q\bmod2$ and $G(U)<4\log q$. Its tensor powers give $N=q^n$, $\|U^{\otimes n}\|_\infty\le N^t$ for some fixed $t$, and a fixed per-logarithm deficit. Form $B=\bigotimes_g g(U^{\otimes n})$ without the half. Take $c=1$ in the same construction. Then $B_I-X_I$ and $J^{\otimes4}(B_I-X_I)$ are even integral. Choose $b$ even and sufficiently large. The bad tensor is now \emph{exactly} integral and congruent to $X_Q$ modulo two, and the positive maximal benchmark is $X_Q+b\one$. The same marginal, symmetry and price bounds hold with a possibly different positive $\delta$. This conclusion is conditional on \emph{failure of (Ex)}, not on failure of the modular-minorant property alone. Rounding the approximate tensor does not establish the stronger conclusion.
+
+\paragraph{What the two results say together.} The lower-order space $\mathcal L$ of Theorem~\ref{envelope} comprises the sum of all components with at least one constant atomic factor. Its complementary tensor product $(u^\perp)^{\otimes4d}$ comprises the components whose summation over any single atom vanishes. The conditional construction concentrates the \emph{difference} in the latter space. By contrast, in the former space the minimum price is $4\log M+4d\log(1-M^{-1/d})$: for fixed $d$ the loss tends to zero. Equality here applies only in the unconstrained rational affine problem, not necessarily among positive or parity-constrained tensors. Although two positive arrays with identical total mass can be normalized to probability distributions, such normalization need not preserve the stated arithmetic congruence.
+
+\paragraph{Dependency and scope.} Theorems 7.6--7.8, 8.10 and the proof in Appendix E.2 of the preprint below are external inputs, not re-proved here. No tensor violating (MM), (Err) or (Ex) is produced without an assumed failure. These are new deductions within this investigation, not a claim to literature priority or an externally verified result.
+
+\smallskip
+{\footnotesize [1] T. Eto, \textit{The Integers We Thought We Knew: Arithmetic Tensor Geometry through the Proofs of Alp\"oge and OpenAI}, arXiv:2612.39031v1 (23 December 2026). \href{https://arxiv.org/html/2612.39031v1}{Primary text, including Definitions 7.1 and 8.7; Theorems 7.6--7.8, 8.10 and 8.13; Appendix E.2.}}
+\end{document}
+

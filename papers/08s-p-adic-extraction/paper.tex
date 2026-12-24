@@ -1,0 +1,97 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks,pdfauthor={},pdftitle={Prime denominators in full-rate binary tensor extraction}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\C}{\mathcal C}
+\newcommand{\ord}{v_p}
+\title{\textbf{Prime denominators in full-rate\\ binary tensor extraction}}
+\author{Supplement to \emph{Paired extraction from a positive binary tensor}}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Suppose four rational linear maps, with subexponential branch assistance, extract two diagonal pairs at the full two-bit rate from the binary kernel $\kappa^{x\cdot y}$. At each prime $p$ with $v_p(\kappa)\ne0$, the elementary contributions must then have deeply nonintegral coefficients. More precisely, for every $0<\delta<1/4$, a single branch contains $2^{n-o(n)}$ contributions, with pairwise distinct row and column labels, each having a coefficient of valuation less than $-\delta |v_p(\kappa)|n$. The result is a necessary cost of full rate, not an impossibility theorem for unrestricted maps.
+\end{abstract}
+\section*{Setting and finite bound}
+Fix $n,J,m,k\ge1$, $\kappa\in\Q^\times$ and a prime $p$ with $e=\ord(\kappa)\ne0$, normalized by $\ord(p)=1$. Put $\C=\{0,1\}^n$. Suppose the following is an exact tensor identity over $\Q$:
+\begin{equation}\label{eq:id}
+\sum_{i=1}^{m}\sum_{\ell=1}^{k} e_i\otimes e_i\otimes e_\ell\otimes e_\ell
+=\sum_{j=1}^J\sum_{x,y\in\C}\kappa^{x\cdot y}
+ A_{jx}\otimes A'_{jx}\otimes B_{jy}\otimes B'_{jy}.
+\end{equation}
+Here $x\cdot y$ is the ordinary integer dot product; $A,A'$ are map columns in $\Q^m$, and $B,B'$ are map columns in $\Q^k$. There are no restrictions on signs, denominators or mixing within an input leg. This is four-leg extraction assisted by a diagonal unit tensor of size $J$, as in Eto's rate question \cite[\S7.6]{eto}. The target has been fixed with coefficients one.
+
+Write $\nu(V)$ for the minimum coordinate valuation of a vector in the displayed basis, setting $\nu(0)=+\infty$. A branch's active rows and columns are those for which both corresponding vectors are nonzero. On the resulting rectangle set
+\[
+ a_{jx}=\nu(A_{jx})+\nu(A'_{jx}),\quad
+ b_{jy}=\nu(B_{jy})+\nu(B'_{jy}),\quad
+ u_j(x,y)=a_{jx}+b_{jy}+e\,x\cdot y.
+\]
+This is exactly the minimum valuation of a coefficient of the \emph{whole elementary tensor} indexed by $(j,x,y)$, not an estimate using one map's denominators: the four output indices can realize their minima independently.
+For $d\ge0$ real let $h_j(d)$ be the maximum size of a matching between active rows and columns, with edges $u_j(x,y)<-d$. Put $s=\lfloor d/|e|\rfloor$ and
+\[
+ F_n(s)=\sum_{i=0}^{\min(s,n)}\binom ni3^{n-i}.
+\]
+
+\begin{theorem}\label{th:main}
+Every identity \eqref{eq:id} satisfies
+\[
+ mk\ \le\ 2J F_n(s)+2^n\sum_{j=1}^J h_j(d).
+\]
+If every elementary contribution is $p$-integral, then more sharply $mk\le J3^n$.
+\end{theorem}
+
+\begin{proof}
+Flatten \eqref{eq:id} with indices $(1,3)$ against $(2,4)$; the target becomes the $mk$-square identity, and each elementary tensor has rank at most one. Discard the terms with $u_j(x,y)>0$ and the zero tensors. The discarded sum has every entry in $p\Z_{(p)}$, where $\Z_{(p)}$ is the ring of rationals with denominator prime to $p$. Consequently the \emph{sum} of the retained terms is integral at $p$ and is the identity modulo $p$. Its determinant is a unit in $\Z_{(p)}$, so it has rational rank $mk$. No reduction of a nonintegral individual term has been used. It suffices to count the retained terms.
+
+Fix a branch. By K\H{o}nig's bipartite matching theorem the deep edges admit a vertex cover of size $h_j(d)$. At most $2^n h_j(d)$ retained pairs touch this cover. On the remaining rectangle \emph{every} value of $u$ is at least $-d$, including crossed pairs which need not themselves be retained. Suppress $j$. We may assume $e>0$: otherwise put $y'=\mathbf1-y$, replace $a_x$ by $a_x+e|x|$, and use $b'_{y'}=b_{\mathbf1-y'}$. The coefficient of $x\cdot y'$ in $u$ is now $|e|$; this relabeling preserves individual valuations and matchings.
+
+Group retained pairs by their ordinary difference $z=x-y\in\{-1,0,1\}^n$. If $(x,y),(x',y')$ have the same difference, then $x-x'=y-y'$. Hence
+\begin{align*}
+ |e|\,d_H(x,x')&=|e|(x-x')\cdot(y-y')\\
+ &=u(x,y)+u(x',y')-u(x,y')-u(x',y)\le 2d .
+\end{align*}
+Here $d_H$ is Hamming distance. The two uncrossed terms are at most zero and both crossed terms are at least $-d$.
+
+If $z$ has $t$ zero positions, then $x$ is free only on these $t$ coordinates; it determines $y$. In each parity class of the retained free words every nonzero distance is one of $2,4,\ldots,2s$. For each such word $w$ the polynomial in $v$
+\[
+ P_w(v)=\prod_{\ell=1}^s \big(d_H(w,v)-2\ell\big)
+\]
+is nonzero at $w$ and vanishes at all the other words of the same class. Indeed, $d_H(w,v)$ is affine in the coordinates of $v$ on the binary cube. On that cube each $P_w$ has a multilinear representative of degree at most $s$, by $v_i^2=v_i$. Linear independence by evaluation therefore bounds each class by $\sum_{i\le s}\binom ti$, with the convention that binomial coefficients outside $0,\dots,t$ vanish and sums start at zero. This elementary bound suffices; sharper cube diameter bounds are classical \cite{kleitman}.
+
+There are $\binom nt 2^{n-t}$ choices of $z$ with $t$ zero positions. Summing over them and both parities gives at most
+\[
+ 2\sum_{t=0}^n\binom nt2^{n-t}\sum_{i=0}^{s}\binom ti
+ =2\sum_{i=0}^{\min(s,n)}\binom ni
+ \sum_{t=i}^n\binom{n-i}{t-i}2^{n-t}=2F_n(s)
+\]
+retained pairs off the cover in each branch. Add the pairs touching the cover and sum over branches. For integral contributions use $d=0$: the cover is empty and every fibre has diameter zero. There is at most one pair per fibre, hence at most $3^n$ per branch.
+\end{proof}
+
+\clearpage
+\section*{Consequences and limits}
+\begin{corollary}
+Suppose $n\to\infty$, $\log_2 J=o(n)$ and $\log_2(mk)=2n+o(n)$. For each fixed $\delta\in(0,1/4)$, with $d=\delta|e|n$ one has $\max_j h_j(d)=2^{n-o(n)}$. Denote the greatest pole depth among nonzero elementary terms by
+\[
+ D_n=\max_{j,x,y:\ u_j(x,y)<\infty}\max\{0,-u_j(x,y)\}.
+\]
+Then $\liminf_{n\to\infty} D_n/n\ge |e|/4$.
+\end{corollary}
+\begin{proof}
+For $Z_n\sim{\rm Bin}(n,1/4)$, $F_n(\lfloor\delta n\rfloor)/4^n=\Pr(Z_n\le\delta n)$. For every $t>0$ this probability is at most $\big[e^{t\delta}(3/4+e^{-t}/4)\big]^n$ by Markov's inequality. The bracket is one at $t=0$ and has derivative $\delta-1/4<0$ there; it is thus strictly less than one for a fixed small $t>0$. It follows that $2JF_n(\lfloor\delta n\rfloor)=o(mk)$. The theorem gives $\max_jh_j(d)\ge(1-o(1))mk/(2^n J)=2^{n-o(n)}$, and of course $h_j(d)\le2^n$. Some edge therefore has valuation less than $-\delta|e|n$ for all sufficiently large $n$. Take the lower limit, then let $\delta$ increase to $1/4$.
+\end{proof}
+
+For instance, for $\kappa=2$ this forces coefficients in lowest terms with denominators divisible by $2^{\lfloor\delta n\rfloor+1}$ at each edge of such a matching. Since target entries are integers, negative valuations require cancellation among contributions to those entries. The output coefficient witnessing the bound may differ from edge to edge, and the witnessing branch may depend on the prime and the threshold. Nothing here says $1/4$ is optimal or rules out full rate with arbitrary rational maps. The condition concerns actual terms in \eqref{eq:id} in the stated bases, not the bare denominator of a factor or an invariant assigned to a tensor without a realization.
+
+\paragraph{Why the integral case has a base of three.}
+For $\kappa=p$ and column minima all zero, retaining exactly those summands with $u\le0$ means retaining exactly the disjoint pairs $x\cdot y=0$. Each coordinate allows $(0,0),(0,1),(1,0)$, or $3^n$ choices overall. This saturates the counting step at $d=0$; it is \emph{not} an example of a restriction attaining target size $3^n$. The proof uses no assumption on whether the independent output directions required for a given extraction can be realized.
+
+\begin{thebibliography}{2}
+\bibitem{eto} T. Eto, \emph{The Integers We Thought We Knew: Arithmetic Tensor Geometry through the Proofs of Alp\"oge and OpenAI}, arXiv:2612.39031v1 (2026), \S7.6 and Appendix~C. \url{https://arxiv.org/abs/2612.39031}.
+\bibitem{kleitman} D. J. Kleitman, On a combinatorial conjecture of Erd\H{o}s, \emph{J. Combinatorial Theory} \textbf{1} (1966), 209--214. \href{https://doi.org/10.1016/S0021-9800(66)80027-3}{doi:10.1016/S0021-9800(66)80027-3}.
+\end{thebibliography}
+\noindent\small\emph{AI-assisted research draft; internally checked, not peer reviewed. No claim of publication priority.}
+\end{document}

@@ -1,0 +1,85 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks,pdfauthor={},pdftitle={Exactly counting local defects in binary square extraction}]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\F}{\mathbb F}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\dd}{\operatorname{diff}}
+\title{\bfseries Exactly counting local defects in binary square extraction}
+\author{Mathematical research note}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+How far must two locally filtered binary wires spread to yield more than one bit per copy in total? For the square tensor with nontrivial binary kernel, we show that if one map on each wire stays within $o(n)$ bit changes of branch-independent output addresses, then the exact extraction rate is one, even with arbitrary signs, dense maps at the other two sites, and subexponentially many coherent branches. The key calculation is exact: for two downward-closed families of permitted bit changes, the interaction matrix that remains after dividing out the original addresses has rank equal to the product of the family sizes. The unrestricted rate remains open.
+\end{abstract}
+\section{The extraction model and the bound}
+Fix any field $\F$, $\kappa\in\F\setminus\{0,1\}$, and $C=\{0,1\}^n$. Dot products are ordinary integers, and powers are in $\F$. Put $K_\kappa(x,y)=\kappa^{x\cdot y}$. Opposite legs of the input tensor carry the same binary string:
+\[
+ T=\sum_{x,y\in C}K_\kappa(x,y)e_x\otimes e_x\otimes e_y\otimes e_y,
+ \quad
+ X_{M,L}=\sum_{i=1}^M\sum_{k=1}^L e_i\otimes e_i\otimes e_k\otimes e_k .
+\]
+A $J$-branch exact extraction means
+\begin{equation}\label{ex}
+ X_{M,L}=\sum_{j=1}^J(A_j\otimes A'_j\otimes B_j\otimes B'_j)T .
+\end{equation}
+For strings $u,v$, write $\dd(u,v)=\{t:u_t\ne v_t\}$. A family $\cA$ of subsets of $[n]$ is a downset if it contains every subset of every member.
+\begin{theorem}\label{main}
+Let $p:[M]\hookrightarrow C$ and $q:[L]\hookrightarrow C$ be injections, common to all branches. Suppose $A_j(i,x)$ vanishes unless $\dd(p(i),x)\in\cA$, and $B_j(k,y)$ vanishes unless $\dd(q(k),y)\in\cB$, where $\cA,\cB$ are downsets. There is no hypothesis on $A'_j,B'_j$, on overlaps among the row supports, or on signs. Then
+\[
+                        ML\le 2^n J\, |\cA|\,|\cB| .
+\]
+\end{theorem}
+For Hamming radii $r,s$ the two factors are $V_n(r),V_n(s)$, where $V_n(r)=\sum_{i=0}^{\min(r,n)}\binom ni$. If $\log_2 J=o(n)$, $r/n\to\rho\le1/2$, and $s/n\to\sigma\le1/2$, the limiting upper exponent $\limsup n^{-1}\log_2(ML)$ is at most $1+h_2(\rho)+h_2(\sigma)$, with $h_2$ binary entropy. In particular sublinear radii allow at most one bit per copy. That rate is realized with radius zero by using disjoint coordinate sets for the two wires (the other input coordinates are fixed to zero). This is a conclusion about the localized model, not the unrestricted question of \cite[\S7.6]{eto}.
+\newpage
+\section{Two rank calculations}
+\begin{lemma}[Arbitrary submatrices of the cube kernel]\label{sub}
+For all $X,Y\subseteq C$, $\rank K_\kappa[X,Y]\ge |X|\,|Y|/2^n$.
+\end{lemma}
+\begin{proof}
+Write $t_a(x)=\kappa^{x_a}$. The columns on $X$ are evaluations of the monomials $t^y$. There is a downset $D\subseteq C$ such that these columns for $y\in D$ are a basis: use the standard monomials of the vanishing ideal of the finite point set $\{t(x):x\in X\}$, for any monomial order. The evaluation algebra is all functions on $X$ (coordinate-by-coordinate interpolation separates points), and the leading terms of $(t_a-1)(t_a-\kappa)$ exclude squared variables. Thus $|D|=|X|$. Equivalently one may greedily take independent monomials in monomial order: multiplying any dependence by another monomial shows dependent leading monomials form an upper ideal.
+ 
+For each $u\in C$, let $s_a=t_a^{-1}$ if $u_a=1$, else $s_a=t_a$. On $\{1,\kappa\}$ the inversion function is invertible affine: $t^{-1}=1+(1-t)/\kappa$. Each $s^b$ for $b\in D$ is therefore a linear combination of $t^c$ for $c\subseteq b$, with nonzero $t^b$ coefficient. The $s^b$ remain a basis. Multiplication by the nowhere-zero function $t^u$ takes $s^b$ to $t^{u\oplus b}$, so $u\oplus D$ also indexes an independent set of columns. Thus the rank on $Y$ is at least $|Y\cap(u\oplus D)|$. The average of the latter integer over $u$ is $|Y|\,|D|/2^n$ (the average here is of cardinalities, not a field operation).
+\end{proof}
+\begin{lemma}[Exact defect rank]\label{defect}
+Let $H$ be indexed on the left by $(a,x)\in C^2$ with $\dd(a,x)\in\cA$, and on the right by $(b,y)\in C^2$ with $\dd(b,y)\in\cB$. Then
+\[
+  H_{(a,x),(b,y)}=\kappa^{x\cdot y-a\cdot b}
+  \qquad\Longrightarrow\qquad \rank H=|\cA|\,|\cB|.
+\]
+\end{lemma}
+\begin{proof}
+In one coordinate the full pairing $h$ of four row and four column states has matrix $K_{\kappa^{-1}}\otimes K_\kappa$, with each factor the $2\times2$ one-bit kernel. Hence $h$ is nondegenerate. Write $U$ and $W$ for the respective two-dimensional row and column subspaces spanned by the equal-bit states. Restricting $h$ to $U\times W$ gives all ones, of rank one. Thus $\dim(W\cap U^\perp)=1$, where $U^\perp$ is a two-dimensional column space. Choose $c_{10}$ spanning the intersection, extend it by $c_{00}$ in $W$ and by $c_{11}$ in $U^\perp$, and complete the column basis by $c_{01}$. In its dual row basis $r_{ij}$, $U$ is spanned by $r_{00},r_{01}$, since they annihilate $U^\perp$. The column flag $W$ is spanned by $c_{00},c_{10}$. Thus row defect is indicated by the first index, column defect by the second index, and their nonzero pairings are exactly matching pairs of basis elements.
+
+For any downset $\cA$, the row subspace of the restricted tensor power is intrinsically $\sum_{S\in\cA}\bigotimes_{t=1}^n U_{t,S}$, where $U_{t,S}$ is the full four-dimensional row space on $S$ and $U$ elsewhere. This follows by expanding in the original bit basis and using downward closure. Hence it is unchanged upon switching to the flag-adapted basis, and has basis the product vectors whose first-index support belongs to $\cA$. Similarly the column basis has second-index supports in $\cB$. For each pair $(S,T)\in\cA\times\cB$, precisely one common product label remains: its indices in position $t$ are $(1_{t\in S},1_{t\in T})$. The restricted matching matrix has exactly this many pivots.
+\end{proof}
+\section{Application, and nonunique addresses}
+\begin{proof}[Proof of Theorem \ref{main}]
+Read only output coordinates $(i,i,k,k)$ in \eqref{ex}; their values are all one. Set $P_j(i,x)=A_j(i,x)A'_j(i,x)$ and $Q_j(k,y)=B_j(k,y)B'_j(k,y)$. Entrywise multiplication by $\kappa^{-p(i)\cdot q(k)}$ gives the matrix identity
+\[
+  [\kappa^{-p(i)\cdot q(k)}]_{ik}
+  =\sum_{j=1}^J\widetilde P_j H\widetilde Q_j^{\mathsf T},
+\]
+where $\widetilde P_j(i,(a,x))=1_{a=p(i)}P_j(i,x)$ and $\widetilde Q_j(k,(b,y))=1_{b=q(k)}Q_j(k,y)$. Their indices satisfy the stated defect restrictions, so Lemma \ref{defect} bounds the rank on the right by $J|\cA||\cB|$. The left is a submatrix of $K_{\kappa^{-1}}$ with distinct rows and columns. Lemma \ref{sub} gives the result.
+\end{proof}
+\begin{corollary}\label{nonunique}
+If the common address maps $p,q$ are not necessarily injective but their radius bounds $r,s$ hold for $A_j,B_j$ as before, then $ML\le 2^nJ^3 V_n(2r)V_n(2s)$. Thus the same one-bit ceiling holds for sublinear radii and subexponential branch count, even with coincident addresses.
+\end{corollary}
+\begin{proof}
+The horizontal concatenation $[A_1|\cdots|A_J]$ has full row rank $M$: otherwise a nonzero row functional annihilates the first leg of the right-hand side of \eqref{ex} but not of the left-hand side. An invertible minor supplies by determinant expansion a matching $i\mapsto(j_i,x_i)$ with $A_{j_i}(i,x_i)\ne0$. At most $J$ labels have the same $x_i$, so keep at least $M/J$ with distinct $x_i$. Switching the center of each retained row to $x_i$ puts all its supports across every branch within radius $2r$. Do the same with $B$ to retain at least $L/J$ labels with distinct new centers. Project both legs of each wire to these retained labels in \eqref{ex} and apply the theorem.
+\end{proof}
+
+\paragraph{Comparison.} Proposition C.13 of \cite{eto} treats a single branch with no merging at any leg. Here two legs can mix densely, signs and multiple branches are allowed, and the other legs can mix locally. Branches whose relabellings have no common local centers, and dense delocalized encoders, are not bounded by the one-bit ceiling. A restriction on Hamming radius is not a restriction to linear or affine bins. This note does not establish a value of $r(2)$ or claim publication priority.
+\begin{thebibliography}{1}
+\bibitem{eto} T. Eto, \emph{The Integers We Thought We Knew: Arithmetic Tensor Geometry through the Proofs of Alp\"oge and OpenAI}, 2026, \href{https://arxiv.org/html/2612.39031v1#S7.SS6}{arXiv:2612.39031v1}, \S7.6 and Appendix C.4.
+\end{thebibliography}
+\end{document}

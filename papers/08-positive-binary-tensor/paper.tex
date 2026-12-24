@@ -1,0 +1,167 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hidelinks,pdfauthor={},pdftitle={Paired extraction from a positive binary tensor}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\D}{D}
+\newcommand{\cube}{\mathcal C}
+\newcommand{\KL}[2]{D(#1\Vert #2)}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\rank}{rank}
+\title{\textbf{Paired extraction from a positive binary tensor}\\[2pt]\large An entropy bound, a cancellation cost, and a Fourier-support limit}
+\author{Research note}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider the four-leg tensor with coefficients $2^{x\cdot y}$ on the basis elements $(x,x,y,y)$ for binary strings of length $n$. We prove that a sum of $J$ entrywise nonnegative local restrictions extracting two independent diagonal pairs with $M$ label combinations satisfies $\log_2(M/J)\le(2-\epsilon)n$, where $\epsilon=0.000919900448\ldots$. For exact signed restrictions the same bound holds with $J$ replaced by $JB$, where $B$ is the ratio of total absolute input-to-output term mass to target mass in the displayed bases. Thus extraction near the full rate requires exponentially large cancellation if $J$ is subexponential. Independently, we determine the largest reciprocal Fourier-support score under arbitrary common rational column scaling and abelian relabeling. None of these statements bounds the unrestricted rational rate strictly below two.
+\end{abstract}
+
+\section{Exact extraction and the main inequality}
+Write $\cube=\{0,1\}^n$, use the ordinary integer dot product, and set
+\[
+ K(x,y)=2^{x\cdot y},\qquad
+ T^{(n)}=\sum_{x,y\in\cube}K(x,y)e_x\otimes e_x\otimes e_y\otimes e_y,
+ \qquad X_{m,k}=\sum_{i=1}^m\sum_{\ell=1}^k
+ e_i\otimes e_i\otimes e_\ell\otimes e_\ell.
+\]
+Here $T^{(n)}$ is the $n$th tensor power of the kernel with matrix
+$\left(\begin{smallmatrix}1&1\\1&2\end{smallmatrix}\right)$ after grouping like legs.
+A $J$-branch exact restriction means an identity
+\begin{equation}\label{restriction}
+ X_{m,k}=\sum_{j=1}^J(A_j\otimes A'_j\otimes C_j\otimes C'_j)T^{(n)} .
+\end{equation}
+Each map acts on its entire $n$-bit leg. Equivalently a diagonal four-leg unit tensor of size $J$ records the branch, with independent choices of the four maps on each block. Set $M=mk$. Write $a^j_{ix},a'{}^j_{i'x},c^j_{\ell y},c'{}^j_{\ell'y}$ for the local matrix entries. Define the magnitude of an elementary term and the normalized total absolute mass by
+\begin{equation}\label{mass}
+ t=K(x,y)\big|a^j_{ix}a'{}^j_{i'x}c^j_{\ell y}c'{}^j_{\ell'y}\big|,
+ \qquad B=\frac{1}{M}\sum_{j,x,y,i,i',\ell,\ell'} t.
+\end{equation}
+The sum includes off-diagonal outputs, which may vanish only after cancellation. Each target coefficient one has total absolute mass at least one, so $B\ge1$. For nonnegative maps $B=1$.
+
+\begin{theorem}[Extraction versus cancellation]\label{main}
+Let $b=(\ln 2)/4$, $L=\ln\cosh b$, $a=b(2+\sqrt2)$, and
+$\delta=(L/a)^2$. Every exact restriction \eqref{restriction} with real signed matrices satisfies
+\begin{equation}\label{bound}
+ \ln M\le \ln J+\ln B+n(\ln4-\delta).
+\end{equation}
+In particular this holds for signed rational matrices. The quantity $B$ measures cancellation in this particular expansion, not an invariant of the output tensor.
+\end{theorem}
+
+\begin{corollary}\label{cor}
+In the displayed bases, the extraction rate using nonnegative local matrices and subexponential branch assistance is at most $2-\epsilon$ bits per copy, where
+$\epsilon=\delta/\ln2=0.000919900448\ldots$. For signed restrictions with
+$\ln J=o(n)$ and $\log_2 M/n\to2$, one has
+$\liminf_{n\to\infty}\log_2 B/n\ge\epsilon$.
+\end{corollary}
+Indeed divide \eqref{bound} by $n\ln 2$. The finite inequality also applies directly to the definition using the limit of suprema over $1\le J\le 2^{\eta n}$ as $\eta\downarrow 0$.
+
+Eto \cite[\S7.6 and Prop.~C.11]{eto} asks about extraction by \emph{unrestricted rational} maps; nonnegativity is not assumed there. Our bound quantifies a necessary resource that those maps are free to use. It is not a strict upper bound on Eto's $r(2)$. For example, the conclusion on nonnegative maps permits several input labels to merge and does not require a monomial restriction.
+
+\section{An entropy estimate for scaled kernels}
+All entropies and relative entropies below are in nats. For a joint law $W$ of $(X,Y)\in\cube^2$, let $I_W=H(W_X)+H(W_Y)-H(W)$ and let
+\[
+ S(x,y)=\sum_{h=1}^n(-1)^{x_h+y_h},\quad
+ F(W)=b\,\E_W S-I_W,\quad \Delta(W)=n\ln4-H(W).
+\]
+The elementary identity $4x_hy_h=1-(-1)^{x_h}-(-1)^{y_h}+(-1)^{x_h+y_h}$ rewrites $K(x,y)$ as $e^{b S(x,y)}$ times positive single-side factors.
+
+\begin{lemma}\label{ent}
+Suppose $P(x,y)\propto u(x)v(y)e^{b S(x,y)}$ for nonnegative $u,v$ and nonzero normalizer. For every $W\ll P$,
+\[
+ nL\le a\sqrt{n\Delta(W)}+\KL W P .
+\]
+\end{lemma}
+\begin{proof}
+Write $U_0$ for the uniform law on $\cube$ and $U=U_0\otimes U_0$. Under $U$, $S$ is a sum of independent uniform signs. Relative entropy against the tilt proportional to $e^{tS}U$ gives, for $t>0$,
+\[
+ \E_W S \le [\Delta(W)+n\ln\cosh t]/t
+ \le \Delta(W)/t+nt/2.
+\]
+Optimize in $t$ (or send $t$ to zero if $\Delta(W)=0$). Consequently
+$F(W)\le b\sqrt{2n\Delta(W)}$.
+
+We next construct a competitor $V$ with the same marginals as $W$ but a controlled score. The tilt $\nu=e^{bS}U/(\cosh b)^n$ has uniform marginals. Since
+$I_\nu=\KL{\nu}{U}=b\,\E_\nu S-nL$, we have $F(\nu)=nL$.
+For any law $\mu$ on $\cube$, couple $U_0$ and $\mu$ with expected Hamming distance at most $\sqrt{n\KL{\mu}{U_0}/2}$. In fact, at coordinate $h$ threshold an independent uniform $[0,1]$ draw first at $1/2$ and then at $\mu(Z_h=1\mid Z_{<h})$. The conditional mismatch probability is the difference of thresholds in absolute value. Binary Pinsker bounds it by the square root of half the conditional Bernoulli divergence. Summation, Cauchy--Schwarz and the chain rule for $\KL{\mu}{U_0}$ give the claim. This is the product-measure transport argument of Marton \cite{marton}.
+
+Disintegrate these couplings into separate channels from $U_0$ to $W_X$ and $W_Y$. Apply them with independent randomness to the two legs of $\nu$, producing $V$. Then $I_V\le I_\nu$ by data processing. Each bit flip changes $S$ by at most $2$. Putting $\Delta_X=\KL{W_X}{U_0}$ and analogously for $Y$, the expected loss in $S$ is at most
+\[
+ 2\left(\sqrt{n\Delta_X/2}+\sqrt{n\Delta_Y/2}\right)
+ \le 2\sqrt{n\Delta(W)},\qquad
+ \Delta(W)=\Delta_X+\Delta_Y+I_W .
+\]
+Thus $F(V)\ge nL-2b\sqrt{n\Delta(W)}$. The support of $P$ is a product; since $V$ shares both marginals with $W\ll P$, also $V\ll P$. Expanding $\ln P$, the marginal terms cancel and yield
+\[
+ F(V)-F(W)=\KL W P-\KL V P\le\KL W P .
+\]
+Combining the score bounds proves the lemma.
+\end{proof}
+
+\section{Proof of the extraction bound}
+Normalize $t$ from \eqref{mass} to a probability law $P$ on all tuples, so its denominator is $Z=BM$. Write $\omega=(i,i',\ell,\ell')$ and $\lambda=(j,x,y)$ for output and latent data, respectively. Each of the $M$ matched outputs $(i,i,\ell,\ell)$ has $P_{\rm out}(\omega)\ge 1/Z$. Define $Q$ to be uniform on these matched outputs, with $Q(\lambda\mid\omega)=P(\lambda\mid\omega)$. Therefore $Q\ll P$ and
+\begin{equation}\label{kl}
+ \KL Q P=\frac1M\sum_{\omega\ {\rm matched}}
+ \ln \frac{1}{M P_{\rm out}(\omega)}\le \ln B.
+\end{equation}
+For every branch of positive $P$-probability, the conditional law $P_j$ of $(x,y)$ is proportional to
+$K(x,y)u_j(x)v_j(y)$: summing out outputs gives products of the two absolute column sums on each side. It has the form of Lemma~\ref{ent}. Conditional on the full latent data, the output law of $P$ is a product of four independent labels with respective probabilities given by the normalized absolute columns.
+
+Write $q_j=Q(j)$, $W_j=Q((x,y)\in\cdot\mid j)$ on nonzero branches, and define
+\[
+ \overline\Delta=\sum_j q_j\Delta(W_j),\qquad
+ d_1=\sum_j q_j\KL{W_j}{P_j},\qquad
+ d_2=\E_{Q_\lambda}\KL{Q_{{\rm out}\mid\lambda}}{P_{{\rm out}\mid\lambda}}.
+\]
+The KL chain rule and \eqref{kl} show $d_1+d_2\le\ln B$, since the divergence of the branch laws is nonnegative.
+Applying Lemma~\ref{ent} and the concavity of the square root gives
+\begin{equation}\label{a}
+ nL\le a\sqrt{n\overline\Delta}+d_1 .
+\end{equation}
+At a fixed latent state of positive $Q$-probability, write $h$ for the entropy of $(i,\ell)$ under $Q$, and $h_i,h_\ell$ for its marginal entropies. As labels are paired, the four-label conditional entropy is also $h$. Cross-entropy against the four independent $P$ labels is at least $2h_i+2h_\ell\ge2h$. Its excess over $h$ is conditional KL, so $H_Q(\omega\mid\lambda)\le d_2$. It follows that
+\begin{equation}\label{b}
+ \ln M=H_Q(\omega)\le H_Q(j)+H_Q(x,y\mid j)+H_Q(\omega\mid\lambda)
+ \le \ln J+n\ln4-\overline\Delta+d_2 .
+\end{equation}
+This entropy step does not require a deterministic local output, nor does it assume uniformity inside an individual branch.
+
+To optimize the two divergence budgets, put $D=n\ln4-\ln M+\ln J$,
+$u=(D+d_2)/n$ and $z=(D+\ln B)/n$. By \eqref{b},
+$0\le\overline\Delta/n\le u\le z$. Also $d_1/n\le z-u$, so \eqref{a} gives
+$L\le a\sqrt u+z-u$. If $z<\delta$, then $z<a^2/4$, because
+$L\le b^2/2<a^2/2$ implies $\delta=(L/a)^2<a^2/4$. On $[0,z]$ the function $a\sqrt u-u$ is increasing. Hence $L\le a\sqrt z<a\sqrt\delta=L$, a contradiction. Thus $z\ge\delta$, exactly \eqref{bound}. \hfill$\square$
+
+\section{A sharp bound on a Fourier-sparsification score}
+This result concerns a different, precisely specified restriction on the method. It is independent of Theorem~\ref{main}.
+\begin{theorem}\label{fourier}
+Let $N=2^n$, $G$ be any finite abelian group of order $N$, and $\pi:G\longrightarrow\cube$ any bijection. Fix any common nowhere-zero rational column scaling $w:\cube\to\Q^\times$. For each $x\in\cube$, let $s_x$ be the number of nonzero complex Fourier coefficients of $g\mapsto w(\pi(g))2^{x\cdot\pi(g)}$. Then
+\[
+ N\sum_{x\in\cube}\frac{1}{s_x}\le3^n .
+\]
+Equality is attained by the usual Boolean group, the identity indexing, and $w=1$.
+\end{theorem}
+\begin{proof}
+Put $c_y=v_2(w(y))$, let $m_x=\min_y(c_y+x\cdot y)$, and let $t_x$ count the minimizers. For fixed $x$ write $f$ for the function on $G$ in the statement. Its translation matrix $(f(g-h))_{g,h\in G}$ has complex rank $s_x$ by diagonalization in the character basis (see \cite{meshulam}); this equals its rational rank. Multiply by $2^{-m_x}$ and reduce modulo $2$ in $\mathbb Z_{(2)}$. The resulting matrix has exactly $t_x$ nonzeros in each row and no zero column. A row basis must cover all $N$ columns: otherwise the uncovered column vanishes on the entire row space. Therefore its rank over $\mathbb F_2$ is at least $N/t_x$. A minor nonzero after reduction is nonzero before reduction, giving $s_x\ge N/t_x$.
+
+It remains to count minimizers across all $x$. Record each minimizing pair $(x,y)$ by the integer vector $x-y\in\{-1,0,1\}^n$. For any two minimizing pairs $(x,y),(x',y')$,
+\[
+ c_y+x\cdot y\le c_{y'}+x\cdot y',\qquad
+ c_{y'}+x'\cdot y'\le c_y+x'\cdot y .
+\]
+On adding, $(x-x')\cdot(y-y')\le0$. If the recorded vectors agree, the left side is $\|x-x'\|^2$, hence both pairs coincide. This proves $\sum_x t_x\le3^n$ and the claimed upper bound.
+For the equality case, $f$ is a tensor product of constant one-bit factors at zero bits of $x$ and $(1,2)$ at one bits. Hence $s_x=2^{|x|}$, and $N\sum_x2^{-|x|}=3^n$.
+\end{proof}
+The score counts reciprocal support sizes. It does not record \emph{where} the Fourier supports lie. For instance a method avoiding particular supports with a tailored subgroup need not be characterized by this score. Nor does the result cover arbitrary changes of basis or row-dependent choices of the column weights.
+
+\paragraph{Status and scope.} AI-assisted derivation with a separate AI proof check; not externally refereed or formally verified. We make no claim of publication priority. The main question of whether $r(2)=2$ over $\Q$ remains unanswered by these results.
+
+\begin{thebibliography}{9}
+\bibitem{eto} T. Eto, \emph{The Integers We Thought We Knew: Arithmetic Tensor Geometry through the Proofs of Alp\"oge and OpenAI}, arXiv:2612.39031v1, 23 December 2026. \href{https://arxiv.org/html/2612.39031v1#S7.SS6}{Section 7.6 and Appendix C.4}.
+\bibitem{marton} K. Marton, A simple proof of the blowing-up lemma, \emph{IEEE Transactions on Information Theory} \textbf{32} (1986), 445--446. \href{https://doi.org/10.1109/TIT.1986.1057176}{doi:10.1109/TIT.1986.1057176}.
+\bibitem{meshulam} R. Meshulam, Uncertainty principles and sum complexes, \emph{Journal of Algebraic Combinatorics} \textbf{40} (2014), 887--902. \href{https://doi.org/10.1007/s10801-014-0512-y}{doi:10.1007/s10801-014-0512-y}.
+\end{thebibliography}
+\end{document}

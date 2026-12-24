@@ -1,0 +1,102 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\W}{\{0,1\}^{n}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ML}{M L}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\begin{document}
+\begin{center}
+{\small RESEARCH NOTE \quad / \quad INDEPENDENT PROOF AUDIT}\\[7pt]
+{\LARGE\bfseries A rate gap for a fixed number of\\[3pt]signed relabelling branches}\\[7pt]
+24 December 2026
+\end{center}
+\textbf{Verdict.} For every fixed number of branches, even unrelated relabellings and arbitrary rational signs cannot attain asymptotic exponent two in the diagonal model below when $\kappa\in\Q\setminus\{0,1,-1\}$. The proof controls a covering by level sets, not the rank of an arbitrary signed extraction. This is an internal AI check, not expert peer review or a claim of priority.
+
+\paragraph{Model.} Let $J,n,M,L$ be positive integers and $W=\W$. In branch $j$, choose injections $f_j:[M]\longrightarrow W$ and $g_j:[L]\longrightarrow W$. Write $d_j(i,k)=\langle f_j(i),g_j(k)\rangle$ for the ordinary integer dot product. Let $a_{ji},b_{jk}$ be rational, including zero. We assume exactly
+\begin{equation}
+\label{eq:id} 1=\sum_{j=1}^J a_{ji} b_{jk}\,\kappa^{d_j(i,k)}
+\qquad (i\in[M],\ k\in[L]).
+\end{equation}
+Only the target diagonal entries are used. The exponent in Eto's convention counts common zero bits; complementing both words gives the present convention. The labels used in one branch need not bear any relation to those in another.
+
+\begin{theorem}\label{thm:main}
+Put $B=J!(J+1)!/2^J$, $\lambda=2\cos(\pi/(8B))$, and $K=(n+1)^J$. Then
+\[
+ ML\ \le\ 16 B^2(4K)^{2J}\lambda^{2n}.
+\]
+Consequently for fixed $J$, $\limsup n^{-1}\log_2 (ML)\le 2-\delta(J)$ where
+\[
+ \delta(J)=-2\log_2\cos\bigl(\pi/(8B)\bigr)>0 .
+\]
+For partial injections supported on the nonzero weights the same conclusion holds, with at most the additional factor $J^2$ in the finite bound.
+\end{theorem}
+\textbf{Comparison.} Eto [1, Prop.~C.13] proves $ML\le2^n$ for the single-branch no-merging model, including $\kappa=-1$. The present gap is weaker for $J=1$, but allows independent reassignments and cancellations in each of any fixed number of branches. Eto's $\S7.6$ allows subexponentially many branches \emph{and unrestricted linear maps}; this theorem does not give $r(\kappa)<2$ there. The proof next records the estimates at which the size of $J$ enters.
+
+\newpage
+\section*{Proof of the rate gap}
+\textbf{1. Freeze the weights.} For any finite labelled family of points in $\Q^J$, put its labels under uniform measure. Starting with their affine span, if some proper affine subspace captures more than $\epsilon=1/(4K)$ of the surviving labels, restrict to it and its captured labels. Each restriction lowers dimension, so the terminal set has relative mass at least $\epsilon^J$. Within its span every proper affine subspace has relative mass at most $\epsilon$. This argument counts repeated points with multiplicity.
+
+Do this separately for the vectors $a_i=(a_{ji})_j$ and $b_k=(b_{jk})_j$. Write $I,H$ for retained labels of sizes $M',L'$, and choose a rational point $a^*$ and $b^*$ in each span (e.g.\ retained vectors). Given $k\in H$, as $i$ varies there are at most $K$ tuples $d=(d_j)$. For each tuple consider the slice $\sum_j a_j b_{jk}\kappa^{d_j}=1$ in the row span. If $a^*$ is not in this slice, it is proper or empty, and captures at most $\eps$ of the rows. In view of \eqref{eq:id}, freezing $a_i$ to $a^*$ therefore fails on at most $K\eps=1/4$ of the retained pairs, uniformly in $k$.
+
+For each $i\in I$, now slice the column span by $\sum_j a_j^* b_j\kappa^{d_j}=1$. A pair satisfying the first frozen identity but failing at $b^*$ lies in one of at most $K$ proper slices. This loses at most another $1/4$ of pairs. Hence for at least half of $I\times H$,
+\begin{equation}
+\label{eq:frozen} \sum_{j=1}^J c_j\kappa^{d_j}=1,\qquad c_j=a_j^*b_j^*.
+\end{equation}
+The proof gives density, \emph{not} a rectangle on which every pair satisfies \eqref{eq:frozen}.
+
+\textbf{2. A bounded level-set cover.} For any fixed rational $c_j$, all integral solutions of \eqref{eq:frozen} satisfy one of at most $B$ equations $d_j=t$, with $(j,t)$ depending only on the coefficients and $\kappa$. To see this, omit zero coefficients, append $c_0=-1,d_0=0$, and choose a prime $p$ for which $e=v_p(\kappa)\ne0$. The nonzero rational summands now sum to zero. The least valuation must occur at least twice: otherwise division by a term of least valuation gives a contradiction modulo $p$.
+
+Branch on an unordered pair $i,j$ sharing this least valuation. Its difference $h=d_i-d_j=(v_p(c_j)-v_p(c_i))/e$ is forced; a nonintegral value discards the branch. A pair containing index $0$ fixes an original exponent and terminates the branch. Otherwise, retain one survivor $j$ (chosen deterministically), replace $c_j$ by $c_j+c_i\kappa^h$, and delete index $i$. If the new coefficient vanishes, delete $j$ as well. The retained variable $d_j$ is always an original exponent, even when its coefficient represents several original terms. The constant remains untouched until the terminating step. With $s$ nonconstant terms there are at most $\binom{s+1}{2}$ choices, each nonterminal step removes at least one term, and a branch with no terms left has no solution. Thus there are at most $\prod_{s=1}^J\binom{s+1}{2}=B$ terminal pairs. Their levels can vary with the frozen coefficients but their \emph{number} cannot.
+
+\newpage
+\textbf{3. Each level is sparse.} Put $m=4B$, $\omega=\exp(2\pi\mathrm i/m)$. For $1\le h<m$, the full matrix of $\omega^{h\langle x,y\rangle}$ is the $n$-fold tensor power of $A_h=\left(\begin{smallmatrix}1&1\\1&\omega^h\end{smallmatrix}\right)$. Its factor norm is
+\[
+ \|A_h\|_2=\sqrt{2+|1+\omega^h|}\le 2\cos(\pi/(2m))=\lambda .
+\]
+Averages over any branch on $I\times H$ are bilinear forms on the indicator vectors of the two image sets. Injectivity gives vector norms $\sqrt{M'},\sqrt{L'}$. Applying Cauchy--Schwarz and then Fourier inversion modulo $m$ yields, for independent uniform $i\in I,k\in H$ and any integer $t$,
+\[
+ \Pr(d_j=t)\le \Pr(d_j\equiv t\bmod m)
+ \le \frac1m+\frac{\lambda^n}{\sqrt{M'L'}} .
+\]
+No independence across $j$ is required. A union bound on the list from step 2 gives $\tfrac12\le B/m+B\lambda^n/\sqrt{M'L'}$. Rearranging and using $M'\ge M(4K)^{-J}$, $L'\ge L(4K)^{-J}$ proves the finite bound and its limit.
+
+\textbf{4. Partial maps and merging.} If each label with nonzero weight is mapped injectively but labels with zero weight are unmapped, the union of all $J$ row supports contains every row, by \eqref{eq:id}, and similarly every column. Thus $M,L\le J2^n$. Retain arbitrary $\min\{M,2^n\}$ rows and $\min\{L,2^n\}$ columns, losing a factor at most $J^2$ in area. Each branch's partial injections then extend to full injections into $W$; assign zero weights to the extensions.
+
+More generally, suppose physical branch $s$ contributes $\sum_{x,y}U_s(i,x)V_s(k,y)\kappa^{\langle x,y\rangle}$. If the row support graph on pairs $(i,x)$ is a union of at most $D_r$ disjoint matchings and the column support graph is a union of at most $D_c$, expansion gives at most $D_rD_c$ partial-injection terms per branch. Thus $J_0$ physical branches give Theorem~\ref{thm:main} with $J=J_0D_rD_c$. In particular, disjoint blocks of at most $D$ input words per output decompose by numbering each block internally. For overlapping blocks, a bound on maximum degree \emph{on both sides} suffices: in a graph of maximum degree $D$, sequential greedy edge colouring uses at most $2D-1$ colours, each a matching. A bound on output degree alone need not suffice because an input word can occur at arbitrarily many outputs. No assertion concerns general dense maps, nor compensation from off-diagonal entries.
+\hfill$\square$
+
+\newpage
+\section*{Two companion bounds}
+\begin{lemma}[Product-kernel submatrix rank]\label{lem:rk}
+Over any field, for invertible $2\times2$ matrices $A_\ell$ with every entry nonzero, put $U=\bigotimes_{\ell=1}^n A_\ell$. For all $X,Y\subseteq W$,
+\[
+ \rk U[X,Y]\ge |X||Y|/2^n .
+\]
+\end{lemma}
+\textit{Proof.} Induct from $n=0$. Write $X_0,X_1,Y_0,Y_1$ for first-bit layers, now subsets of the lower cube. Let the first factor be $\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$ and the residual kernel $V$. Over the rational function field scale all $Y_1$ columns by an indeterminate $z$, and scale the two row layers by $a^{-1}$ and $c^{-1}$. Keep one normalized row for each lower word occurring in their union; for repeated words replace the second by the difference of the two rows divided by $z$. At $z=0$, the union rows are supported on $Y_0$ with contents from $V$, and the intersection rows are supported on $Y_1$ with contents from $(d/c-b/a)V$. This scalar is nonzero. Specialization cannot increase the generic rank (by minors). Thus the rank is at least
+\[
+ \rk V[X_0\cup X_1,Y_0]+\rk V[X_0\cap X_1,Y_1].
+\]
+The same estimate holds with $Y_0,Y_1$ interchanged by normalizing on the other column layer instead. Averaging, applying the induction hypothesis and adding cardinalities gives the claim. The use of a formal $z$ is valid even over finite fields. \hfill$\square$
+
+\textbf{Common relabellings.} If $f_j=f$, $g_j=g$ on active labels for all $j$ and $\kappa\ne0,1$, division of \eqref{eq:id} by $\kappa^{\langle f(i),g(k)\rangle}$ yields a sum of $J$ matrices of rank at most one. The left side is a submatrix of $\left(\begin{smallmatrix}1&1\\1&\kappa^{-1}\end{smallmatrix}\right)^{\otimes n}$. Lemma~\ref{lem:rk} gives $ML\le J2^n$, also for $\kappa=-1$. In this common-label model, $J=2^{o(n)}$ permits rate at most one, attained by taking all row words and just the zero column word.
+
+\textbf{Small mask palettes.} Let $u:[M]\hookrightarrow W,v:[L]\hookrightarrow W$ be reference injections. In physical branch $s$ suppose each active row word has form $u(i)\oplus e$, $e\in E_s$, and each active column word is $v(k)\oplus f$, $f\in F_s$. Put $P=\sum_s |E_s||F_s|\ge1$. Each mask pair has a factored coefficient $\alpha_{s,e}(i)\beta_{s,f}(k)$ (zero if absent), as follows from the product support model in step 4. Choose $w\in W$ with all same-branch distances $d_H(w,e\oplus f)\le n/2+\sqrt{n\ln(2P)/2}$. A uniform $w$ works with positive probability by the binomial tail bound $\Pr(d_H-n/2\ge t)\le\exp(-2t^2/n)$ and a union bound.
+
+Divide the diagonal identity by $K_w(i,k)=\kappa^{\sum_h(-1)^{w_h}u(i)_h v(k)_h}$. Its reciprocal has submatrix rank at least $ML/2^n$ by Lemma~\ref{lem:rk}. In each quotient term the exponent in coordinate $h$ is a constant plus separate affine terms in the two bits and a mixed term with coefficient $(-1)^{e_h+f_h}-(-1)^{w_h}$. Thus after diagonal scalings, its factor has rank one if signs agree and at most two otherwise. Restriction to $u([M]),v([L])$ and multiplication by the weights cannot increase the rank. Consequently, for $\kappa\ne0,1$,
+\[
+ ML\le 2^nP\,2^{\,n/2+\sqrt{n\ln(2P)/2}} .
+\]
+The asymptotic exponent is at most $3/2$ if $\log P=o(n)$. For $\kappa=-1$ both possible nonzero mixed coefficients are even, so all quotient terms have rank at most one and $ML\le 2^nP$.
+
+\textbf{Source and scope.} [1] T.~Eto, \emph{The Integers We Thought We Knew}, \href{https://arxiv.org/abs/2612.39031v1}{arXiv:2612.39031v1}, $\S7.6$, Prop.~C.13. Source statement checked directly. No complete search for precedence, no independent human review, and no general upper bound on the unrestricted extraction rate is claimed.
+\end{document}
+

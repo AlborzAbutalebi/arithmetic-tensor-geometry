@@ -1,0 +1,97 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}\usepackage{lmodern,amsmath,amssymb,mathtools,microtype,xcolor,hyperref}
+\definecolor{ink}{HTML}{17364A}\definecolor{teal}{HTML}{0D716A}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=ink,pdftitle={No activation of full-format paired diagonals}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\newcommand{\rk}{\operatorname{rank}}\newcommand{\GL}{\mathrm{GL}}\newcommand{\SL}{\mathrm{SL}}\newcommand{\SO}{\mathrm{SO}}\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\R}{\mathcal R}\newcommand{\HH}{\mathcal H}
+\newcommand{\head}[1]{\vspace{1mm}{\large\bfseries\color{ink}#1}\par}
+\begin{document}
+{\small\color{teal}\bfseries RESEARCH NOTE \quad / \quad ARITHMETIC TENSOR GEOMETRY}\par
+\vspace{2mm}{\LARGE\bfseries\color{ink}No activation of full-format paired diagonals}\par
+{\large An exact opposite-rank law for powers of a four-qubit tensor}
+\smallskip
+
+If even one tensor power of an invertible two-qubit gate can degenerate to a fully supported paired diagonal without shrinking the local spaces, then one copy can already do so. The test is two equations in the coefficients of a quartic. More generally, the least opposite rank among semistable descendants is exactly multiplicative. The statements concern ordinary unassisted degenerations over an algebraic closure, not asymptotic extraction with losses.
+
+\head{1. The rank that survives tensor powers}
+Put four complex two-dimensional legs at $a,b,a',b'$. Arrange the tensor as an invertible gate $K_{ab,a'b'}$ and let $\R$ denote reshaping across $aa'\mid bb'$. All changes of basis act separately on the four legs; none permutes them. Write $G_D=\SL_D(\mathbb C)^4$. A tensor in the original $D^4$ format is \emph{semistable} if $0$ is not in its affine $G_D$-orbit closure. A \emph{descendant} is a nonzero projective limit of invertible local transformations (simultaneous overall rescaling allowed).
+
+The unique closed orbit in $\overline{G_2K}$ has a representative $Y$ diagonal in the magic Bell basis, as recalled below. Put $r=\rk\R(Y)$. Then, for $D=2^n$,
+\[
+ \boxed{\quad
+ \min_{\substack{Z\text{ semistable, full-format descendant}\\
+                   \text{of }K^{\otimes n}}}\rk\R(Z)=r^n .
+ \quad} \tag{1}
+\]
+In a power, the $n$ copies at each site are grouped, allowing arbitrary collective local transformations in dimension $D$.
+
+\textbf{Proof.} A Bell-diagonal gate is a sum of matched Bell projectors. Tracing out the other three one-qubit sites gives four scalar marginals: the opposite Bell factor kills all cross terms, and each Bell state has scalar one-site marginal. This remains true for grouped powers. By Kempf--Ness, $Y^{\otimes n}$ has a closed affine $G_D$ orbit. Also $Y^{\otimes n}\in\overline{G_D K^{\otimes n}}$, so it is the unique closed orbit representative up to $G_D$.
+
+For a semistable projective limit $Z=\lim_j c_jg_jK^{\otimes n}$ with $g_j\in G_D$, take a positive-degree homogeneous invariant nonzero at $Z$. Its evaluation shows $c_j$ has a subsequence tending to a finite nonzero scalar. Thus $Z$, up to scalar, lies in the same affine closure and its own closure contains the same closed orbit. Matrix rank cannot increase in a limit, so $\rk\R(Z)\ge\rk\R(Y^{\otimes n})=r^n$. Choosing $Z=Y^{\otimes n}$ gives equality. \hfill$\square$
+
+\newpage
+\head{2. A one-copy test in two polynomial equations}
+Let $J=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$, $S=J\otimes J$, $K^\sharp=S^{-1}K^\top S$ and $d=\det K\ne0$. Define $A,B,C$ by
+\[
+ \det(tI-K^\sharp K)=t^4-At^3+Bt^2-Ct+d^2.
+\]
+The paired-diagonal gate for coefficients $c_{ij}$ is the physical diagonal $\diag(c_{00},c_{01},c_{10},c_{11})$. In dimension $D$ define it likewise with $D^2$ nonzero coefficients. Its transverse determinant does not vanish (so it is semistable), and its opposite rank is the rank of the coefficient matrix, hence at most $D$.
+
+\textbf{Theorem.} For invertible $K$, the following are equivalent:
+\begin{enumerate}
+\setlength\itemsep{0pt}
+\item $B=A^2/4+2d$ and $C=Ad$.
+\item A single copy has a full-format, fully supported paired-diagonal descendant.
+\item Some $K^{\otimes n}$ has such a descendant on all $2^n$ labels of both pairs.
+\item $r\le 2$.
+\end{enumerate}
+The sign of $d$, not just $d^2$, is part of this test.
+
+\textbf{Proof.} In a unitary magic basis, $S$ becomes the identity as a bilinear form and the determinant-one local groups on the input and output act through $\SO_4$ on each side. In these coordinates $Y=\diag(\lambda_1,\dots,\lambda_4)$ with each $\lambda_i\ne0$. The squared entries are the roots of the quartic, and their unsquared product is $d$. Permutations and even sign changes are realized by proper orthogonal transformations, so these data characterize the diagonal closed orbit. These are the classical four-qubit Cartan normal-form facts; a direct closure argument is given on the next page.
+
+Condition 1 says exactly that the quartic is $(t^2-\tfrac A2t+d)^2$. Call the two nonzero roots of its quadratic factor $\alpha,\beta$, counted with multiplicity. The physical gate $\diag(1,1,\beta,\alpha)$ has the same quartic and determinant. It is locally equivalent to $\diag(u,v,v,u)$ with $u^2=\alpha$, $v^2=\beta$ (balance the two complementary diagonal pairs by determinant-one diagonal gauges). This is Bell diagonal and hence closed. The classification just given proves 1 implies 2. Conversely, the quartic of any fully supported physical diagonal is $(t-p)^2(t-q)^2$ with $p=c_{00}c_{11}$, $q=c_{01}c_{10}$ and $pq=d$. In a projective degeneration with semistable target, a nonzero scalar may intervene, but the equations in 1 are homogeneous. Thus 2 implies 1. Clearly 2 implies 3. By (1) and the opposite rank of a paired diagonal, 3 implies $r^n\le 2^n$, giving 4.
+
+Finally write the Bell-diagonal gate as $\sum_{\sigma\in\{I,X,Y_P,Z\}} b_\sigma\,\sigma\otimes\sigma$, with $X,Y_P,Z$ the Pauli matrices. Its opposite rank is exactly the number of nonzero coefficients, since the paired operator vectors are linearly independent at both sides. With at most two terms, multiplying by one matched Pauli reduces to $b I\otimes I+c\,\tau\otimes\tau$ up to phases; a common one-qubit change of basis carries $\tau$ to $Z$. This is diagonal and invertible. Hence 4 implies 2. \hfill$\square$
+
+\newpage
+\head{3. Complete diagnostic and arithmetic scope}
+The rank in (1) can be found without computing an explicit orbit limit:
+\begin{center}
+\begin{tabular}{c|l}
+$r$ & Test, in the specified order\\\hline
+4 & $\det\R(K)\ne0$\\
+3 & $\det\R(K)=0$ and at least one equation in condition 1 fails\\
+1 & Condition 1 holds, quartic $(t-\alpha)^4$, and $d=\alpha^2$\\
+2 & Other cases satisfying condition 1
+\end{tabular}
+\end{center}
+Indeed, the opposite-cut determinant is a polynomial invariant under $G_2$, so it is nonzero for $K$ exactly when nonzero for $Y$. This does \emph{not} assert equality of the two ranks when the determinant vanishes. In the last two rows, rank one of the closed form means a single matched Pauli term, i.e. a scalar times a proper orthogonal gate in magic coordinates. Conversely, identical squared eigenvalues with $d=\alpha^2$ permit all four signs to be made equal. When $d=-\alpha^2$, the proper orientation test fails even though the adjoint-square polynomial is a fourth power.
+
+\textbf{Example.} For Eto's gate $W'_2=I+2(E_{14}+E_{41})=I\otimes I+X\otimes X-Y_P\otimes Y_P$, the Bell-diagonal form has three nonzero matched Pauli terms. Hence its least opposite rank in the semistable full-format closure is $3^n$ at every power. This extends the one-copy obstruction in Eto, Remark C.14, within this exact fixed-format model. It need not persist after discarding dimensions, supplying shared labels or moving sites.
+
+\textbf{Normal-form detail.} In magic coordinates write $H=K^\top K$ and choose an invertible polynomial square root $L=p(H)$ by interpolation of truncated square-root series on all nonzero eigenvalues. Then $K=OL$ for some $O\in\mathrm O_4$. In each generalized eigenspace of the self-adjoint $L$, split the nilpotent part $N$ into orthogonal cyclic blocks: if its maximal chain length is $b$, choose $v$ with $(v,N^{b-1}v)\ne0$ by polarization. Replace $v$ by $p_0(N)v$ so its moments below $b-1$ vanish: after scaling the top moment to 1, choose the coefficients of $p_0$ recursively from highest to lowest moment, with nonzero linear coefficient 2 at each step. The resulting chain $e_i=N^iv$ has anti-diagonal Gram matrix, hence nondegenerate invariant orthogonal complement. On it the isometry $e_i\mapsto t^{2i-b+1}e_i$ has determinant one and scales $N$ by $t^2$. This gives a degeneration $L\rightsquigarrow L_{\rm ss}$. Conjugate the left cocharacter by $O$ to obtain $K\rightsquigarrow OL_{\rm ss}$. Distinct eigenspaces of $L_{\rm ss}$ are orthogonal and nondegenerate; using proper orthogonal gauges, diagonalize it and absorb $O$ into the left factor, with a single diagonal sign if $\det O=-1$. This yields the claimed Bell representative. The double cover from local special linear groups lifts the cocharacters after at most a square reparametrization.
+
+\newpage
+\head{4. A price corollary, not a price classification}
+At the standard square with both physical opposite segments of length two, a rational $K$ satisfying condition 1 has value $4\log 2$ for \emph{every} rational preflat. The converse is not asserted: other mechanisms can attain maximal price without a same-format paired diagonal.
+
+Here the degeneration in the theorem is over $\overline{\mathbb Q}$ when $K$ is rational; the entries of the diagonal descendant need not be rational. To see why the price nevertheless transfers, fix an inner block of $k$ copies. Over a finite number field containing the finitely many gauge and diagonal coefficients, compose the degeneration with the copying construction in Eto, Theorem 7.8. Four centre-to-vertex wires of dimension $4\cdot 2^k-3$ then give, by degeneration, the two rational opposite wires of dimension $2^{2k}$. The only use of the diagonal coefficients in that copying construction is inversion of nonzero weights at the center.
+
+For fixed $k$, both the starting and terminal networks are rational. On taking a further $m$ powers, polynomial interpolation replaces the resulting degeneration by $O_k(m)$ shared-label branches over the finite extension $E$. To descend each branch, expand the first $h-1$ local matrices in a rational basis of $E$ and apply a rational linear functional $\pi:E\to\mathbb Q$, $\pi(1)=1$, to the resulting last matrix (including all scalar products); $h$ is the fixed number of sites. Summed output is unchanged because it is rational. The number of branches increases by a factor at most $[E:\mathbb Q]^{h-1}$ independent of $m$. The shared-index cost is $O_k(\log m)$, even for preflats, since a label of size $J$ costs at most $\lceil\log_2 J\rceil$ times the cost of a size-two label. Taking $m\to\infty$ first gives
+\[
+ 8k\log2 \ \le\ kF(K)+4\log(4\cdot 2^k-3).
+\]
+Now take $k\to\infty$ and apply Eto's square upper bound. This yields the corollary without assuming that a rational preflat extends to algebraic coefficients.
+
+\head{Context and sources}
+\small
+\textbf{Original context.} T. Eto, \emph{The Integers We Thought We Knew}, Theorems 3.5(a), 7.7--7.8 and Remark C.14. \href{https://arxiv.org/html/2612.39031v1}{arXiv:2612.39031v1}. The exact full-format criterion above is distinct from asymptotic extraction and does not solve the square test problem.
+
+\textbf{Normal form.} O. Chterental and D. \v Z. \DJ okovi\'c, \emph{Normal Forms and Tensor Ranks of Pure States of Four Qubits}, \href{https://arxiv.org/abs/quant-ph/0612184}{arXiv:quant-ph/0612184}. Here party permutations are not allowed. The rank in (1) is a matrix flattening rank, not tensor rank.
+
+\textbf{Invariant theory.} G. Kempf and L. Ness, \emph{The length of vectors in representation spaces}, in \emph{Algebraic Geometry, Copenhagen 1978}, LNM 732 (1979), pp.~233--243. We use the closed-orbit criterion for zero moment map and the unique closed orbit in a reductive affine orbit closure.
+
+\medskip\textit{AI-assisted research note. Independently checked by a separate AI reviewer; not peer reviewed. No claim of publication priority.}
+\end{document}

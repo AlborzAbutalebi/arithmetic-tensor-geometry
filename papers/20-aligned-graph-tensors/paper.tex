@@ -1,0 +1,123 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[T1]{fontenc}\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=blue]{hyperref}
+\newtheorem{thm}{Theorem}\newtheorem{lem}[thm]{Lemma}\newtheorem{cor}[thm]{Corollary}
+\newcommand{\E}{\mathrm{EPR}}\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\capc}{\operatorname{cap}}\newcommand{\M}{\preceq_{\mathrm M}}
+\setlength{\parindent}{1em}\setlength{\parskip}{3pt}
+\title{\textbf{Two-wire extraction from aligned\\direct sums of graph tensors}}
+\author{Research note \(\cdot\) AI-generated and independently AI-checked}
+\date{24 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+A direct sum of undirected four-terminal graph tensors permits exact simultaneous extraction of two disjoint wires. When every branch has the same cheaper crossing cut, we compute the minimum asymptotic copy overhead by an entropy maximization. Permitting simultaneous real and divisible errors at bounded height does not enlarge the unit-rate region. The proof combines a single flattening bound, two-commodity routing and a rectangular tiling. At threshold the copy overhead is polynomial. This is a restricted result, not a resolution of the general comparison problem.
+\end{abstract}
+
+\section{Model and result}
+All tensors and local linear maps are over \(\mathbb Q\). On vertices \(a,a',b,b'\), a wire of dimension \(d\) between \(u,v\) is \(\E_d(u,v)=\sum_{i=1}^{d}e_i(u)\otimes e_i(v)\), with trivial legs elsewhere. An undirected graph \(g\) on exactly these four vertices has nonnegative integer capacities \(g_e\) in bits, zero for missing edges. Its tensor \(G(g)\) is the tensor product of \(\E_{2^{g_e}}\) over the six possible edges, grouping factors by vertex. The target \(X_{R,S}\) is \(\E_R(a,a')\otimes\E_S(b,b')\) for integers \(R,S\ge1\).
+
+For fixed graphs \(g_1,\ldots,g_J\), \(J\ge1\), put \(T=\bigoplus_{j=1}^J G(g_j)\). A direct sum means distinct branch labels at \emph{every} site, with terms supported only when the labels agree. A restriction is a product of four linear maps. Write \(X\lesssim T\) if \(X^{\otimes n}\) is a restriction of \(m_n\) direct copies of \(T^{\otimes n}\), for every \(n\), with \(\log_2 m_n=o(n)\) \cite[Def.~2.7]{eto}.
+
+For a nonnegative real edge-weight vector \(g\), write \(d_u(g)\) for its weighted degree and put
+\[
+\begin{split}
+ \alpha(g)&=\min(d_a,d_{a'}),\quad \beta(g)=\min(d_b,d_{b'}),\\
+ C_+(g)&=\capc_g(\{a,b\}\mid\{a',b'\}),\\
+ C_-(g)&=\capc_g(\{a,b'\}\mid\{a',b\}).
+\end{split}
+\]
+Assume \(C_+(g_j)\le C_-(g_j)\) for every \(j\), after one common relabeling if necessary. Put \(r=\log_2R,\ s=\log_2 S\), \(g(p)=\sum_jp_jg_j\) on the probability simplex, and \(H(p)=-\sum p_j\log_2p_j\), with \(0\log 0=0\). Define
+\begin{equation}\label{F}
+ F=\max_p\left[H(p)+\min\{r+s,\ s+\alpha(g(p)),\
+                  r+\beta(g(p)),\ C_+(g(p))\}\right].
+\end{equation}
+In particular, degrees are averaged \emph{before} taking the minimum over endpoints.
+
+The two-error preorder \(X\M T\) means that for each \(\epsilon>0\) and integer \(c\ge1\), there are fixed \(K,N\) such that for all \(n\ge N\),
+\(X^{\otimes n}=P+G+L\). Here \(P\) is a restriction of at most \(2^{\epsilon n}\) direct copies of \(T^{\otimes n}\), using dyadic maps whose absolute values and reduced denominators are at most \(2^{Kn}\). Entrywise \(G\in2^{cn}\mathbb Z,\ |L|\le2^{-cn}\) \cite[Def.~4.1]{eto}.
+
+\begin{thm}\label{main}
+Under the common-cut assumption,
+\[
+ X_{R,S}\M T\quad\Longleftrightarrow\quad X_{R,S}\lesssim T
+ \quad\Longleftrightarrow\quad F\ge r+s.
+\]
+Moreover the least number \(m_n^\star\) of direct copies for exact restriction satisfies
+\(\log_2 m_n^\star=n\max(0,r+s-F)+O(\log(n+1))\).
+The constructive upper bounds use only zero--one maps. If \(F>r+s\), one copy suffices for all sufficiently large \(n\).
+\end{thm}
+
+\section{A finite-power comparison}
+Put \(D=R^n,\ E=S^n,\ N=DE\). Expand \(T^{\otimes n}\) over words \(w\in[J]^n\): the branch \(w\) has graph \(g_w=\sum_i g_{w_i}\). Write
+\[
+ V_w=\min\{DE,E\,2^{\alpha(g_w)},D\,2^{\beta(g_w)},2^{C_+(g_w)}\},
+ \qquad W_n=\sum_w V_w .
+\]
+\begin{lem}[One flattening controls all branches]\label{upper}
+If \(P\) is the image of \(m\) direct copies in the target format, then
+\(\rank P_{ab\mid a'b'}\le mW_n\).
+Any two-error certificate with fixed \(\epsilon,c,K\), where \(c>r+s\), also satisfies \(\rank P_{ab\mid a'b'}\ge\rho DE\) for some \(\rho>0\) independent of \(n\).
+\end{lem}
+\begin{proof}
+On a single word the chosen crossing flattening has rank \(2^{C_+(g_w)}\) before the maps: each split wire contributes its dimension and each unsplit wire contributes rank one. Rank cannot increase under site maps. In the output the row and column spaces have dimensions at most \(DE\). The local support at \(a\) has dimension at most \(2^{d_a(g_w)}\), so the row support has dimension at most \(E2^{d_a(g_w)}\). The analogous column support uses \(a'\); using \(b,b'\) instead gives \(D2^{\beta(g_w)}\). These bounds hold for the \emph{same} flattening of every branch. Subadditivity of matrix rank gives the claim, even if labels are mixed by the maps.
+
+Flatten the target, ordering coordinates so it becomes \(I_N\). Suppress flattening subscripts. The integer matrix \(I_N-G=P+L\) is the identity modulo 2 and therefore has determinant of absolute value at least one. There is \(B>0\), fixed for this witness family, with \(\|P+L\|_{\mathrm{op}}\le 2^{Bn}\) for large \(n\): the number of nonzero source entries is at most \(m\|T\|_1^n\); the product of four map entries is bounded by \(2^{4Kn}\); and the operator norm is at most \(N\) times the largest output entry. Also \(\|L\|_{\mathrm{op}}\le N2^{-cn}=2^{-(c-r-s)n}\). By the singular-value min--max bound, all but at most \(k=\rank P\) singular values of \(P+L\) are bounded by this last quantity. Hence
+\[
+ 1\le 2^{Bnk}2^{-(c-r-s)n(N-k)},\qquad
+ k\ge N\,\frac{c-r-s}{B+c-r-s}.
+\]
+No bound on \(B\) uniform in \(c\) or \(\epsilon\) is needed.
+\end{proof}
+
+\begin{lem}[Routing in one word]\label{routing}
+Each word branch restricts by zero--one maps to some \(X_{d_w,e_w}\)
+with \(d_w,e_w\) powers of two, \(d_w\le D,\ e_w\le E\), and
+\(d_we_w\ge 2^{-10}V_w\).
+\end{lem}
+\begin{proof}
+Write \(g=g_w\). For nonnegative real demands \(x,y\) on \(aa',bb'\), respectively, the undirected two-commodity flow condition is
+\[
+ x\le\alpha,\quad y\le\beta,\quad x+y\le\min(C_+,C_-).
+\]
+Indeed, singletons and the two crossing cuts give exactly the nontrivial necessary cut inequalities. For sufficiency (Hu's two-commodity principle \cite{hu}), let \(d_1=x(\mathbf1_a-\mathbf1_{a'})\) and \(d_2=y(\mathbf1_b-\mathbf1_{b'})\). For both signed demand vectors \(d_1\pm d_2\) the net absolute demand across every cut is at most its capacity. The one-commodity transshipment theorem (add a supersource and supersink and apply max-flow/min-cut) gives independently signed edge flows \(f^\pm\) with these divergences and \(|f^\pm_e|\le g_e\). Fix a common orientation. Half the sum and half the difference give flows for \(d_1,d_2\); their aggregate absolute load per edge is \(\max(|f^+_e|,|f^-_e|)\le g_e\).
+
+Add the caps \(x\le\log_2D,\ y\le\log_2E\). Choose an endpoint attaining each minimum degree \(\alpha,\beta\). The cut of the resulting two-vertex set is either crossing cut. Its capacity is at most the two degrees' sum and at least \(C_+\). Thus \(C_+\le\alpha+\beta\). The maximum total demand is
+\[
+ \min\{\min(\log_2D,\alpha)+\min(\log_2E,\beta),\,C_+\}
+ =\log_2 V_w.
+\]
+Remove circulations; each commodity decomposes into flows on at most five simple paths, since on four vertices the possible intermediates are the empty sequence, two singletons, or two ordered pairs. Aggregate repeated uses of a path then floor its rate. The total loss is less than ten bits, and no edge is overloaded. Route a separate binary wire per allocated bit; each internal site pairs adjacent legs with the equality functional, and unused wires are projected to the fixed zero basis vector at both ends. These local maps have zero--one entries and give one independent binary wire per routed bit. This proves the claim.
+\end{proof}
+
+\begin{lem}[Packing the flags]\label{pack}
+With \(B_n=(\lfloor nr\rfloor+1)(\lfloor ns\rfloor+1)\), the exact minimum obeys
+\[
+ \max(1,N/W_n)\le m_n^\star\le
+ \left\lceil\frac{2^{12}B_n N}{W_n}\right\rceil .
+\]
+\end{lem}
+\begin{proof}
+The lower bound follows from the exact target's rank \(N\) in Lemma~\ref{upper}. Group words by the pair of integer exponents of \((d_w,e_w)\). Some group of \(K_0\) words of the same dimensions \((d,e)\) has \(K_0de\ge 2^{-10}W_n/B_n\). A \(D\)-by-\(E\) grid can be tiled by at most \(\lceil D/d\rceil\lceil E/e\rceil\le4N/(de)\) rectangles of dimensions at most \(d,e\). With the indicated number of direct copies there are enough branches of the selected size for one rectangle apiece. Map the two endpoint index bases into that rectangle's row and column intervals, identically at the two ends of each wire; discard out-of-range basis vectors at the boundary. Kill unused flags. Summing the disjoint rectangular contributions gives \(X_{D,E}\) with coefficient one throughout. Different maps may be used on different flags since the sum is direct at every site.
+\end{proof}
+
+\section{Entropy, an example, and scope}
+\begin{proof}[Proof of Theorem~\ref{main}]
+For type \(p\) of denominator \(n\), \(\log_2 V_w/n\) is precisely the minimum in \eqref{F}; write it as \(v(p)\). The type has between \(2^{nH(p)}(n+1)^{-J}\) and \(2^{nH(p)}\) words, and there are at most \((n+1)^J\) types. These elementary multinomial estimates give \(\log_2 W_n=nF+O(\log(n+1))\): for the lower bound choose a maximizer (continuity and compactness), round its positive coordinates to an \(n\)-type within \(O(J/n)\), and keep all zero coordinates zero. On a neighborhood inside that fixed support face \(H\) is Lipschitz, and \(v\), a minimum of finitely many linear or constant functions, is Lipschitz throughout.
+
+Lemma~\ref{pack} now gives the exact copy exponent, the strict-threshold assertion and a polynomial upper overhead at equality. Its explicit maps furnish exact and hence arithmetic witnesses whenever \(F\ge r+s\). Conversely, exact asymptotic restriction implies \(F\ge r+s\) by the lower bound in Lemma~\ref{pack}. For arithmetic restriction fix any \(\epsilon>0\) and integer \(c>r+s\). Lemma~\ref{upper} says \(2^{\epsilon n}W_n\ge\rho\, 2^{(r+s)n}\) at all sufficiently large \(n\); the limit gives \(F+\epsilon\ge r+s\). Let \(\epsilon\) decrease to zero.
+\end{proof}
+
+\paragraph{A mixed word can create a missing route.}
+Take \(g_1\) with capacity 4 only on \(ab\), and \(g_2\) with capacity 8 on each of \(ba'\) and \(a'b'\), zero elsewhere. Their respective pairs \((C_+,C_-)\) are \((0,4)\) and \((8,8)\). Neither graph alone contains a path from \(a\) to \(a'\). In \(g_1+g_2\), send four bits on \(a,b,a'\) and four on \(b,a',b'\); the shared \(ba'\) edge has exactly the required capacity eight. One mixed branch therefore supplies \(X_{16,16}\). Replacing routing on the aggregate graph by routing separately in each original graph would miss the first wire.
+
+\paragraph{Scope and prior work.}
+Hu's routing theorem and the determinant obstruction are established tools; see \cite{hu} and \cite[\S4.6]{eto}. Wigderson and Zuiddam study compression when a direct sum of network tensors is the \emph{target} \cite[\S12.6]{wz}. Here the flagged sum is the \emph{supply}, the target is fixed to two disjoint wires, and one common flattening is essential to this proof. In particular, this does not settle the arbitrary four-tensor case of Eto's Question~4.13. Neither originality nor peer review is asserted.
+
+\begin{thebibliography}{9}
+\bibitem{eto} T. Eto, \emph{The Integers We Thought We Knew: Arithmetic Tensor Geometry through the Proofs of Alp\"oge and OpenAI}, preprint, 2026. \href{https://arxiv.org/html/2612.39031v1}{arXiv:2612.39031v1}.
+\bibitem{hu} T. C. Hu, \emph{Multi-commodity network flows}, Operations Research \textbf{11} (1963), 344--360. \href{https://doi.org/10.1287/opre.11.3.344}{doi:10.1287/opre.11.3.344}.
+\bibitem{wz} A. Wigderson and J. Zuiddam, \emph{Asymptotic spectra: theory, applications and extensions}, \href{https://www.math.ias.edu/~avi/PUBLICATIONS/Wigderson_Zuiddam_Final_2025.pdf}{author-hosted manuscript}, \S12.6.
+\end{thebibliography}
+\end{document}
+

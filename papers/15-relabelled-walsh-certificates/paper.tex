@@ -1,0 +1,188 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}\lhead{\small Arithmetic tensor geometry}\rhead{\small Research note}\cfoot{\thepage}
+\setlength{\headheight}{14pt}\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt}
+\newcommand{\F}{\mathbb F}\newcommand{\Z}{\mathbb Z}\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\wt}{M_{\mathrm w}}\newcommand{\nm}{M_1}
+\newcommand{\one}{\mathbf{1}}
+\begin{document}
+{\sffamily\small RESEARCH NOTE \hfill 24 DECEMBER 2026}\vspace{10pt}
+
+{\LARGE\bfseries Norm characters and relabelled}\\[2pt]
+{\LARGE\bfseries Walsh certificates}\vspace{4pt}
+
+\textit{A bounded-coefficient variant of Eto's square-tensor question}
+
+\textbf{Abstract.} How many independently relabelled copies of a Walsh sign
+matrix are needed to sum to the all-ones matrix, exactly or modulo a power of
+two? At modulus $2^m$, if each copy has separable coefficients of absolute
+product at most one, the exact exponential rate, for $m/n\to c>0$, is
+$\min(c,1/2)$. At low precision the finite answer is exactly $2^m-1$.
+The high-precision construction uses characters of an anisotropic finite-field
+norm; it has zero error, not merely divisibility. We also give a smaller
+explicit upper bound when larger dyadic coefficients are allowed. The
+unrestricted-coefficient lower bound asked about in the motivating preprint
+is not settled.
+
+\section{Model and finite bounds}
+Let $V=\F_2^n$, $N=2^n$, $H(x,y)=(-1)^{x\cdot y}$, and let $J_N$ be the
+$N\times N$ matrix with all entries one. One allowable term is
+\[
+ A(x,y)=u(x)v(y)H(f(x),g(y)),\qquad u,v:V\to\Z[1/2],
+\]
+where $f,g$ are arbitrary permutations, separately chosen for each term. Write
+$\wt(n,m)$ for the least number of terms giving $P$ with
+$J_N-P\in 2^m\Z^{N\times N}$, and $\nm(n,m)$ for the same minimum subject to
+$\|u\|_\infty\|v\|_\infty\le1$ per term. Denote exact equality by $m=\infty$;
+throughout $m,n$ are positive integers unless explicitly stated otherwise.
+
+\textbf{Theorem.} The normalized count satisfies
+\[
+ \nm(n,m)\ge \min(2^m-1,\sqrt N),\qquad
+ \nm(n,m)=2^m-1\ \ \text{if }m\le n,\ 2^m-1\le\sqrt N.
+\]
+For $n=2k\ge2$, put $q=2^k$, $h=\lceil n/3\rceil$. Then
+\[
+ \nm(2k,\infty)\le2q-1,\qquad
+ \wt(2k,\infty)\le q-1+2^h.
+\]
+Moreover $\nm(2k,m)\ge q+1$ if $2^m-1>q$, also for $m=\infty$.
+For odd $n\ge3$ the exact upper bounds are at most twice the corresponding
+even-$n-1$ bounds. All stated upper bounds use leg coefficients of bit
+length $O(n)$, uniformly over branches.
+
+\textbf{Interpretation.} Take the four-leg square tensor with coefficients
+$C_{ij}$ at $(i,i,j,j)$ and zero elsewhere. The matrix in
+\cite[Remark C.16]{eto} for $\kappa=-1$ is $\left(\begin{smallmatrix}-1&1\\1&1\end{smallmatrix}\right)$.
+Complementing both labels changes this into $H$ for one bit; tensor powers
+give the $n$-bit $H$ above. The target is $J_N$ on paired entries.
+The main distinction here is between bounded products, ordinary dyadic
+maps, and the full arithmetic preorder.
+
+\newpage
+\section{Why the high-precision norm construction works}
+Identify $V$, as a binary vector space, with $E=\F_{q^2}$, and set
+$K=\F_q$. Its norm $Q(z)=z^{q+1}$ lies in $K$ and vanishes only at zero.
+Put $\chi(t)=(-1)^{\Tr_{K/\F_2}(t)}$. For $a\in K^\times$ define
+\[
+ W_a(x,y)=\chi\big(aQ(x+y)\big).
+\]
+\textbf{Lemma.} Each $W_a$ is a signed, relabelled copy of $H$, and
+$-\sum_{a\ne0}W_a=J_N-qI_N$.
+
+\textit{Proof.} Expanding the norm gives a row sign $\chi(aQ(x))$, a
+column sign $\chi(aQ(y))$, and the character of the bilinear form
+\[
+ B_a(x,y)=\Tr_{K/\F_2}\big(a(x^qy+xy^q)\big).
+\]
+For $x\ne0$, put $y=xt$. As $t$ varies, $t+t^q$ runs over $K$:
+this $K$-linear map from $E$ to $K$ has kernel precisely $K$, hence
+rank one. The nonzero scalar $aQ(x)$ preserves surjectivity, and the
+absolute trace takes both values. Thus $B_a(x,-)$ is nonzero for every
+nonzero $x$. In binary coordinates $B_a(x,y)=x^\top D_a y$ with $D_a$
+invertible, so $y\mapsto D_a y$ supplies an allowed permutation.
+Finally, summing $\chi(aQ(x+y))$ over \emph{all} $a\in K$ gives
+$q$ if $x=y$, zero otherwise. The missing $a=0$ summand is $J_N$.
+\hfill$\square$
+
+\textbf{The diagonal correction.} For $d=1,2,3$ there is a signed,
+relabelled Walsh matrix $S_d$ of order $2^d$ with $S_d+S_d^\top=2I$.
+For a check requiring no classification, use
+\[
+ S_d(i,j)=s_i(-1)^{r_i\cdot c_j},\qquad s_0=1,\ \ s_i=-1\ (i>0),
+\]
+interpreting the labels below as binary words (zero indexed):
+\[
+\begin{array}{c|l|l}
+d&r&c\\\hline
+1&0,1&0,1\\
+2&0,3,2,1&0,1,2,3\\
+3&0,1,2,4,5,7,3,6&0,7,6,4,1,2,5,3
+\end{array}
+\]
+Entrywise substitution gives diagonal $1$ and opposite off-diagonal
+entries. The transpose is also an allowable term. Tensoring $k$
+copies of $S_2+S_2^\top$ realizes $2^k I_N$ with $2^k$ unit-weight
+terms. Together with the $q-1$ terms $-W_a$, this proves the
+normalized exact upper bound. For the weighted bound, partition $n$
+bits into $h$ blocks of sizes $\le3$. The analogous expansion realizes
+$2^h I_N$ in $2^h$ terms; multiply one gauge per term by $q/2^h$.
+This dyadic factor can exceed one: this improvement in the count does
+\emph{not} carry over to the normalized upper bound.
+
+For the odd bit use two row-supported terms for $J_2$: for
+$i=0,1$, take $u_i(x)=\one_{\{x=i\}}$ and $v_i(y)=(-1)^{iy}$.
+Their sum is $J_2$. Tensor with the even representation, or use this
+construction alone for $n=1$. Block products of permutations are still
+word permutations; signs, zero and $2^{k-h}$ have the claimed height.
+
+\newpage
+\section{Precision, optimal rate and tensor realization}
+\textbf{Lower bound and its parity refinement.} In a normalized sum of
+$b$ terms, $|P(x,y)|\le b$. If $b<2^m-1$, the only real number of
+absolute value at most $b$ in $1+2^m\Z$ is $1$ (for a feasible sum).
+Thus the modular equality becomes exact. For an exact sum, each term
+has total entry sum bounded in absolute value by
+\[
+ \sqrt{N}\,\|u\|_2\|v\|_2\ \le\
+ N^{3/2}\|u\|_\infty\|v\|_\infty\ \le\ N^{3/2},
+\]
+since permutations do not change the Walsh operator norm $\sqrt N$;
+indeed $HH^\top=NI$. The target sums to $N^2$, so $b\ge\sqrt N$.
+If $n=2k\ge2$ and $b=q=\sqrt N$ gave an exact representation,
+all these absolute upper bounds would be equalities for \emph{every}
+term. In particular every row weight and every column weight would
+have constant absolute value at its respective maximum, with product
+one. Every term would therefore have only entries $\pm1$. Their
+number $q$ is even, so no entry of their sum could equal one.
+This proves the stated extra unit in the lower bound.
+
+\textbf{Low precision.} For $1\le m\le n$, identify $V$ with $\F_{2^n}$
+and choose an $m$-dimensional binary subspace $U$. For $a\in
+U\setminus\{0\}$ use the signed term $-(-1)^{\Tr(axy)}$, with absolute
+trace to $\F_2$. The bilinear trace pairing for $a\ne0$ is nondegenerate,
+hence equivalent to the dot product. Summing over $U$ \emph{including}
+zero gives $2^m$ if $a\mapsto\Tr(axy)$ vanishes on $U$, and zero
+otherwise. Thus the negative nonzero-term sum takes values $1-2^m$ and
+$1$. It realizes the modular construction with $2^m-1$ terms.
+
+\textbf{Rate.} For any integer sequence $m_n\ge1$ with $m_n/n\to c>0$,
+\[
+  \lim_{n\to\infty}\frac{1}{n}\log_2 \nm(n,m_n)=\min\{c,1/2\}.
+\]
+The lower bound follows by taking logarithms. The exact constructions
+give exponent at most $1/2$ for both parities; when $c<1/2$ use
+$m_n\le n$ eventually and the low-precision bound instead. For example,
+at $n=2$ the normalized minimum is one at $m=1$ and three at every $m\ge2$.
+
+\textbf{Four-leg implementation.} Use identical inverse permutations
+$f^{-1}$ on the input legs carrying $x$, and $g^{-1}$ on the pair carrying $y$.
+Multiply one leg of each pair by its output gauge $u$ or $v$ after permutation.
+This realizes exactly the term on the paired support and zero off it.
+Conversely, even if the two paired permutations differ, their contribution
+at matching output labels vanishes unless the two preimages agree. Those
+agreement indicators multiply the corresponding one-variable gauges. Thus
+the normalized lower bound applies also to that enlarged representation
+provided its paired-entry coefficient products satisfy the normalization.
+
+\small
+\textbf{Scope and provenance.} This neither proves a subexponential certificate
+nor excludes one with larger dyadic weights. The preprint's diagonal-only
+lower bound does not apply after arbitrary relabelling. The ingredients
+are elementary finite-field character orthogonality and classical
+skew-Hadamard matrices \cite{paley}; no priority is claimed for the combined
+statement. AI-produced and independently checked within the AI workflow;
+not refereed or submitted.
+
+\begin{thebibliography}{2}\setlength{\itemsep}{0pt}
+\bibitem{eto} T. Eto, \textit{The Integers We Thought We Knew},
+arXiv:2612.39031v1 (2026), Appendix C.7, Remark C.16.
+\href{https://arxiv.org/html/2612.39031v1}{Primary text}.
+\bibitem{paley} R. E. A. C. Paley, \textit{On Orthogonal Matrices},
+J. Math. Phys. 12 (1933), 311--320.
+\href{https://doi.org/10.1002/sapm1933121311}{doi:10.1002/sapm1933121311}.
+\end{thebibliography}
+\end{document}

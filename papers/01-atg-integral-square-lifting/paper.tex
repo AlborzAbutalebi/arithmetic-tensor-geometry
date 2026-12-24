@@ -1,0 +1,118 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\title{An Algebraic Obstruction to Integral Lifting of the Square Edge-Pair Tensor}
+\author{AI-generated research draft}
+\date{24 December 2026}\setlength{\parskip}{0pt}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a direct algebraic proof of the orbit obstruction stated in Remark C.16 of Eto's December 2026 preprint on arithmetic tensor geometry. It applies in dimensions at least three and at every modulus greater than one. In dimension two, relative invariants exclude odd primes and modulus four, while a basis permutation supplies the known example modulo two. Thus the only pair \((q,m)\), where \(q,m\ge2\), for which the rational local orbit of the square edge-pair tensor admits an integral representative congruent to the diagonal-pair tensor modulo \(m\) is \((2,2)\).
+\end{abstract}
+
+\section{Statement and context}
+Let \(V=\mathbb Q^q\) with basis \(e_0,\ldots,e_{q-1}\), and write
+\(E_{uv}=\sum_{i=0}^{q-1}e_i^{(u)}\otimes e_i^{(v)}\)
+for two sites \(u,v\). Use the four sites \(a,a',b,b'\), in that order, and put
+\[
+ X_q=E_{aa'}\otimes E_{bb'},\qquad
+ W_q=E_{ab}\otimes E_{a'b'}+E_{ab'}\otimes E_{a'b}.
+\]
+These agree with the tensors in \cite[Section 7.1 and Remark 7.14]{eto}.
+Remark C.16 there records an obstruction for \(q\ge11\) deduced from a modular flat and notes the absence of an algebraic proof. The following classification uses only matrix rank and a relative invariant.
+
+\begin{theorem}
+Let \(q\ge2\) and \(m\ge2\) be integers. There exist
+\(g_a,g_{a'},g_b,g_{b'}\in\mathrm{GL}_q(\mathbb Q)\) such that
+\[
+ U=(g_a\otimes g_{a'}\otimes g_b\otimes g_{b'})W_q
+ \in(\mathbb Z^q)^{\otimes 4},\qquad U\equiv X_q\pmod m,
+\]
+if and only if \(q=m=2\).
+\end{theorem}
+
+The assertion concerns local transformations in a fixed format. It does not claim that all integral lifts of \(X_q\) have the same geometric value, and it does not decide Eto's Problem 7.13 or any asymptotic restriction problem.
+
+\section{A minor obstruction in dimensions at least three}
+\begin{proposition}
+Suppose a rational four-leg tensor \(U\) is a sum of \(t\) terms, each of which factors across one of the two pairings \(ab\mid a'b'\) or \(ab'\mid a'b\). If \(U\) is integral and \(U\equiv X_q\pmod m\) for an integer \(m\ge2\), then \(t\ge q\).
+\end{proposition}
+\begin{proof}
+Contract the legs \(a,a'\) against the two coordinate covectors \(e_0^*,e_0^*\), and regard the remaining tensor as a \(q\times q\) matrix \(M(U)\), with entries \(M(U)_{ij}=U_{00ij}\).
+Each summand of the stated form is a product of two two-leg tensors in which each contracted leg lies in a different factor. Its contraction is therefore an outer product, of matrix rank at most one. Consequently \(\operatorname{rank}_{\mathbb Q}M(U)\le t\).
+
+On the other hand, \(M(X_q)=I_q\). Integrality and the congruence imply \(M(U)\equiv I_q\pmod m\); in particular \(\det M(U)\equiv1\pmod m\). Thus \(M(U)\) has rational rank \(q\), proving \(t\ge q\).
+\end{proof}
+
+Every image of \(W_q\) by four separate rational leg maps has the two-term decomposition required in the proposition, even if the maps are singular. If \(q\ge3\), an equivalent explicit certificate of impossibility is the upper-left \(3\times3\) minor of \(M(U)\): it must vanish over \(\mathbb Q\) but be \(1\) modulo \(p\).
+Since the vanishing of this minor is a polynomial condition, the same obstruction applies to integral points in the rational or algebraic orbit closure. No integrality of the individual change-of-basis matrices is assumed.
+
+\section{The binary case}
+For \(q=2\), let \(K\) be the \(4\times4\) flattening with row index \((a,b)\) and column index \((a',b')\), in lexicographic order. Set
+\[
+ \epsilon=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad
+ J=\epsilon\otimes\epsilon,\qquad K^\#=JK^{\mathsf T}J.
+\]
+The integer quartic polynomial
+\[
+ P(K)=\bigl(\operatorname{tr}(K^\# K)\bigr)^2+48\det K
+\]
+is a relative invariant of four-leg basis changes. Indeed, write
+\(K'=LKR^{\mathsf T}\) with \(L=A\otimes B\) and \(R=C\otimes D\), where
+\(A,B,C,D\) act on \(a,b,a',b'\), respectively. The identity
+\(A^{\mathsf T}\epsilon A=(\det A)\epsilon\), applied to each factor,
+shows that \(L^{\mathsf T}JL=(\det A\det B)J\), and likewise for \(R\).
+Putting \(\delta=\det A\det B\det C\det D\) gives
+\[
+ (K')^\#K'=\delta\,R^{-\mathsf T}(K^\#K)R^{\mathsf T},
+ \qquad \det K'=\delta^2\det K.
+\]
+Hence \(P(K')=\delta^2P(K)\).
+
+As in \cite[Remark 7.14]{eto}, exchange \(0\) and \(1\) on both \(a'\) and \(b'\). The resulting tensor is \(W'_2=X_2+2e_{0101}+2e_{1010}\).
+Its cross flattening is
+\[
+ K_W=I_4+2(E_{14}+E_{41}),
+\]
+where matrix indices are now numbered from \(1\). This matrix satisfies
+\(K_W^\#=K_W\), \(\operatorname{tr}(K_W^2)=12\) and \(\det K_W=-3\), whence \(P(K_W)=0\).
+In contrast, the flattening \(K_X=I_4\) has \(P(K_X)=16+48=64\).
+
+If an integral \(U\) in the local orbit of \(W_2\) were congruent to \(X_2\) modulo an odd prime \(p\), its flattening would satisfy \(P(K_U)=0\) by relative invariance, but \(P(K_U)\equiv64\pmod p\) by integrality. This is a contradiction. For modulus two, the displayed integral tensor \(W'_2\) provides the required representative. It remains to exclude moduli divisible by four.
+
+
+\paragraph{Obstruction modulo four.}
+Use instead the flattening \(L\) with row index \((a,a')\) and column index \((b,b')\). Write \(\operatorname{adj} L\) for its classical adjugate. Define the integral degree-six polynomial
+\[
+ I(L)=\operatorname{tr}\bigl(J(\operatorname{adj}L)^{\mathsf T}
+ J\,\operatorname{adj}L\bigr).
+\]
+For a local change \(L'=P L Q^{\mathsf T}\), with \(P,Q\) each a Kronecker product of two \(2\times2\) matrices, put \(d\) equal to the product of all four determinants. Since \(\det P\det Q=d^2\),
+\[
+ \operatorname{adj}L'=d^2 Q^{-\mathsf T}(\operatorname{adj}L)P^{-1}.
+\]
+This identity follows for invertible \(L\) and extends to all \(L\) by polynomial equality. The same bilinear-form identities used above, now applied to \(P^{-1}\) and \(Q^{-\mathsf T}\), show \(I(L')=d^3 I(L)\).
+
+For \(W'_2\), the new flattening is
+\[
+ L_W=\begin{pmatrix}1&0&0&1\\0&2&0&0\\0&0&2&0\\1&0&0&1\end{pmatrix}.
+\]
+Its adjugate is \(4ww^{\mathsf T}\), where \(w=(1,0,0,-1)^{\mathsf T}\) and \(w^{\mathsf T}Jw=-2\). Thus \(I(L_W)=64\).
+
+Suppose \(U\equiv X_2\pmod4\) is integral and lies in the rational local orbit of \(W'_2\). The cross flattening of \(U\) is congruent to \(I_4\) modulo two, so its determinant \(-3d^2\) is odd. Therefore \(v_2(d)=0\), even though the local matrices themselves need not be integral. It follows that \(v_2(I(L_U))=6\).
+
+But \(L_U=L_X+4M\) for an integer matrix \(M\), and \(L_X\) has rank one. Multilinearity of every three-by-three minor shows divisibility by \(16\): at least two columns must be drawn from \(4M\) for a term to be nonzero. Consequently every entry of \(\operatorname{adj}L_U\) is divisible by \(16\), implying \(I(L_U)\equiv0\pmod{256}\), a contradiction. Every modulus \(m\ge2\) other than two has an odd prime factor or is divisible by four. Together with the first two cases, this proves the classification. \(\square\)
+
+\section{Scope and provenance}
+The minor argument directly supplies the requested algebraic proof in Remark C.16 and removes its dimension threshold. The binary calculations treat all odd primes and powers of two greater than two. These are finite-format lifting obstructions, not a solution of the general square test problem. The proof was generated by AI and checked in separate AI review passes. This draft has not been reviewed by a human specialist or submitted for publication; publication priority is not established.
+
+\begin{thebibliography}{9}
+\bibitem{eto} T. Eto,
+\emph{The Integers We Thought We Knew: Arithmetic Tensor Geometry through the Proofs of Alp\"oge and OpenAI}, arXiv:2612.39031v1, 23 December 2026. Sections 7.1, 7.5; Remarks 7.14, C.14 and C.16.
+\href{https://arxiv.org/abs/2612.39031}{arXiv:2612.39031}.
+\end{thebibliography}
+\end{document}

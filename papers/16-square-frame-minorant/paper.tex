@@ -1,0 +1,147 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[margin=1.02in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\EPR}{\operatorname{EPR}}
+\newcommand{\MM}{\mathrm{MM}}
+\newcommand{\A}{\mathrm{A}_{\mathrm{geo}}}
+\newcommand{\QS}{\mathrm{Q}_{\mathrm{sq}^{+}}}
+\newcommand{\N}{N}
+\title{A flat minorant near a marked square\\in the asymptotic spectrum of tensors}
+\author{Research note}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that a sufficiently accurate eight-site square frame in an ordinary spectral space admits a homogeneous Euclidean flat whose values at the four inner sites are at most the original prices plus $\kappa$ times the sum of the logarithms of the leg dimensions, uniformly over tensors and alphabets. A differentiability point of a nonexpansive interpolation produces a plane in a pointed blow-up; the first derivatives of four distance functions align this plane with the geodesics used to compare prices. In the notation of Eto, this gives the implication $(\MM)\Rightarrow(\A)$ and hence the equivalence $(\MM)\Leftrightarrow(\A)\Leftrightarrow(\QS)$. It does not establish the truth of any of these conjectural conditions. We also distinguish per-datum existence of ordinary eight-site certificates from a statement about all previously chosen witnesses.
+\end{abstract}
+\section{The comparison}
+Write $c_i\in\{\pm e_1,\pm e_2\}$, ordered cyclically, for the four inner sites, and $c'_i=8c_i+(0,-3)$ for the outer ones. Put $K=\operatorname{conv}\{c'_1,\dots,c'_4\}$. The origin and the inner vertices are interior to $K$. For an ordinary additive spectral point $\varphi$ on these marked sites, let $d_\varphi(p,q)=\log_2\varphi(\EPR_2(p,q))$ and put
+\[
+t=\{d_\varphi(c'_1,c'_3)+d_\varphi(c'_2,c'_4)\}/32.
+\]
+For $t>0$ define $d=d_\varphi/t$ and $f(T)=\ln\varphi(T)/t$. In this convention a wire of dimension $b$ has price $d(p,q)\ln b$. A tensor on a subset of marks has trivial factors at the other marks. Write $\N(T)=\sum_i\ln\dim V_i$ for its specified leg spaces $V_i$. Grouped, coincident, or trivial sites use the placed-tensor conventions of \cite{eto}.
+
+\begin{theorem}[Uniform ordinary square-frame estimate]\label{main}
+For every $\kappa>0$ there is an $\eta>0$ with the following property. If $d(p,q)\le(1+\eta)|p-q|$ at the $26$ pairs other than the two outer diagonals, there is a homogeneous plane flat $G$ in the sense of \cite[Def.~3.1]{eto} such that, simultaneously for all nonzero rational tensors on the four inner sites,
+\[
+                 G(T;c_1,\dots,c_4)\le f(T)+\kappa\N(T).
+\]
+No lower bound on the inner diagonal lengths is needed. The argument applies as well if the marked configuration lies inside a larger ordinary spectral space whose outer diagonal sum is normalized to $32$.
+\end{theorem}
+
+We use the ordinary extension and transport results in \cite[\S3]{atg}, based on \cite{egt}: every finite ordinary spectral space embeds, preserving all prices, into a complete geodesic spectral space, which is CAT(0). Positive rescaling and pointed metric ultralimits preserve spectral structure including finite placed-tensor values. Prices are jointly convex along geodesics, vanish on nonzero tensors collapsed to a point, and obey
+\[
+ |H(T;x)-H(T;y)|\le \sum_i d(x_i,y_i)\ln\dim V_i.
+\]
+The change from the base-two convention of \cite{atg} is purely notational: multiply prices by $\ln 2$ and keep distances as binary wire prices divided by $\ln 2$.
+
+\section{A nonexpansive model of the frame}
+Suppose the conclusion fails along a sequence with $\eta_j\downarrow0$. Let $Z_j$ be complete CAT(0) spectral extensions of the normalized input, and let $a_j,b_j$ be the outer diagonal lengths. The CAT(0) quadrilateral inequality gives
+\[
+ a_j+b_j=32,\qquad a_j^2+b_j^2\le 512(1+\eta_j)^2 .
+\]
+Both diagonals tend to $16$. Rescale all distances and prices by dividing by
+\[\lambda_j=\max\{1+\eta_j,a_j/16,b_j/16\}\longrightarrow1.\] The map from the eight planar labels to the rescaled $Z_j$ is now $1$-Lipschitz. By Lang--Schroeder's extension theorem \cite{ls} it extends to a $1$-Lipschitz map $g_j:K\to Z_j$. Prices on labelled tensors have become $f_j/\lambda_j\le f_j$.
+
+\begin{lemma}\label{rigid}
+$\displaystyle\sup_{u,v\in K}\big|d_j(g_j u,g_j v)-|u-v|\big|\longrightarrow0$.
+\end{lemma}
+\begin{proof}
+If not, choose a bad subsequence and by compactness pass to a limiting bad pair. In a pointed ultralimit of the spaces, based at one corner, the maps give a $1$-Lipschitz $g$ on $K$. Its outer diagonals have length $16$ and its four side lengths are at most $8\sqrt2$. The quadrilateral inequality forces all four side bounds to be equalities. Thus the corners are isometric; by the cube-filling lemma \cite[Lemma~5.6]{atg} they extend to an isometric $i:K\to Z$. Its image is compact and convex. For any $x\in K$, project $g(x)$ onto $i(K)$, writing the projection as $i(w)$. The CAT(0) projection inequality and nonexpansiveness give, for each corner $v$,
+\[
+ d(g(x),i(w))^2+|w-v|^2\le d(g(x),i(v))^2\le|x-v|^2 .
+\]
+Average over the corners with weights of barycentre $x$. The variance identity gives
+\[d(g(x),i(w))^2+|w-x|^2\le0.\]
+Thus $g=i$, contradicting the limiting bad pair.
+\end{proof}
+
+\section{Tangent planes and four marked rays}
+Choose a small open disk $B$ around $0$ disjoint from the four inner marks. Define $\rho_{ij}(x)=d_j(g_jx,g_j c_i)$ on $B$. By Lemma~\ref{rigid} these $1$-Lipschitz functions converge uniformly to $\rho_i(x)=|x-c_i|$. Their gradients converge strongly in $L^2(B;\R^2)$: uniform convergence gives distributional convergence, hence weak $L^2$ convergence by boundedness; the limiting gradient has norm one a.e., while the approximating gradients have norm at most one. Thus their $L^2$ norms converge as well.
+
+After passing to a subsequence we can choose $x_j\to0$ such that all four real functions are differentiable at $x_j$,
+\[
+ \left|\nabla\rho_{ij}(x_j)-\frac{x_j-c_i}{|x_j-c_i|}\right|\to0,
+\]
+and $g_j$ is metrically differentiable there in the two-point sense of Kirchheim \cite[Thm.~2]{kir}. Indeed on each successively smaller concentric disk the exceptional set for the four gradient errors exceeding $1/m$ has measure smaller than half its area for sufficiently large $j$; remove also the null differentiability exceptions. Let $n_j$ be the metric differential. For each fixed $j$ and every $v,w\in\R^2$,
+\[
+ h^{-1}d_j\big(g_j(x_j+hv),g_j(x_j+hw)\big)\to n_j(v-w)
+ \quad(h\downarrow0),\qquad n_j(v)\le |v|.
+\]
+The two-point assertion, not merely differentiability of the radial distance at a fixed base point, is used here.
+
+Put $o_j=g_jx_j$. For each fixed $j$, take a pointed ultralimit $Y_j$ of $(Z_j,o_j,h^{-1}d_j)$ as $h=1/m\downarrow0$, with prices also scaled by $h^{-1}$. The map
+\[
+       L_j(v)=[g_j(x_j+hv)]
+\]
+is an isometric map of the seminormed plane modulo its kernel into $Y_j$. For each fixed $v$, $x_j+hv\in K$ for all sufficiently small $h$; earlier indices can be filled by $o_j$. The image is convex since straight segments map to the unique CAT(0) geodesics. On the image the squared midpoint inequality gives the parallelogram inequality; substituting $u+v,u-v$ in the same inequality gives its reverse. Hence
+$n_j(v)^2=v^{\mathsf T}A_jv$ for symmetric $0\le A_j\le I$, allowing a kernel. For $b_{ij}=\nabla\rho_{ij}(x_j)$ the triangle inequality implies $|b_{ij}\cdot v|\le n_j(v)$. The two inner vertices $e_1,e_2$ and $x_j\to0$ imply $n_j(e_1),n_j(e_2)\to1$. Therefore $\operatorname{tr}(I-A_j)\to0$ and $A_j\to I$ in operator norm. For large $j$, $C_j=A_j^{-1/2}\to I$, and $L_j C_j$ is an isometry of the entire Euclidean plane.
+
+We next compare this plane with the geodesics to the original marks. Write $v_{ij}=c_i-x_j$, $p_{ij}=g_jc_i$, $R_{ij}=\rho_{ij}(x_j)$, and let $z_{ij}\in Y_j$ be represented by $[o_j,p_{ij}]_h$, the point at fraction $h$ on that geodesic. For $u_h=g_j(x_j+h v_{ij})$, the CAT(0) inequality reads
+\[
+\begin{split}
+ d_j(u_h,[o_j,p_{ij}]_h)^2
+ &\le (1-h)d_j(u_h,o_j)^2+h\,d_j(u_h,p_{ij})^2\\
+ &\hspace{12mm}-h(1-h)R_{ij}^2 .
+\end{split}
+\]
+At fixed $j$, the two distances on the right are respectively
+$h n_j(v_{ij})+o(h)$ and $R_{ij}+h\,b_{ij}\cdot v_{ij}+o(h)$. Divide by $h^2$ and take the scale limit. This gives
+\[
+ d_{Y_j}(L_j(v_{ij}),z_{ij})^2
+ \le n_j(v_{ij})^2+2R_{ij}\, b_{ij}\cdot v_{ij}+R_{ij}^2 .
+\]
+The right side tends to zero as $j\to\infty$: $R_{ij}-|v_{ij}|\to0$, $n_j(v_{ij})-|v_{ij}|\to0$, and $b_{ij}+v_{ij}/|v_{ij}|\to0$. Since $C_j c_i-v_{ij}\to0$, we have
+\begin{equation}\label{align}
+  \delta_j:=\max_i d_{Y_j}(L_j C_j c_i,z_{ij})\longrightarrow0 .
+\end{equation}
+
+\section{Simultaneous comparison of prices}
+Restrict the spectral prices of $Y_j$ to the embedded plane $L_jC_j$ and denote the resulting flat by $K_j$. This is a flat on \emph{all} Euclidean placements: monotonicity, tensor-product additivity and regrouping follow from the placed-tensor spectral structure, including repeated and trivial sites; the entrywise sum inequality with its binary-unit price is \cite[(3.2)]{atg}; the price at a constant placement is zero, and distances on the plane are Euclidean. Set the price of the zero tensor to zero as in Eto's convention. The ultralimit here is valid simultaneously for all fixed tensors and all finite placements by \cite[Prop.~3.3]{atg}; transport bounds the scaled prices and makes them invariant under changing representatives.
+
+Joint convexity from the collapsed placement shows that prices at $([o_j,p_{ij}]_h)_i$ are at most $h f_j(T)/\lambda_j$. Transport in $Y_j$ and \eqref{align} now give
+\[
+       K_j(T;c_1,\dots,c_4)\le f_j(T)+\delta_j\N(T).
+\]
+Crucially, $\delta_j$ was chosen without reference to $T$ or its dimensions. To obtain homogeneity, put
+\[
+             G_j(T;y)=\lim_{r\downarrow0}K_j(T;ry)/r .
+\]
+For nonzero $T$ the quotient is nondecreasing with $r$ by joint convexity from a constant placement, and nonnegative; the limit is finite. All the flat axioms pass to the limit, including the entrywise sum law with the simultaneously scaled binary-unit price. The wire distances remain Euclidean and changing variables proves positive homogeneity. Since $G_j\le K_j$, the sequence contradicts failure at fixed $\kappa$. This proves Theorem~\ref{main}.
+
+\section{Consequences and quantifiers}
+In Eto's notation $(\MM)$ says every homogeneous flat has a homogeneous modular minorant. $(\A)$ asks that normalized spectra near the Euclidean nine-site frame assign price at least $(4-\varepsilon)\ln |Q|$ to the approximate-square inputs of \cite[Thm.~5.11]{eto}, uniformly for a sufficiently small frame tolerance and sufficiently large alphabet at each coefficient-growth bound.
+\begin{corollary}
+In \cite[\S8.3]{eto}, $(\MM)\Leftrightarrow(\A)\Leftrightarrow(\QS)$.
+\end{corollary}
+\begin{proof}
+Assume $(\MM)$. Given $\varepsilon>0$, take $\kappa=\varepsilon/8$ and the tolerance of Theorem~\ref{main}. Given $k$, choose the threshold in Eto's Thm.~5.11 for $k,\varepsilon/2$. Start with an ordinary additive spectral point in the prescribed nine-site $\Gamma_\eta$ and use its ambient spectral space, ignoring the center as a label; the normalization of the eight marked sites remains $t$. Let $M$ be a homogeneous modular minorant of $G$. For the four-leg tensor $D$ of the square lemma, $\N(D)=4\ln|Q|$, so
+\[
+ f(D)\ge G(D)-\kappa\N(D)\ge M(D)-(\varepsilon/2)\ln|Q|
+       \ge (4-\varepsilon)\ln|Q|.
+\]
+This proves the ordinary-spectral version of $(\A)$. Eto's Prop.~8.18(c) and the paragraph following its proof identify that assertion with the subadditive version and with $(\QS)$; there is no claim of an individual extension for every subadditive point. The reverse implication to $(\MM)$ is in the same proposition and its stated consequences.
+\end{proof}
+\paragraph{Eight-site witnesses.}
+Fix any single datum $k,\varepsilon,Q,D,Z,s$ of Eto's Thm.~8.16, at its \emph{original} threshold for $k,\varepsilon$, with $s<L=(4-\varepsilon)\ln|Q|$. Under $(\MM)$ choose $\kappa\N(D)<(L-s)/3$. For every sufficiently small $\gamma>0$, put $\sigma=32-\gamma/2$ and choose any rational wire ratios $r_e\in[\sigma/\ell_e,32/\ell_e)$ for the $26$ non-outer-diagonal pairs, and $r_D\in[\sigma\ln2/s,32\ln2/s]$. Here $\ell_e$ is the Euclidean length. All resulting power/direct-sum relations of Eto's Appendix E.3 hold for ordinary asymptotic restriction for every $n$. Otherwise ordinary spectral duality gives a point strictly separating the left side from the right side, hence from each summand. Its outer diagonal sum is positive. After normalization to 32, these inequalities force
+$d_e<(32/\sigma)\ell_e$ and $f(D)<(32/\sigma)s$. But Theorem~\ref{main} and $(\MM)$ imply $f(D)\ge L-\kappa\N(D)$, a contradiction for small enough $\gamma$. We may also enforce Eto's modular tolerance, obtaining both kinds of relation for the same witnesses. Conversely, existence for every original datum of one joint witness valid for all powers suffices for $(\MM)$ by the direct-sum argument of Eto's Cor.~8.17(a,b). This result covers sufficiently tight choices and per-datum existence; it does not assert that an \emph{arbitrary} previously selected looser arithmetic witness is ordinary.
+
+\paragraph{Status.}
+These equivalences do not prove modular minorants exist, the unrestricted square lower bound, or modularity of individual flats. Eto reports an analogous near-square extension for modular input in the development of Alp\"oge. We use only ordinary input for the geometric theorem; comparing the underlying proof of the earlier extension is important before asserting priority. This is an AI-assisted proof, checked internally and not externally refereed.
+
+\begin{thebibliography}{9}
+\bibitem{eto} T. Eto, \emph{The Integers We Thought We Knew: Arithmetic Tensor Geometry through the Proofs of Alp\"oge and OpenAI}, \href{https://arxiv.org/html/2612.39031v1}{arXiv:2612.39031v1}, esp.\ Def.~3.1, Thms.~5.11 and 8.16, Cor.~8.17, Prop.~8.18, App.~E.3.
+\bibitem{atg} OpenAI, \emph{Arithmetic tensor geometry}, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{11 Dec.\ 2026 edition}, \S\S3--5 and 7.
+\bibitem{egt} OpenAI, \emph{Euclidean geometry in the asymptotic spectrum of tensors}, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf}{24 Nov.\ 2026 edition}, Cor.~3.4, Thm.~4.3, Lemma~4.4.
+\bibitem{ls} U. Lang and V. Schroeder, Kirszbraun's theorem and metric spaces of bounded curvature, \emph{Geom.\ Funct.\ Anal.} \textbf{7} (1997), 535--560.
+\bibitem{kir} B. Kirchheim, Rectifiable metric spaces: local structure and regularity of the Hausdorff measure, \emph{Proc.\ Amer.\ Math.\ Soc.} \textbf{121} (1994), 113--123, Thm.~2.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,116 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=0.89in,top=0.85in,bottom=0.85in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue!45!black,linkcolor=black]{hyperref}
+\usepackage{xcolor,fancyhdr}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Two-sided sector control}\fancyhead[R]{\small Research note 14}\fancyfoot[C]{\thepage}
+\setlength{\headheight}{13pt}\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\newcommand{\Q}{\mathbb Q}\newcommand{\E}{\mathsf E}\newcommand{\G}{\mathsf G}
+\newcommand{\op}{\operatorname}\newcommand{\vct}{\operatorname{vec}}\newcommand{\dist}{\operatorname{dist}}
+\newtheorem*{thm}{Theorem}\newtheorem*{lem}{Copy lemma}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+{\small RESEARCH NOTE 14 \hfill 24 DECEMBER 2026}
+\begin{center}{\LARGE\bfseries Two-sided sector control}\\[4pt]
+{\large Exact preflat prices for crossed matrix blocks}\end{center}
+\textbf{Abstract.} Suppose each of two wires is partitioned into labelled sectors. At the crossing, both sector labels survive, and the map within each pair of sectors is a tensor product of two invertible maps. Each map may depend on \emph{both} labels. We prove that the price is exactly that of the two unmodified wires whenever their segments intersect, for every rational preflat. For the spectral-space functionals of [3], this bound already follows from the established readable-block entropy inequality. We give a direct proof for Eto's preflats. The argument sends a copy of each sector label to an endpoint of the other wire and recovers the price of the auxiliary shared labels up to a bounded loss. A four-letter integral example satisfies the square congruence while having no simultaneous complete flag on either wire. We do not resolve the unrestricted square problem or its binary exceptional case.
+
+\section*{1. Statement}
+Place four legs at points $a,a',b,b'$ of the Euclidean plane. We identify a gate $U$ on $V\otimes W$ with its four-leg tensor by putting the output legs at $a,b$ and the input legs at $a',b'$; in particular $\vct(M)=\sum_{i,j}M_{ij}e_i\otimes e_j$. Put $p=\dim V$, $r=\dim W$, and write $\E_m(x,x')=\vct(I_m)$ for a wire. Natural logarithms are used throughout.
+
+\begin{thm}
+Assume $U$ has rational entries. Suppose that in compatible bases at the two ends of each wire, possibly over a finite extension of $\Q$, there are decompositions
+\[
+ V=\bigoplus_{s\in S}V_s,\qquad W=\bigoplus_{t\in T}W_t,\qquad
+ U|_{V_s\otimes W_t}=A_{st}\otimes B_{st},
+\]
+where $A_{st}\in\mathrm{GL}(V_s)$ and $B_{st}\in\mathrm{GL}(W_t)$. In particular $U$ preserves each indicated pair of sectors; no relation between maps in different sectors is assumed. For every rational preflat $F$ in the sense of Eto [1],
+\[
+ F(U)\ \geq\ |a-a'|\log p+|b-b'|\log r .
+\]
+Equality holds whenever $[a,a']\cap[b,b']\ne\varnothing$. In particular, at the square with both diagonals of length $2$, for $p=r=q$ the price is $4\log q$.
+\end{thm}
+
+The formula includes sectors of dimension one. For compatible spectral prices the lower bound is already implicit in [3, Cor.~4.1, (4.2)]: apply its entropy inequality first to the horizontal sector, then to the vertical sector within each horizontal block, using probabilities proportional to the sector dimensions. The entropy and within-block wire costs sum to exactly the displayed bound. Our formulation and proof address the larger preflat class; the entropy and copying methods are not new. This is not a statement about every invertible gate. Section 4 exhibits a gate not covered by either orientation of the one-sided complete-flag criterion in [2].
+
+\textbf{Price laws used.} On nonzero tensors, prices add on tensor products, are nonincreasing under rational local restrictions and degenerations, and satisfy $F(\E_m(x,x'))=|x-x'|\log m$. Co-located legs may be grouped. Moving an $m$-dimensional leg a distance $\ell$ costs at most $\ell\log m$. These are [1, \S7.2]. No additivity on tensor sums, modular assumption, or rotation or translation symmetry is used. Independent factors below have separate registers even if placed at the same point.
+
+\newpage
+\section*{2. A copy with a retained shared label}
+Write $\G_m(J)=\sum_{j=0}^{m-1}\bigotimes_{x\in J} e_j(x)$ for a shared label at three specified legs; if sites coincide, group their registers. We give the copy operation explicitly, adapting the graded interpolation in [1, \S7.3]. Its input can have arbitrary spectator registers.
+
+\begin{lem}
+Suppose a tensor has the same $K$-valued index $h$ on legs $x,x'$. With auxiliary resource $\G_{4K-3}(x,x',z)$, there is a degeneration that keeps the tensor, appends $h$ at $z$, and produces an independent wire $\E_K(x,x')$.
+\end{lem}
+\begin{proof}
+Put $m=K-1$. Keep $h$ at both original endpoints. Introduce independent summation indices $v,w,g\in\{0,\ldots,m\}$ at $x,x',z$ by appending all-ones vectors locally. Project onto
+\[
+ (m-h+v)+(m-w)+g=2m.
+\]
+The total degree is between $0$ and $4m$. Exact coefficient extraction is the linear combination of evaluations at $4m+1$ distinct rational scalars given by Vandermonde interpolation. Each evaluation is the product of three local diagonal maps with the three displayed exponents. A single restriction from the tensor product with $\G_{4m+1}(x,x',z)$ performs this combination: the shared label selects the evaluation, one site supplies the corresponding interpolation coefficient, and all three discard the label. No price inequality for tensor addition is needed.
+
+On the remaining entries $g-h=w-v$. The second, locally separated weight is
+\[
+ (2hv-h^2) - 2hw + g^2=(g-h)^2.
+\]
+The terms on the left are applied at $x,x',z$, respectively, using their own copies of $h$ where appropriate. Multiply each entry by an indeterminate to this weight, shifting each local exponent uniformly to be nonnegative. The lowest nonzero coefficient retains exactly $g=h$ and $v=w$. Its untouched spectator is still the original tensor, together with the required copy of $h$ and the independent wire indexed by $v$. This also works for $K=1$.
+\end{proof}
+
+The relevant cancellation is elementary: $\G_{4K-3}(J)$ is a restriction of $\G_4(J)\otimes\G_K(J)$, since the latter has $4K$ diagonal labels. Hence returning $\G_K(J)$ rather than spending the entire control costs at most the constant $F(\G_4(J))$, independent of $K$. The next step arranges precisely this return on \emph{both} triplets.
+
+\section*{3. Proof by fixed sector counts}
+Put $d_s=\dim V_s$, $e_t=\dim W_t$, omitting any zero blocks. Take $n$ divisible by $pr$. Among the length-$n$ horizontal sector strings keep exactly those containing $n_s=nd_s/p$ copies of sector $s$. Independently, on the vertical side keep exactly the strings with $m_t=ne_t/r$ copies of $t$. These are projections at the four individual endpoints of $U^{\otimes n}$. The numbers of allowed strings and the common dimensions of the surviving fibres are
+\[
+ K=\frac{n!}{\prod_s n_s!},\quad D=\prod_s d_s^{n_s},
+ \qquad L=\frac{n!}{\prod_t m_t!},\quad E=\prod_t e_t^{m_t}.
+\]
+
+\newpage
+Use the same lexicographic identification at both ends of each individual fibre. Write $h$ and $j$ for the two surviving string labels. In block $(h,j)$ the internal gate is $A_{hj}\otimes B_{hj}$ with
+\[
+ A_{hj}=\bigotimes_{\ell=1}^n A_{h_\ell j_\ell}\in\mathrm{GL}_D,\qquad
+ B_{hj}=\bigotimes_{\ell=1}^n B_{h_\ell j_\ell}\in\mathrm{GL}_E.
+\]
+The matrices are expressed in the chosen fibre coordinates. Every pair $(h,j)$ survives the projections.
+
+Apply the copy lemma at $J_1=(a,a',b)$ to send $h$ to $b$, introducing a wire $\E_K(a,a')$. Apply it at $J_2=(b,b',a)$ to send $j$ to $a$, introducing a wire $\E_L(b,b')$. The two operations use separate auxiliary registers, leave their original sector labels unchanged and act as identities on all internal fibres. They therefore compose without altering the first copy.
+
+At $a$ retain $h$ and the copied $j$, and apply $A_{hj}^{-1}$ on the output fibre. At $b$ retain $j$ and the copied $h$, and apply $B_{hj}^{-1}$ there. These controlled maps are each local. Every internal block is now an identity of the same two fibre dimensions. Summing over the \emph{independent} $h,j$, including their copies, gives the rational target
+\[
+ \G_K(J_1)\otimes\G_L(J_2)\otimes\E_{KD}(a,a')\otimes\E_{LE}(b,b').
+\]
+The rational source is $U^{\otimes n}\otimes\G_{4K-3}(J_1)\otimes\G_{4L-3}(J_2)$. Thus, with $C=F(\G_4(J_1))+F(\G_4(J_2))$, the price laws and the bounded surcharges give
+\[
+ nF(U)\geq |a-a'|\log(KD)+|b-b'|\log(LE)-C.
+\]
+Stirling's formula yields $\log(KD)=n\log p+O(\log(n+1))$: the entropy of the distribution $d_s/p$ plus $\sum_s(d_s/p)\log d_s$ is $\log p$. The identical calculation gives $\log(LE)=n\log r+O(\log(n+1))$. Divide by $n$ and let $n$ grow through multiples of $pr$. For the matching upper bound, start with all legs placed at any point $o$ of intersection. Sending the four legs to their destinations costs at most $(|a-o|+|a'-o|)\log p+(|b-o|+|b'-o|)\log r$, exactly the asserted lower bound. \hfill$\square$
+
+\textbf{Descent if the block coordinates are not rational.} Fix $n$ before descending. Let $S,T$ denote the displayed rational source and target. The composable local restrictions and degenerations above give $S\rightsquigarrow T$ over a finite extension $k$ of degree $d$. This may be represented by polynomial local maps with $T$ their first nonzero coefficient (compose degenerations by sufficiently separated substitutions of powers of the parameter, clearing denominators by scalar powers). On $N$ tensor powers that coefficient is $T^{\otimes N}$ and the total degree is $O(N)$, for fixed $n$. Interpolate using $O(N)$ rational evaluations. Expand each of the four evaluated local maps in a fixed rational basis of $k$, then apply a $\Q$-linear functional $k\to\Q$ fixing $1$. The result expresses $T^{\otimes N}$ as a sum of $O(N)d^4$ rational restrictions of $S^{\otimes N}$. A shared label of that size implements the sum by a restriction; its price is $O(\log(N+1))$ by products of binary labels. Dividing by $N$ proves the rational price comparison used above, without evaluating $F$ on a nonrational intermediate.
+
+\newpage
+\section*{4. A four-letter witness with no one-sided flag}
+Use the same rational space on both wires, with sector dimensions $1,1,2$. Write $P_0,P_1,P_2$ for the three sector identities extended by zero. In sector $2$ set $X=E_{12}$ and $Y=E_{21}$, extended by zero on the other sectors. Define
+\begin{align*}
+ U={}&I\otimes I+2X\otimes P_1+2Y\otimes P_2\\
+    &\quad+2P_1\otimes X+2P_2\otimes Y+4Y\otimes Y .
+\end{align*}
+On a horizontal two-dimensional sector set $A_{20}=I_2$, $A_{21}=I_2+2E_{12}$, $A_{22}=I_2+2E_{21}$; on a scalar sector set $A_{st}=1$. Vertically put $B_{st}=A_{ts}$. Expanding the block products gives exactly $U$, including the term $4Y\otimes Y$ in block $(2,2)$. The shears are invertible. Thus $U$ is integral and reduces to the two straight wires modulo $2$. At the normalized square its price is $4\log 4$ for every preflat.
+
+\textbf{Obstruction to one-sided triangularization.} Contract the second matrix factor with the normalized trace on each of its three sectors in turn. Since every $B_{st}$ has normalized trace one, the three horizontal slices obtained are $I$, $I+2X$, $I+2Y$. If all horizontal slices could be made upper triangular by independent bases at their two ends, they would map one complete flag into another, level by level. The identity among them forces these flags to coincide. Intersect the resulting invariant flag with the two-dimensional sector: dimensions increase by at most one per step, so it would give a common invariant line there. Neither over $\Q$ nor over its algebraic closure do $E_{12}$ and $E_{21}$ share an invariant line. This contradiction excludes a horizontal flag; symmetry excludes a vertical flag as well.
+
+\textbf{Opposite-pair rank.} In the linearly independent matrix families $(P_0,P_1,P_2,X,Y)$ on both sides, the coefficient matrix of $U$ is
+\[
+ \begin{pmatrix}
+ 1&1&1&0&0\\1&1&1&2&0\\1&1&1&0&2\\0&2&0&0&0\\0&0&2&0&4
+ \end{pmatrix}.
+\]
+Subtract its first row from each of the next two and expand: the determinant is $16$. Thus the flattening across $(a,a')\mid(b,b')$ has rank five. In particular, even up to invertible changes of basis on the four legs, this tensor is not the tensor product of \emph{two binary four-leg tensors}: their opposite-pair ranks would multiply, and each is at most four.
+
+\textbf{Scope.} No assertion is made about arbitrary square lifts, the unresolved binary tensor $W_2$, or literature priority. This research note has been reviewed by another AI session, not by a human referee. No submission has been made.
+
+{\small\textbf{References.}
+[1] T.~Eto, \emph{The Integers We Thought We Knew: Arithmetic Tensor Geometry through the Proofs of Alp\"oge and OpenAI}, \href{https://arxiv.org/html/2612.39031v1}{arXiv:2612.39031v1}, \S7.2--7.5 and Appendix A. The copy construction here adapts its graded argument.\\
+{[2]} \emph{A one-sided flag criterion for exact crossed-wire tensor prices}, companion research note, 24 December 2026. The one-sided criterion concerns an invertible transverse flattening and a complete flag on one opposite pair.\\
+{[3]} OpenAI, \emph{Arithmetic tensor geometry}, 11 December 2026, \href{https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026}{\S4, Cor.~4.1, (4.2)} (readable blocks and entropy).}
+\end{document}

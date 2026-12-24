@@ -1,0 +1,125 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem*{claim}{Proposition}
+\title{Ordinary eight-site certificates with datum-dependent coefficients}
+\author{Mathematical verification note}
+\date{24 December 2026}
+\begin{document}\maketitle
+\noindent\textbf{Scope.} This is a conditional equivalence, not a proof of modular
+minorants or of a fixed family's ordinary certificates. Throughout, the field is
+$\mathbb Q$, logarithms are natural unless marked otherwise, and $\lesssim$
+means asymptotic restriction. The notation and hypotheses are those of
+Eto [1], Theorems 5.11 and 8.16. Here (MM) says that every homogeneous flat
+has a homogeneous modular minorant; it does not make every flat modular.
+
+\begin{claim}
+(MM) holds if and only if for each admissible $k,\epsilon,Q,D,Z$ at
+the threshold $q_0(k,\epsilon)$ of [1, Thm.~5.11], and each rational
+$0<s<(4-\epsilon)\log|Q|$, one can choose coefficients as in [1, Thm.~8.16]
+so its relation also holds for $\lesssim$ for every positive integer $n$.
+The same coefficients may be used in the arithmetic and ordinary relations.
+\end{claim}
+
+\paragraph{Exact-frame lemma.}
+Write $p_i$ for the eight Euclidean sites; the four outer marks are the
+vertices of a square with diagonals 16 and containing the origin in its interior.
+Use $d_\varphi(p,q)=\log_2\varphi(\operatorname{EPR}_2(p,q))$
+for an ordinary additive spectral point. Suppose that after rescaling distances by
+$1/t$, the outer diagonals sum to 32 and all 26 other distances are bounded
+by their Euclidean values. The finite spectral space embeds
+with all tensor prices in a complete geodesic CAT(0) spectral space
+[2, Cor.~3.4, Thm.~4.3]. Prices in natural units are
+$H=(\log\varphi)/t$ on the old sites. In a bit-price convention multiply
+by $\log 2$ after scaling both distances and bit prices by $1/t$.
+The CAT(0) quadrilateral inequality bounds the sum of squared outer diagonals by
+the sum of squared side lengths, hence by $4(8\sqrt{2})^2=512$.
+The diagonal sum 32 forces equality throughout, with each diagonal 16 and
+each side $8\sqrt{2}$. The resulting Euclidean four-corner metric fills
+isometrically to a solid square [2, \S4.4]; denote its embedding by $\iota$.
+
+An inner mark $x$ is also forced to be $\iota(x)$: if $P$ is its abstract
+image, take product barycentric weights on the outer square vertices $v$
+with barycentre $x$. Two successive applications of the squared CAT(0)
+geodesic convexity inequality, first along parallel sides then across the
+square, give
+\[
+ d(P,\iota x)^2+\sum_v\lambda_v |x-v|^2
+ \le \sum_v\lambda_v d(P,\iota v)^2 \le \sum_v\lambda_v |x-v|^2 .
+\]
+Thus no arbitrary choice of the prescribed inner positions is involved.
+
+For each nonzero tensor $T$ with finitely many legs and every list $y$ in
+$\mathbb R^2$, take
+\[
+ G(T;y)=\lim_{h\downarrow 0}\frac{H(T;\iota(hy))}{h}.
+\]
+All sufficiently small $h$ work. The numerator is jointly convex along these
+geodesics, vanishes on collapse, and is nonnegative. Its quotient by $h$
+is nondecreasing for positive $h$ and finite at each allowed $h$, so its
+limit exists and is finite. Also $G(T;y)\le H(T;\iota y)$ when $y$ lies in the
+square. Set $G(0;y)=0$. Restriction, product and regrouping at like sites
+pass to the limit; grouping inserts only redundant coordinates in the pushed
+tensor, removable by projections and sections. The sum inequality at $h$
+has penalty $H(\langle2\rangle;\iota(hy))$: group repeated sites and map
+the direct-sum blocks to their common output to bound entrywise addition;
+[3, \S4] gives this bound including repeated sites. Dividing by $h$ and
+taking the limit gives the precise maximum-plus-label-price law of
+[1, Def.~3.1], with no uniformity over tensors assumed. The constant-site
+law passes from $H$; each binary wire has limiting price
+$|p-q|\log2$; $h\mapsto h\lambda$ establishes homogeneity for $\lambda>0$,
+and collapse covers $\lambda=0$. This verifies all six axioms and the
+Euclidean metric on the entire plane. It does \emph{not} assert that the
+new flat preserves every old price.
+Under (MM), pick a modular $M\le G$. Theorem~5.11 applied to $M$ gives
+\[
+ H(D;\iota y_\square)\ \ge\ G(D;y_\square)\ \ge\ M(D;y_\square)\
+ \ge\ (4-\epsilon)\log|Q|.
+\]
+
+\paragraph{From the exact frame to rational witnesses.}
+For each non-diagonal edge $e$, let $\ell_e$ be its Euclidean length.
+Choose rational ratios $r_e$ tending to $32/\ell_e$ from below and $r_D$
+tending to $32\log2/s$ from below. They can also all be chosen in the
+intervals of [1, App.~E.3] at the fixed datum, so the arithmetic relation
+already holds. Take a common denominator $B$ at each step.
+If arbitrarily tight choices fail for some $n$ in the ordinary preorder,
+Strassen duality gives an ordinary additive spectral point $\varphi$
+with $\varphi(\mathrm{LHS})>\varphi(\mathrm{RHS})$. Each summand is smaller.
+Writing $S=d_\varphi(c'_1,c'_3)+d_\varphi(c'_2,c'_4)$, we get
+\[
+ r_e\,d_\varphi(e)<S,\qquad r_D\log\varphi(dD)<S\log2 .
+\]
+Here $dD$ means any integral clearing of $D$, harmless over $\mathbb Q$.
+A binary diagonal on all eight sites is a restriction of the product of
+binary wires on a spanning tree of the non-diagonal graph: each site keeps
+only incident assignments with the same bit, then emits that bit. Connectedness
+forces one common bit. Its spectral point value is 2 by additivity. Therefore
+$1\le\sum_{\mathrm{tree}}d_\varphi(e)\le S\sum_{\mathrm{tree}}1/r_e$.
+Consequently $t=S/32$ is bounded away from zero; it is also bounded above,
+since each binary wire has rank at most two. Spectral compactness yields a
+limit point (use a subnet, or countability of rational formats). All displayed
+coordinates are continuous. In the limit, the normalized wire constraints are
+those of the exact-frame lemma and $H(D)\le s$, contradicting the strict
+gap to $(4-\epsilon)\log|Q|$. This proves that sufficiently tight choices
+work for all $n$ at the fixed datum.
+
+\paragraph{Converse and limitations.}
+Apply any flat to the ordinary relation and use the direct-sum upper estimate
+in [1, App.~E.3]. The left log price is $32nB\log2$ and every wire summand
+has smaller slope by strict admissibility. If the $D$ summand had smaller
+slope as well, the fixed number of summands would contribute only bounded
+overhead, a contradiction for large $n$. Thus $G(D)\ge (32B/a)\log2\ge s$.
+Letting rational $s$ tend up to the threshold gives (Err) for every
+homogeneous flat, hence (MM) by [1, Cor.~8.14(a)]. This does not establish
+(MM), a uniform choice of tolerances across alphabets or input tensors,
+ordinary validity of every previously fixed witness, or a priority claim.
+
+\paragraph{Sources.}
+[1] T. Eto, \href{https://arxiv.org/html/2612.39031v1}{The Integers We Thought We Knew},
+v1, Def.~3.1, Thms.~5.11 and 8.16, Cor.~8.14(c), App.~E.3.
+[2] \href{https://mathcommunity.github.io/oai-math-revised/papers/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf}{Euclidean geometry in the asymptotic spectrum of tensors}, revised text,
+\S2.2, Cor.~3.4, Thm.~4.3 and \S4.4.
+[3] OpenAI, \href{https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026}{Arithmetic tensor geometry}, December 11, 2026, \S4,
+especially the proof of Thm.~4.2 for the first-variation precedent.
+\end{document}

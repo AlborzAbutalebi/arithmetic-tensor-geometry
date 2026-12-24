@@ -1,0 +1,187 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref,microtype}
+\usepackage{xcolor}
+\hypersetup{colorlinks=true,urlcolor=blue!55!black,linkcolor=black}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}\newcommand{\kk}{\mathbb K}\newcommand{\E}{\mathsf E}\newcommand{\G}{\mathsf G}
+\newcommand{\op}{\operatorname}
+\newcommand{\ii}{\mathrm i}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\setlength{\emergencystretch}{2em}
+\begin{document}
+{\small RESEARCH NOTE \hfill 24 DECEMBER 2026}
+\begin{center}
+{\LARGE\bfseries Quantum matrix crossings\\[2pt] and exact geometric prices}\\[7pt]
+{\large A boundary-inverse criterion and a binary example}
+\end{center}
+\textbf{Abstract.} A grid of crossings obtained from a Hopf algebra can be inverted from its boundary using finite-dimensional spaces of words in the inverse matrix coefficients. When these spaces have subexponential dimension, the boundary correction has negligible geometric price relative to the grid area. As an application we show that the rational binary tensor
+\[
+ K=I_2\otimes I_2+2E_{12}\otimes E_{21}+E_{21}\otimes E_{12}
+\]
+has square price $4\log 2$ under every flat, without modularity. Its opposite-pair flattening has rank three with nonsingular matrix annihilators. We prove that neither its orbit nor its orbit closure contains a square-format integral lift of the two opposite wires modulo $2$. This does not settle the binary square lifting conjecture. The algebraic compression underlying the argument is prior work on Hopf-algebra circuits; our application concerns geometric tensor pricing.
+
+\section*{1. Statement and framework}
+Place four named legs $a,a',b,b'$ at $(-1,0),(1,0),(0,-1),(0,1)$, respectively. A gate on $V\otimes W$ is read as a tensor with outputs on $a,b$ and inputs on $a',b'$. Put $p=\dim V$, $r=\dim W$. A binary matrix unit $E_{ij}$ maps $e_j$ to $e_i$. Natural logarithms are used.
+
+We use the rational flats of Eto [1]. Their laws include local restriction monotonicity, tensor-product additivity, trivial-leg insertion, grouping co-located legs, and the wire law $F(\E_d(x,y))=|x-y|\log d$. Translation invariance is [1, Thm.~A.11(c)]. All these laws also hold for a translation-invariant preflat; that is the largest class considered in our proof. Transporting each of the four legs from the centre gives
+\begin{equation}
+ F(U)\leq 2\log p+2\log r.
+\end{equation}
+
+\begin{theorem}[Boundary-inverse criterion]
+Let $H$ be a Hopf algebra over a number field $\kk$, with coproduct $\Delta$, counit $\epsilon$, and antipode $S$. Let $t=(t_{ij})_{i,j=1}^p$ satisfy
+\[
+ \Delta(t_{ij})=\sum_k t_{ik}\otimes t_{kj},\qquad \epsilon(t_{ij})=\delta_{ij},
+\]
+and let $\rho:H\to M_r(\kk)$ be a unital algebra homomorphism. Write $B=(S(t_{ij}))_{ij}=t^{-1}$. Let $C_g$ be the span over $\kk$ of the unit and all words of length at most $g$ in the entries of $B$. Assume $\log\dim C_g=o(g)$. If the rational tensor $U$ is locally equivalent over $\kk$ to the four-leg matrix $G=(\rho(t_{ij}))_{ij}$, then every rational flat satisfies $F(U)=2\log p+2\log r$ at the square.
+\end{theorem}
+
+\newpage
+\section*{2. Boundary correction}
+Wang [2, Sec.~II, Theorem 1 and Eqs.~(3)--(4)] derives a related matrix-product representation for a grid from a bialgebra, with finite-dimensional memory, and discusses polynomial growth for some infinite-dimensional cases. We give the index argument for the inverse, including its use in the price inequality.
+
+Fix $g\geq 1$. Use a $g$ by $g$ array of copies of $U$ at centres $(2i,-2j)$ for $1\leq i,j\leq g$. The two horizontal endpoints of a row lie on its right and left boundaries; the two vertical endpoints of a column lie on its top and bottom boundaries. Intermediate seams are co-located. Gauge each separate cell to $G$ by four invertible maps over $\kk$ and contract matching seam indices. A gauge and seam contraction together are a local linear map on the co-located registers; no price of a nonrational cell is invoked.
+
+Number the columns from left to right, and define
+\[
+ \rho_g=\rho^{\otimes g}\circ\Delta^{(g-1)}:H\longrightarrow M_{r^g}(\kk).
+\]
+Here $\Delta^{(g-1)}$ produces $g$ factors ($g=1$ means the identity). The product of column matrices along one horizontal row is the $p$ by $p$ block matrix
+\[
+ A=(\rho_g(t_{ij}))_{ij}=G^{[1]}G^{[2]}\cdots G^{[g]},
+\]
+where $G^{[i]}$ acts on the horizontal register and vertical register $i$. The equality is the corepresentation equation iterated over the $g$ columns. The order is appropriate because the rightmost column acts first on the horizontal input. Rows are numbered from top to bottom. For $A_\ell$ acting on horizontal register $\ell$ and the common $g$ vertical registers, the grid operator is
+\[
+ M=A_g\cdots A_1,\qquad M^{-1}=A_1^{-1}\cdots A_g^{-1},\qquad
+ A^{-1}=(\rho_g(B_{ij}))_{ij}.
+\]
+Thus the coefficient of $M^{-1}$ taking the horizontal labels $(j_1,\ldots,j_g)$ to $(i_1,\ldots,i_g)$, considered as an operator on the vertical registers, is \emph{exactly}
+\begin{equation}
+ \rho_g(B_{i_1j_1}\cdots B_{i_gj_g}).
+\end{equation}
+No commutation between the entries of $B$ is assumed.
+
+Let $D_g=\dim C_g$. The identity
+\[
+ \Delta(B_{ij})=\sum_k B_{kj}\otimes B_{ik}
+\]
+follows from the antipode identity (or from taking the inverse of $\Delta(t)$). Since $\Delta$ is an algebra map, $\Delta(C_g)\subseteq C_g\otimes C_g$. Equation (2) can therefore be implemented as a linear tensor network along the two adjacent output sides:
+\begin{enumerate}
+\item Scan the left boundary top to bottom, starting with accumulator $c=1\in C_0$. At row $\ell$, the local linear operator takes input $e_{j_\ell}\otimes c$ to
+$\sum_{i_\ell} e_{i_\ell}\otimes c B_{i_\ell j_\ell}$. Its accumulator then lies in $C_\ell\subset C_g$.
+\item Turn around the bottom-left corner. Scan the bottom boundary left to right. At each site except the last use $\Delta(c)=\sum_\nu c_{\nu,1}\otimes c_{\nu,2}$, acting by $\rho(c_{\nu,1})$ on the physical input and passing $c_{\nu,2}$ onward, summed over $\nu$. At the last site act by $\rho(c)$.
+\end{enumerate}
+All auxiliary registers are padded to dimension $D_g$; these instructions are linear maps in a chosen basis of $C_g$. Composition of the maps with the boundary registers of the grid gives exactly (2), hence $M^{-1}M=I$. A shared accumulator between adjacent sites is implemented by contraction with a separate rational wire $\E_{D_g}$. There are $2g-1$ such wires, each of length at most $2$, including the corner of length $\sqrt{2}$.
+
+\newpage
+The result of the corrected grid is the rational tensor consisting of $g$ horizontal $\E_p$ wires and $g$ vertical $\E_r$ wires, all of length $2g$. The source is rational: it is the product of the original $g^2$ cells $U$ and the auxiliary boundary wires. We now justify the use of the number field in the intermediate restriction.
+
+\begin{lemma}[Rational descent for a fixed placed restriction]
+Let $R,T$ be rational tensors on a fixed finite site set, and suppose $R\neq0$ is a restriction of $T$ by local maps over a number field $\kk$. Then $F(R)\leq F(T)$ for every rational preflat.
+\end{lemma}
+\begin{proof}
+Fix a $\Q$-basis $\{\alpha_1,\ldots,\alpha_d\}$ of $\kk$, and a $\Q$-linear functional $\lambda:\kk\to\Q$ with $\lambda(1)=1$. There are $m$ distinct sites after grouping. On the $n$-th tensor powers, write each of the $m$ field-valued local maps as a sum of $d$ rational maps with coefficients $\alpha_h$. Applying $\lambda$ to the resulting expression for the rational tensor $R^{\otimes n}$ gives a sum of at most $d^m$ rational local restrictions of $T^{\otimes n}$, each with rational scalar multiplier. Appending a diagonal tensor of size $d^m$ with its label at every site realizes this sum as a single restriction. Its price is independent of $n$. The product law gives $nF(R)\leq nF(T)+O(1)$; let $n\to\infty$.
+\end{proof}
+
+For our grid $g$ is fixed throughout this descent. Translation invariance for the $g^2$ rational cells, the wire law and the lemma give
+\[
+ 2g^2(\log p+\log r)\ \leq\ g^2 F(U)+2(2g-1)\log D_g .
+\]
+Divide by $g^2$ and then let $g\to\infty$. The error vanishes under the hypothesis $\log D_g=o(g)$. The upper bound (1) completes the proof of Theorem 1.
+
+\section*{3. An explicit rank-three binary gate}
+Use $\kk=\Q(\ii)$, $q=\ii$, and the standard quantum coordinate Hopf algebra $\mathcal O_q(\mathrm{GL}_2)$ [3, introduction, arbitrary nonzero $q$]. Its generator matrix is $t=\begin{pmatrix}u&v\\w&z\end{pmatrix}$, with relations
+\[
+ uv=qvu,\quad uw=qwu,\quad vz=qzv,\quad wz=qzw,\quad
+ vw=wv,\quad uz-zu=(q-q^{-1})vw.
+\]
+Adjoin the inverse of the central quantum determinant $D=uz-qvw$. The coproduct is the corepresentation formula of Theorem 1, and the inverse matrix is
+\[
+ t^{-1}=D^{-1}\begin{pmatrix}z&-q^{-1}v\\-qw&u\end{pmatrix}.
+\]
+These identities use only the defining relations and the quantum determinant; no generic-parameter representation theorem is used. At $q=\ii$, take
+\[
+ \rho(u)=E_{12},\qquad \rho(v)=\rho(w)=Z=\op{diag}(1,\ii),
+ \qquad \rho(z)=2\ii E_{21}.
+\]
+Direct multiplication gives $E_{12}Z=\ii ZE_{12}$ and $ZE_{21}=\ii E_{21}Z$. Also $[\rho(u),\rho(z)]=2\ii(E_{11}-E_{22})=2\ii Z^2$ and $\rho(D)=\ii I_2$. All defining relations and invertibility of $D$ follow, so this is a representation.
+
+\newpage
+Flip the two horizontal output labels of $G=(\rho(t_{ij}))$ by the matrix $P=\begin{pmatrix}0&1\\1&0\end{pmatrix}$, then multiply the vertical output by $Z^{-1}$. This gives a rational locally equivalent tensor:
+\[
+ (P\otimes Z^{-1})G
+ = \begin{pmatrix}I_2&2E_{21}\\E_{12}&I_2\end{pmatrix}
+ = K.
+\]
+For the required dimension bound, every inverse matrix entry is a scalar times a generator times $D^{-1}$. Words of length $m$ in them can therefore be written with a central factor $D^{-m}$ times words of length $m$ in $u,v,w,z$. Such words are spanned by the ordered monomials $u^a v^b w^c z^d$ of total degree $m$: reorder adjacent inverted pairs using the displayed relations, including $zu=uz-(q-q^{-1})vw$. Each replacement strictly decreases lexicographic order in $u<v<w<z$ at fixed length, so the process terminates. Independence of these monomials is not required. Consequently
+\[
+ \dim C_g\leq\sum_{m=0}^g\binom{m+3}{3}=\binom{g+4}{4}.
+\]
+Theorem 1 applies to $K$, proving $F(K)=4\log2$ for every flat. Section 5 gives a stronger, constant-memory boundary correction specific to this representation.
+
+\section*{4. Why this is not a square lifting example}
+Write $O$ for the opposite-pair flattening across $(a,a')\mid(b,b')$, and $D_\perp$ for the determinant of the transverse operator flattening $(a,b)\mid(a',b')$. Use ordered matrix coordinates $11,12,21,22$. For $K$,
+\[
+ O=\begin{pmatrix}1&0&0&1\\0&0&2&0\\0&1&0&0\\1&0&0&1\end{pmatrix},
+ \qquad D_\perp=-1.
+\]
+This has rank three and both matrix annihilators are proportional to $\op{diag}(1,-1)$, hence invertible. For an opposite flattening of rank at most three, put $C=\op{adj}(O)$ and define
+\[
+ I=C_{11}C_{44}-C_{12}C_{43}-C_{21}C_{34}+C_{22}C_{33}.
+\]
+If $O$ has rank three, $C=xy^{\mathsf T}$ has rank one, and $I=\det(\op{mat} x)\det(\op{mat} y)$ in binary matrix coordinates (zero when the rank is at most two). Under four invertible local binary maps with product of determinants $\delta$, $O$ transforms as $LOR^{\mathsf T}$ with $L,R$ each a Kronecker product. Its adjugate transforms as $\delta^2 R^{-\mathsf T} C L^{-1}$. The two matrix determinant forms scale by inverse products of the corresponding two local determinants. Thus $I$ scales by $\delta^3$, while $D_\perp$ scales by $\delta^2$.
+
+For this $K$ the adjugate gives $I=4$, so the polynomial identity
+\[
+ I^2+16D_\perp^3=0
+\]
+holds on its local orbit and its algebraic closure. It excludes any orbit-closure limit with rank at most two and $D_\perp\neq0$, including the nonzero-entry weighted diagonal crossings of [1, Thm.~7.8]. Moreover, if an integral $U$ reduces modulo $2$ to the two straight binary wires, its opposite flattening has rank one modulo $2$, so all three-row minors are divisible by $4$ (subtract row multiples using an odd pivot, working over $\mathbb Z_{(2)}$). Hence $I$ is divisible by $16$, whereas $D_\perp$ is odd. Their two terms in the polynomial identity have incompatible $2$-adic valuations. No such integral $U$ belongs to the orbit closure. The exact square lift problem, in particular $W'_2$ of [1], is not solved here.
+
+\newpage
+\section*{5. A constant-memory refinement}
+There is a smaller representation-specific accumulator. The following refinement was supplied and checked in the independent AI review.
+
+Write $\phi_h=\rho^{\otimes h}\circ\Delta^{(h-1)}$ for $h\geq1$ and $\phi_0=\epsilon$. Let $V_h=\phi_h(H)\subseteq M_{2^h}(\kk)$, an algebra, and set $J=\op{diag}(1,-1)$, $J_h=J^{\otimes h}$ (with $J_0=1$).
+
+We claim $\dim V_h\leq32$ for every $h$. At $q=\ii$ the two terms of $\Delta(t_{ij})=t_{i1}\otimes t_{1j}+t_{i2}\otimes t_{2j}$ anticommute by the row and column $q$-commutations. Thus
+\[
+ \Delta(t_{ij}^2)=\sum_k t_{ik}^2\otimes t_{kj}^2.
+\]
+The $2$ by $2$ matrix of the four operators $\rho(t_{ij}^2)$ is $\begin{pmatrix}0&J\\J&0\end{pmatrix}$. Iterating gives
+\[
+ \phi_h(t_{ij}^2)=(P^h)_{ij}J_h.
+\]
+Moreover $J\rho(t_{ij})J=(-1)^{1+i+j}\rho(t_{ij})$. Expanding the iterated coproduct in paths of $h$ matrix entries, intermediate indices occur in pairs in the sign exponent. Therefore
+\[
+ J_h\phi_h(t_{ij})J_h=(-1)^{h+i+j}\phi_h(t_{ij}).
+\]
+The quantum determinant is group-like and $\rho(D)=\ii I$, so $\phi_h(D)=\ii^h I$.
+
+Use the ordered-monomial spanning argument of Section 3 on the generators and central $D^{-1}$. For fixed $h$, each even power of an evaluated generator reduces to zero, the identity, or $J_h$. Move these $J_h$ factors to the left using the conjugation identity; $J_h^2=I$. The determinant contributes a scalar. Hence every element of $V_h$ is spanned by the at most $32$ matrices
+\[
+ J_h^\eta
+ \phi_h(u)^\alpha \phi_h(v)^\beta \phi_h(w)^\gamma
+ \phi_h(z)^\delta,\qquad
+ \eta,\alpha,\beta,\gamma,\delta\in\{0,1\}.
+\]
+The $h=0$ bound is immediate.
+
+Modify the boundary inverse construction as follows. During the left-boundary scan, use the accumulator $V_g$ rather than $C_g$, initially $I$, multiplying on the right by $\phi_g(B_{ij})$ according to each horizontal input and output. This produces the matrix in (2). During the bottom-boundary scan, use the concrete inclusion
+\[
+ V_h\subseteq M_2(\kk)\otimes V_{h-1},
+\]
+which follows directly from $\phi_h=(\rho\otimes\phi_{h-1})\Delta$. Dividing an operator in $V_h$ into its first-register matrix and its remaining-register operator is a linear operation. Apply its first component to the current physical index and send the second onward in the accumulator $V_{h-1}$, using the last scalar factor at the end. This implements exactly the same boundary inverse with dimension at most $32$ on each auxiliary edge. Pad each such edge to $32$, so the total auxiliary price is at most
+\[
+ 2(2g-1)\log32=O(g).
+\]
+All field descent and geometric placement arguments remain as before. The improvement concerns the finite-grid overhead, not the scope of the square-price result. The absence of an integral modulo-$2$ lift proved in Section 4 remains unchanged.
+
+{\small\textbf{References.}} {\small
+[1] T.~Eto, \emph{The Integers We Thought We Knew}, \href{https://arxiv.org/html/2612.39031v1}{arXiv:2612.39031v1}, \S7 and App.~A.\\
+{[2]} Z.~Wang, \emph{Hopf algebras and solvable unitary circuits}, Phys. Rev. B 111, 104315 (2025), \href{https://arxiv.org/abs/2409.17215}{arXiv:2409.17215}, Sec.~II.\\
+{[3]} M.~Domokos, R.~Fioresi, T.~H.~Lenagan, \emph{Orbits for the adjoint coaction on quantum matrices}, \href{https://arxiv.org/abs/math/0207207}{arXiv:math/0207207}.\\
+\emph{AI-checked research; no human referee, publication, or claim of literature priority.}}
+\end{document}
+

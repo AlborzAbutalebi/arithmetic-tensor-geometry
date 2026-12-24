@@ -1,0 +1,116 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor,hyperref,enumitem}
+\definecolor{ink}{HTML}{183B44}\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}\newtheorem{corollary}{Corollary}
+\newcommand{\E}{\mathbb E}\newcommand{\R}{\mathbb R}\newcommand{\Per}{\mathrm{per}}
+\newcommand{\conv}{\operatorname{conv}}\newcommand{\HH}{\mathrm H}
+\setlength{\emergencystretch}{1em}
+\begin{document}
+\begin{center}{\small\color{ink}\textsc{Arithmetic tensor geometry \quad / \quad research note}}\\[9pt]
+{\LARGE A laminar Crofton certificate}\\[3pt]
+{\Large for the three-term square tensor}\\[5pt]
+{\small 24 December 2026 \quad$\cdot$\quad AI-assisted derivation and internal check; not peer reviewed}
+\end{center}
+\begin{abstract}\noindent
+The usual line-cut measure for Euclidean distance can be coupled on a square in triples of disjoint chords, with one cut isolating each label type and one cut separating both. Averages of noncrossing upper quantum functionals then calibrate every diagonal tensor in the square by its Euclidean half-perimeter, yet assign the three-term crossed tensor the entropy price \(2.364153\ldots\). The certificate permits arbitrary local linear maps, internal auxiliary sites and exactly returned catalysts. It also bounds net extraction with exterior consumed diagonal resources if all charged outputs stay in the square. This is an obstruction to a class of certificates, \emph{not} the value of a planar flat.
+\end{abstract}
+\section{Statement and conventions}
+Let \(D\) have corners \(a=(-1,0),a'=(1,0),b=(0,-1),b'=(0,1)\), the placement of Eto [1, \S7]. For a binary pair \((i,j)\), write \([ij]=e_i(a)e_i(a')e_j(b)e_j(b')\), suppressing tensor symbols. Let
+\[
+ S=\{(0,1),(1,0),(1,1)\},\qquad T_0=\sum_{(i,j)\in S}[ij].
+\]
+For a finite placed set \(A\), \(\Delta_A(q)=\sum_{s=1}^q\bigotimes_{v\in A}e_s(v)\) is its diagonal (GHZ) tensor; the half-perimeter of a segment means its length and that of a point is zero. We use natural logarithms throughout. Put
+\[
+ w=2\sqrt2,\qquad \alpha=w-2,\qquad\beta=4-w,\qquad
+ L=\max_{P\in\mathcal P(S)}\{\alpha[\HH(P_X)+\HH(P_Y)]+\beta\HH(P)\}.
+\]
+\begin{theorem}\label{th}
+There is a functional \(Q_D\) on nonzero complex tensors with finitely many sites in \(D\). It is monotone under local linear maps, additive on tensor products, and invariant under regrouping at coincident sites. It satisfies
+\[
+ Q_D(\Delta_A(q))=\tfrac12\Per(\conv A)\log q,\qquad Q_D(T_0)=L.
+\]
+If \(U\) has dimension \(q\) on each of the four corners and \emph{both} adjacent-pair flattenings have full rank \(q^2\), then \(Q_D(U)=4\log q\). In particular, this applies to crossed tensors \(\sum c_{ij}[ij]\) with every \(c_{ij}\ne 0\).
+For any nonempty finite bipartite support \(G\) and any coefficient matrix having \emph{exactly} that support, the same formula holds with \(G\) in place of \(S\):
+\[
+ Q_D\left(\sum c_{ij}[ij]\right)
+ =\max_{P\in\mathcal P(G)} \big\{\alpha(\HH(P_X)+\HH(P_Y))+\beta\HH(P)\big\}.
+\]
+\end{theorem}
+The statement concerns this particular functional (set \(Q_D(0)=0\) by convention). It does not assume or assert a direct-sum law. Previous four-terminal versions did not show that the same calibration survives inserting arbitrary internal sites.
+\newpage
+\section{Coupling the Euclidean chords}
+In unit-square coordinates, parameterize unoriented lines by their normal angle \(\theta\in[0,\pi)\) and signed offset \(\rho\), with intensity \(d\theta\,d\rho/2\). The intensity separating two points is their distance, by integrating their projected displacement. The lines separating a finite set have total measure half its convex-hull perimeter: integrate the projected width, or sum absolute projected displacements along the polygon boundary, whose total variation is twice its width.
+\begin{lemma}\label{lem}
+A random noncrossing triple of chords exists, consisting of two corner cuts at adjacent corners and one opposite-edge cut. Giving the two corner cuts weight \((2-\sqrt2)\) each and the opposite-edge cut weight \(2(\sqrt2-1)\), the expected weighted counting measure is the full Crofton measure of lines meeting the unit square.
+\end{lemma}
+\begin{proof}
+Begin with two adjacent bottom corners and a bottom-to-top chord. For the left corner write its endpoints as \((u,0),(0,v)\); put the opposite chord endpoints at \((s,0),(t,1)\). Changing variables from angle and offset gives the densities
+\[
+ \tfrac12\,\frac{uv\,du\,dv}{(u^2+v^2)^{3/2}},\qquad
+ \tfrac12\,\frac{ds\,dt}{(1+(s-t)^2)^{3/2}},\quad 0<u,v,s,t<1 .
+\]
+Indeed the Jacobian for intersections on edges of unit tangents \(e_1,e_2\) is
+\(|(n\cdot e_1)(n\cdot e_2)|/\ell\) for segment length \(\ell\) and unit normal \(n\). Writing \(d(x)=x/\sqrt{1+x^2}\), the two first-coordinate marginal densities, \emph{conditioned on class}, are
+\[
+ f(u)=\frac{1-d(u)}{A},\qquad
+ g(s)=\frac{d(s)+d(1-s)}{B},\qquad A=2-\sqrt2,\quad B=2(\sqrt2-1).
+\]
+Their respective unconditioned class masses are \(A/2,B/2\). We claim \(F_f\ge F_g\) for their distribution functions. In fact, differentiating \(f/g\), the required decreasing-ratio inequality reduces to
+\[
+ \frac{d'(s)}{1-d(s)}=\frac{\sqrt{1+s^2}+s}{1+s^2}\ \ge 1
+ \ \ge\frac{d'(1-s)}{1+d(1-s)}.
+\]
+For equal integrals a decreasing ratio implies the CDF ordering (the densities cross at most once, from above).
+Draw \((s,t)\) from its conditional joint law. Take
+\[
+ u=F_f^{-1}(F_g(s))\le s,\quad
+ u'=F_f^{-1}(F_g(1-s))\le 1-s .
+\]
+Because \(g\) is symmetric, \(u,u'\) each have density \(f\). Conditional on their first coordinates, sample \(v,v'\) with densities proportional to \(uv/(u^2+v^2)^{3/2}\) and its primed analogue. Join \((u,0)\) to \((0,v)\) and \((1-u',0)\) to \((1,v')\). The first chord lies on the left and the second on the right of the bottom-to-top chord (the endpoint order on the boundary is noninterlacing). Thus their interiors are disjoint.
+Apply a uniformly random dihedral symmetry. Each particular corner class now occurs with probability \(1/2\), with its correct conditional law; likewise each of the two opposite-edge classes occurs with probability \(1/2\). Multiplying by \(A\) or \(B\) restores the Crofton class masses.
+\end{proof}
+\newpage
+\section{The quantum functional and its evaluation}
+Map the unit square to \(D\) by a similarity of scale \(\sqrt2\). The two corner-chord weights become \(\alpha\), the opposite-edge weight \(\beta\), and \(2\alpha+\beta=w\). In each triple one corner chord isolates one of \(a,a'\) \emph{among the four terminals}, and the other isolates one of \(b,b'\). The opposite-edge chord puts one terminal of each label type on either side. Interior sites may occur on either side of every cut.
+For any finite set of sites augment it by the corners, adding one-dimensional legs as needed. Almost surely no site lies on a chosen chord. The three induced bipartitions \(b_1,b_2,b_3\) are noncrossing: two disjoint line cuts of a convex square leave at least one of their four open side-intersections empty in the square. Weight these partitions by \(\vartheta=(\alpha,\alpha,\beta)/w\). Let \(F^\vartheta\) be the noncrossing upper quantum functional; by Vrana--Zuiddam [2, Thm.\ 6.8] it is a spectral point bounded by the weighted geometric mean of the three flattening ranks. Further, the entropy expression of the lower quantum functional is a lower bound on \(\log F^\vartheta\) [3]. In particular, for every locally filtered normalized state \(\psi\),
+\[
+ \sum_\ell\vartheta_\ell \HH(\rho_{b_\ell}(\psi))
+ \le\log F^\vartheta(t)\le\sum_\ell\vartheta_\ell\log\operatorname{rank}_{b_\ell}(t).
+\]
+The conversion to natural logarithms applies on both sides. Define \(Q_D(t)=w\E\log F^\vartheta(t)\). Only finitely many partitions of the chosen sites occur, ensuring measurability. Each outcome is monotone and its logarithm additive on products. Adding trivial sites does not change the value: the cut Schur projectors defining the upper functional act on canonically identical tensor spaces after adjoining dimension-one factors. Complementary orientations give the same projection on simultaneous tensor powers, and repeating a cut combines its weight. Regrouping co-located legs likewise preserves each cut space. These facts let one use a common set of sites for every comparison and product.
+For \(\Delta_A(q)\) each split of \(A\) has log rank and normalized-state entropy both \(\log q\), and unsplit cuts have both zero. Lemma~\ref{lem} and Crofton give the first formula in Theorem~\ref{th}. 
+\paragraph{Determinant calibration.}
+Fix one outcome and its mixed cut \(AB\mid CD\), writing \(A,B,C,D\) here for the four local vector spaces. Set \(N=q^2\). Choose nonzero top volume covectors of \(A\otimes B\) and \(C\otimes D\). Their product is a linear test on \(U^{\otimes N}\) whose evaluation is a nonzero constant times \(\det(U_{AB|CD})\). As a functional on the \(N\)-fold factors at \(A\), it transforms by the character \(\det_A^{q}\) under substitution of \(g_A\in{\rm GL}(A)\), since \(\det(g_A\otimes I_B)=\det(g_A)^q\); the same holds for the other three single sites. Thus the test vanishes outside the rectangular Schur isotypic \((q,\ldots,q)\) (with \(q\) rows) at each single site, and outside the exterior isotypic \((1^N)\) of the mixed side. This follows directly from Schur--Weyl duality: the only irreducible polynomial module pairing equivariantly to \(\det^q\) is that character itself. For the two selected singleton cuts and mixed cut these compatible projectors commute on simultaneous tensor powers [2, \S6.6]. Their product on \(U^{\otimes N}\) is therefore nonzero. In the defining partition formula [2, \S6.7] their normalized row lengths are uniform on \(q,q,q^2\) outcomes. This matches all three flattening-rank upper bounds, giving \(w\log F^\vartheta(U)=(2\alpha+2\beta)\log q=4\log q\). The second mixed determinant covers the second chord orientation. For a full-support crossed tensor both mixed matrices are diagonal up to permutations; their nonzero entries need not have equal magnitudes.
+\newpage
+\section{A support formula independent of coefficients}
+Write \(G=\{(i,j):c_{ij}\ne0\}\). We prove the general formula of Theorem~\ref{th}, which yields \(L\) for \(G=S\). Since all nontrivial sites are the four corners, every realized functional restricts to the four-site noncrossing upper quantum functional for the induced two singleton cuts and one mixed cut. This follows from the dimension-one argument in the preceding section.
+\paragraph{Upper bound.} Expand \(T_C^{\otimes n}\) as the sum of at most \((n+1)^{|G|}\) joint-type blocks. A joint type \(P\) records the empirical counts of each \((i,j)\) in the word pair. The two singleton cut ranks are at most \(\exp(n\HH(P_X))\) and \(\exp(n\HH(P_Y))\), and the mixed cut rank is at most \(\exp(n\HH(P))\): count single words of a given type or ordered word pairs of a joint type. A tensor sum is a restriction of the legwise direct sum, so ordinary spectral additivity bounds \(F^\vartheta(T_C)^n\) by the polynomial prefactor times the largest of these weighted geometric means. Taking \(n\)-th roots gives the stated upper bound on \(w\log F^\vartheta(T_C)\). Joint-type blocks need not be obtainable by local projections for this direction.
+\paragraph{Lower bound.} Fix a rational joint law \(P\) on \(G\) and take \(n\) through multiples of its denominator. On both \(X\)-legs project to the word type \(P_X\), and on both \(Y\)-legs project to \(P_Y\). This \emph{is} a local restriction. Its output \(V\) uses all ordered pairs of words of the given margins whose letters lie in \(G\). Every compatible word pair has one nonzero coefficient, so there is no cancellation. At a singleton cut its rank is the size of the corresponding marginal type class: each word occurs, by permuting the positions of one compatible pair. At a mixed cut the matrix is diagonal up to permutations, with rank the number of compatible pairs. That number includes all joint-type-\(P\) pairs. Consequently those three ranks are at least the three corresponding entropy exponentials above divided by factors polynomial in \(n\) (the elementary multinomial type bounds).
+We need simultaneous control, not merely three separate lower bounds. Compress each local space to its marginal type class. The finite signed permutation group generated by simultaneous coordinate permutations on all four legs and arbitrary diagonal signs on the \(X\)-words paired on the two \(X\)-legs (and likewise on \(Y\)) fixes \(V\). Indeed simultaneous permutations do not change a product coefficient, and every sign occurs twice. Its action on each marginal type class is irreducible: the diagonal signs distinguish its one-dimensional coordinate lines, and the permutations act transitively on them.
+For four sites and noncrossing cuts the product \(w_\vartheta\) of flattening ranks to their weights agrees on jointly irreducible tensors with a spectral point \(f\) [2, Prop.\ 6.1 and Thm.\ 2.4]. Moreover \(f(t)\le w_\vartheta(t)\): its defining supremum uses \(w_\vartheta(z)^{1/k}\) with \(z\le t^{\otimes k}\), and ordinary ranks are monotone and multiplicative. By maximality in [2, Thm.\ 6.8], \(f\le F^\vartheta\le w_\vartheta\). Hence \(F^\vartheta(V)=w_\vartheta(V)\). Monotonicity under the marginal-type projection, then \(n\)-th roots, give the lower entropy bound for \(P\). Density of rational laws and continuity finish the calculation without any assumption on signs, phases or relative magnitudes.
+\newpage
+\section{Network consequence and scope}
+For a product \(N=\bigotimes_h\Delta_{A_h}(q_h)\) define
+\[
+ c(N)=\sum_h\frac{\Per(\conv A_h)}{2}\log q_h .
+\]
+Over a finite set of sites, allow exact local linear restrictions, with no sign, positivity, cancellation, or operator-rank condition. Identity-returned catalysts may be arbitrary nonzero tensors.
+\begin{corollary}
+If a protocol makes
+\[
+ T_0^{\otimes n}\otimes N_{\rm in}\otimes K
+ \longrightarrow  N_{\rm out}\otimes K
+\]
+with all charged output sites in \(D\), then \(c(N_{\rm out})-c(N_{\rm in})\le nL\), even if intermediate sites, consumed GHZ resources, or the catalyst lie outside \(D\). One may include any original-corner tensor covered by the determinant clause on either side, assigning it its \(Q_D\)-charge \(4\log q\).
+\end{corollary}
+\begin{proof}
+For sites in \(D\), apply the theorem, then cancel \(Q_D(K)\). In the general case project all sites by nearest-point projection \(\Pi\) onto \(D\), then group legs at coincident images. Ordinary local restrictions remain restrictions, since one can tensor the original local maps when sites merge. A GHZ tensor regrouped this way is locally equivalent to one on its distinct projected sites: \(e_s\mapsto e_s^{\otimes m}\) has a linear left inverse. The case of a single projected site costs zero. Projection fixes the four corners and every charged output.
+It remains to bound the cost of a projected input hyperedge. For \(C=\conv A\), rotate the square so that \(\Pi\) is coordinate clamping. Along the ray \(x+tu\) for \(t\ge0\), the scalar \(u\cdot\Pi(x+tu)\) is nondecreasing. Following the ray to \(\partial C\) proves \(\conv\Pi(C)\subseteq\conv\Pi(\partial C)\), by testing all support directions. Projection is 1-Lipschitz, so the closed loop \(\Pi(\partial C)\) has length at most \(\Per(C)\). Its convex hull has perimeter at most its length: in any direction the loop's total projected variation is at least twice its width; integrate in direction. This proves \(\Per(\conv\Pi A)\le\Per(C)\); for a segment trace its length in both directions. The common projected catalyst cancels regardless of its price.
+\end{proof}
+The symmetry \(X\leftrightarrow Y\) and strict entropy concavity reduce \(L\) to a scalar optimization: \(P_{01}=P_{10}=t,\ P_{11}=1-2t\). Its unique maximizer satisfies \(\alpha\log((1-t)/t)+\beta\log((1-2t)/t)=0\); \(t\simeq0.37174539\) and \(L\simeq2.36415319\) nats. The inequality is a ceiling on \emph{net extraction certificates} of the stated kind, not a construction achieving that rate, not a bound from above on the value of every flat, and not a statement about exterior net outputs or arithmetic degeneration.
+\paragraph{Primary sources.}
+[1] T. Eto, \emph{The Integers We Thought We Knew: Arithmetic Tensor Geometry through the Proofs of Alp\"oge and OpenAI}, \href{https://arxiv.org/abs/2612.39031}{arXiv:2612.39031v1}, \S7, 2026.\par
+\noindent[2] P. Vrana and J. Zuiddam, \emph{The asymptotic spectrum of tensors is connected}, arXiv:2611.34664v1 (2026). \href{https://arxiv.org/html/2611.34664v1}{Full text}.\par
+\noindent[3] M. Christandl, P. Vrana and J. Zuiddam, \emph{Universal points in the asymptotic spectrum of tensors}, \href{https://arxiv.org/abs/1709.07851}{arXiv:1709.07851}, \S3.
+\end{document}

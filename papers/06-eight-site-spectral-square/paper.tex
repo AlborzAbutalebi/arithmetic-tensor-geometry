@@ -1,0 +1,121 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black,citecolor=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathrm{EPR}}
+\newcommand{\G}{\mathcal G}
+\newcommand{\As}{\mathsf A}
+\newcommand{\p}{\varphi}
+\newcommand{\T}{\mathcal T}
+\title{Removing the centre from a uniform spectral square test}
+\author{Research note}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A nine-site spectral test of Eto includes a site at the centre of a square and two lower bounds on inner diagonals. We show that an eight-site test with only upper bounds is equivalent after allowing a uniform change in tolerance. The key is that the fixed sum of the outer diagonals forces equality in the CAT(0) quadrilateral inequality in the zero-error limit. A midpoint in a spectral extension then recovers the centre without changing normalized prices of any of the old tensors. This reduces the hypotheses of the test; it neither proves its general arithmetic lower bound nor decides the all-witness question in Eto's Corollary~8.17.
+\end{abstract}
+
+\section{The comparison}
+Let $V=\{(-1,0),(0,-1),(1,0),(0,1)\}$, let $B=8V+(0,-3)$, and put $J=V\cup B$, $J^+=J\cup\{O\}$, with $O=(0,0)$. Write $b_1,\ldots,b_4$ for the vertices of $B$ in cyclic order. Call all pairs except $\{b_1,b_3\}$ and $\{b_2,b_4\}$ \emph{tested pairs}. Thus the two inner diagonals are tested pairs. There are $26$ tested pairs in $J$ and $34$ in $J^+$.
+
+A spectral point here is an \emph{ordinary additive} Strassen spectral point of rational tensors on a fixed finite set of parties: a unital semiring homomorphism to $\R_{\ge0}$ monotone for restriction. For distinct sites $x,y$, $\E_r(x,y)$ shares one common label of size $r$ at the two sites and has trivial legs elsewhere. Set
+\[
+ d_\p(x,y)=\log_2\p(\E_2(x,y)),\quad
+ t_\p=\frac{d_\p(b_1,b_3)+d_\p(b_2,b_4)}{32}.
+\]
+Only points with $t_\p>0$ are used. Write $\widehat d_\p=d_\p/t_\p$ and $H_\p(T)=(\ln\p(T))/t_\p$ for $T\ne0$. Define $\G_8(h)$ by
+\[
+ \widehat d_\p(x,y)\le (1+h)|x-y|
+       \qquad\text{for each tested pair in }J .
+\]
+Define $\G_9(v)$ by the corresponding bounds on $J^+$ and by
+$\widehat d_\p(x,x')\ge 2(1-v)$ for each pair of opposite inner vertices. This last set is the additive part of Eto's $\Gamma_v$ \cite[\S8.3]{eto}.
+
+\begin{theorem}\label{main}
+For each $v>0$ there exists $h>0$ such that every $\p\in\G_8(h)$ admits a $\psi\in\G_9(v)$ satisfying
+\[
+ H_\psi(T\text{ with a trivial ninth leg})=H_\p(T)
+ \qquad\text{for every nonzero tensor on }J.
+\]
+The same assertion holds at $h=v=0$. Conversely, each $\psi\in\G_9(v)$ yields a $\p\in\G_8(v)$ with this equality, for every $v\ge0$.
+\end{theorem}
+This is a simultaneous statement about all tensor prices for each point. It is not an assertion that $\psi$ takes the identical unnormalized values or that $h=v$ works.
+
+\section{Rigidity of the marked square}
+\begin{lemma}\label{geometry}
+Mark $J$ in a complete CAT(0) space, using $d$ for its distance. Suppose the outer diagonal lengths sum to $32$ and the tested distances do not exceed their Euclidean values. Then the eight marks and the midpoint $m$ of the two marks $(0,\pm1)$ have exactly the pairwise distance matrix of the nine Euclidean model sites.
+
+More generally, given $\rho>0$, there is $h>0$ such that replacing the tested upper bounds by $(1+h)|x-y|$ ensures that the resulting marked nine-point distance matrix differs entrywise from the model by less than $\rho$.
+\end{lemma}
+\begin{proof}
+For the two outer diagonals of lengths $u,w$, Cauchy--Schwarz and the CAT(0) quadrilateral inequality give
+\[
+ 512=\tfrac12(u+w)^2\le u^2+w^2\le
+ \sum_{i=1}^4 d(b_i,b_{i+1})^2\le 4(8\sqrt{2})^2=512
+ \quad (b_5=b_1).
+\]
+Equality forces $u=w=16$ and every side to have length $8\sqrt2$. These six distances give a convex Euclidean square $C$ by rectangle filling \cite[\S4.4]{egt}. Here is a metric justification of that step. If $m_0$ is the midpoint of one outer diagonal, squared-distance convexity bounds its distances to the other two corners by $8$ each; their distance is $16$, so $m_0$ is the common diagonal midpoint. At $m_0$ the angle between any two adjacent corner rays is at most its comparison angle $\pi/2$. Opposite rays have angle $\pi$, and the triangle inequality for angles therefore forces each adjacent angle to equal $\pi/2$. The CAT(0) flat triangle lemma \cite[II.2]{bh} now fills each triangle formed by $m_0$ and adjacent corners.
+
+For detail, let the outer square have consecutive corner names $A,B,C',D'$ and side length $l$. Write $E_s=[A,B]_s$, $F_s=[D',C']_s$ for constant-speed segments, $0\le s\le1$. The flat triangles just proved give the model distances from $E_s,F_s$ to $m_0$. Squared-distance convexity along $AB$ gives Euclidean upper bounds for $d(E_s,C')$, $d(E_s,D')$; applying the same inequality along $AC'$ or $BD'$ with third point $E_s$ and midpoint $m_0$ gives the matching lower bounds. The same holds with the two sides interchanged. Thus distances from each $E_s,F_s$ to every corner are exact. Convexity gives $d(E_s,F_s)\le l$, and the quadrilateral inequality on $A,E_s,F_s,D'$ gives the reverse. For fixed $0<s<1$,
+$d(E_s,F_t)^2-l^2(t-s)^2-l^2$ is convex in $t$ and vanishes at $0,s,1$, hence is identically zero. This recovers all distances between the two interpolated sides (including endpoints by continuity). For $s<t$, the four points $E_s,E_t,F_t,F_s$ have the model distances of a rectangle of width $(t-s)l$ and height $l$. The same argument for a rectangle, replacing the side lengths by its width and height, gives all cross distances on the opposite vertical segments. Indeed at its common midpoint the adjacent comparison angles alternate between $\theta$ and $\pi-\theta$; each adjacent pair sums to $\pi$, so the angle and flat-triangle argument is unchanged. Interpolating the vertical segments thus gives an isometric copy of the filled square. Its image is convex by uniqueness of geodesics.
+
+For any inner mark $y$, write $z$ for its coordinate in $C$, not yet known to coincide with $y$. Let $P$ be the metric projection of $y$ onto $C$. For each vertex $a$ of $C$,
+\[
+ d(y,P)^2+|P-a|^2\le d(y,a)^2\le |z-a|^2.
+\]
+The first inequality follows by applying CAT(0) squared-distance convexity to the segment from $P$ to $a$ and using minimality of $P$. The second is a tested upper bound. The four inner coordinates lie in $C$: in the model $C=\{(s,t):|s|+|t+3|\le 8\}$. Choose $\lambda_a\ge0$ with $\sum\lambda_a=1$ and $\sum\lambda_a a=z$. Multiplying the inequalities by $\lambda_a$ and summing yields
+$d(y,P)^2+|P-z|^2\le0$. Thus $y=z$. The indicated midpoint is now $O$.
+
+If the uniform approximation assertion fails, take $h_n\downarrow0$ and normalized counterexample configurations. Base them at $b_1$. All nine marks stay at uniformly bounded distance from this basepoint: the exceptional outer diagonals are bounded by $32$, and $m_n$ is on a segment with bounded endpoints. Their images in a pointed metric ultralimit lie in a CAT(0) space, and the image of the sequence $m_n$ is the midpoint of the limiting vertical pair. Here only the metric spaces are passed to a limit. The CAT(0) property follows by taking geodesics pointwise in the ultralimit and passing the squared-distance convexity inequality to the limit. By the exact result, every limiting distance is its prescribed model value. Since there are finitely many distances, at least one of them must have error at least $\rho$ along the ultrafilter if each configuration is a counterexample. This is a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The price-space results of \cite[\S2.2, Cor.~3.4, Thm.~4.3]{egt} give a complete geodesic CAT(0) spectral space containing the eight-site point, after identifying zero-distance labels, preserving its prices on every old placement. Rescale all lengths and all base-two prices by $1/t_\p$. Binary wire prices in this space are then the normalized distances, and the outer diagonal sum is $32$.
+
+Choose the midpoint from Lemma~\ref{geometry}. In the exact case its entire distance matrix is the model's. For $v>0$ choose $\rho$ strictly less than both half the shortest model distance between distinct labels and $v$ times that shortest distance. The lemma supplies an $h$ independent of the spectral point. All nine labels are then distinct, all required upper bounds hold, and both required inner lower bounds hold. This step also justifies viewing the restricted frame as nine \emph{distinct} parties even if some labels were a priori allowed to coincide.
+
+By the finite-set axiom of a spectral space \cite[\S2.2]{egt}, its base-two prices on these nine sites are $c\log_2\psi$ for one ordinary spectral point $\psi$ and a single $c>0$. The normalized ambient outer diagonal sum is $32=32c\,t_\psi$, so $t_\psi=1/c$. On every padded old tensor, $c\log_2\psi=\log_2\p/t_\p$. Multiplication by $\ln2$ gives the claimed simultaneous equality.
+
+Conversely, pad eight-site tensors by a trivial ninth leg and evaluate by $\psi$, calling this evaluation $G$. In general $G$ is \emph{not} additive, since direct sum separates blocks at different sets of sites. The subset-normalization result of \cite[\S2.2]{egt} gives $\p=G^{1/e}$ as an ordinary spectral point on $J$, where $e=\log_2G(\Delta_J(2))$ and $\Delta_J(2)$ shares a binary label across all eight sites. Here $e>0$: if $e=0$, every nonzero old tensor has value $1$ under $G$, contrary to the positive outer diagonal sum. Dividing by $t_\p=t_\psi/e$ cancels this power for both prices and distances. Dropping ninth-site constraints leaves all tested eight-site upper bounds.
+\end{proof}
+
+\section{What follows for the arithmetic test}
+For a finite alphabet $Q$ let $q=|Q|$, and let $X_Q$ be the tensor product of the two $q$-dimensional EPR pairs on opposite inner vertices. For real $k$, call $D,Z$ admissible if they are respectively rational and integral four-leg tensors on this alphabet and
+\[
+  |X_Q/2-D-Z|\le q^{-6},\qquad |D|\le q^k
+\]
+entrywise. We may take $q\ge2$, which forces $D\ne0$. Let $\As_8$ denote the following statement: for each $\varepsilon>0$ there is $h>0$ such that for each real $k$ there is $q_0$ such that, for all $q\ge q_0$, all admissible $D,Z$ and all $\p\in\G_8(h)$,
+\[
+                   H_\p(D)\ge(4-\varepsilon)\ln q .
+\]
+Define $\As_9$ likewise with $\G_9(v)$.
+\begin{corollary}
+$\As_8\Longleftrightarrow\As_9\Longleftrightarrow(\mathrm A_{\rm geo})
+\Longleftrightarrow(\mathrm Q_{\rm sq^+})$, in the notation of \cite[\S8.3]{eto}.
+\end{corollary}
+\begin{proof}
+Given $\As_9$ and $\varepsilon$, choose its $v$, take $h=h(v)$ from Theorem~\ref{main}, and use exactly the same $q_0(k,\varepsilon)$: the extension preserves $H(D)$ without error. The reverse implication uses restriction with $v=h$. Eto's Proposition~8.18(c) and the paragraph immediately following it identify the nine-site condition over ordinary points with the one over the entire subadditive class and with $(\mathrm Q_{\rm sq^+})$. This last step is an equivalence of quantified tests; it does not extend individual subadditive spectral points to CAT(0) spaces.
+\end{proof}
+
+In $(\mathrm Q_{\rm sq^+})$, each $\varepsilon>0$ has a $\gamma_0>0$; each $k$ then has $q_0$. All admissible nine-site relations of Eto's Appendix~E.3 with
+$\gamma,\gamma'\le\gamma_0$, $s\le(4-\varepsilon)\ln q$, and $q\ge q_0$ must hold for ordinary asymptotic restriction. This is distinct from the demand in \cite[Cor.~8.17(b)]{eto} that \emph{every} relation of its specified eight-site family hold. No comparison with every individual earlier certificate, or truth of either general arithmetic test, is proved here.
+
+There is a nonconditional use of the comparison. In the order of legs $(a,a',b,b')$ paired by the inner diagonals, put $T_C=\sum_{i,j} C_{ij} e_i\otimes e_i\otimes e_j\otimes e_j$ for any rational $Q\times Q$ matrix with every $C_{ij}\ne0$. Eto's Remark~E.1 gives $H_\psi(T_C)\ge(4-12v)\ln q$ throughout $\G_9(v)$. Hence for each $\varepsilon>0$ there is an $h>0$ for which
+$H_\p(T_C)\ge(4-\varepsilon)\ln q$ for every $\p\in\G_8(h)$, every $q\ge2$ and every such $C$. At $h=0$ the coefficient is $4$. This special case does not cover general off-support perturbations of $X_Q$.
+
+\paragraph{Status.} AI-assisted mathematical draft. No peer review or publication priority is claimed. The independent check addresses the arguments in this note and their dependence on the cited preprints, not the proofs of those preprints in full.
+
+\begin{thebibliography}{9}
+\bibitem{egt} OpenAI (with community contributions), \emph{Euclidean geometry in the asymptotic spectrum of tensors}, community revision dated 10 December 2026, \href{https://mathcommunity.github.io/oai-math-revised/papers/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf}{PDF}.
+\bibitem{eto} T. Eto, \emph{The Integers We Thought We Knew: Arithmetic Tensor Geometry through the Proofs of Alp\"oge and OpenAI}, \href{https://arxiv.org/html/2612.39031v1}{arXiv:2612.39031v1}, especially Thm.~5.11, Prop.~8.18(c), and Remarks~E.1--E.2.
+\bibitem{bh} M. Bridson and A. Haefliger, \emph{Metric Spaces of Non-Positive Curvature}, Springer, 1999, Ch.~II.2.
+\end{thebibliography}
+\end{document}

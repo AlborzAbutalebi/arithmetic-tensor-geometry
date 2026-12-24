@@ -1,0 +1,86 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+\newtheorem{theorem}{Theorem}[section]\newtheorem{lemma}[theorem]{Lemma}\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\pp}{\mathcal P}\newcommand{\rr}{\mathbb R}\newcommand{\nn}{\mathbb N}
+\DeclareMathOperator{\diam}{diam}
+\title{Spectral prices for compact families of tensor sites:\\germ reduction and a sharp sampling order}
+\author{Research draft; AI-assisted, not peer reviewed}
+\date{24 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Fix any finite-site Euclidean spectral price and a compact set of sites of positive mean width. A directed limit gives a spectral character on bounded coherent systems of finite marginals, without forming an uncountable Hilbert-space tensor product. For continuous, affinely normalized finite sums of product tensors on a perfect compact site space, the price depends only on the coefficients and which local labels have equal germs. Every countable dense exhaustion recovers it. In particular, on a connected compact analytic manifold of positive dimension, pairwise globally distinct analytic labels have price equal to mean width times the logarithm of their number. On an interval, a binary local encoding of \(r\ge3\) labels reaches this value only in the limit, with gap of order \(1/N\) on the uniform \(N\)-site mesh. These statements address a class suggested by Bryant and Tupper, not the classification of spectra of arbitrary infinite-order tensors.
+\end{abstract}
+
+\section{Finite prices and compact systems}
+Bryant and Tupper \cite[\S7, direction 2]{bt} suggest allowing uncountably many tensor sites and point out compact finiteness and continuity of mean width. We work with coherent finite marginals, over the real field. Fix one compatible Euclidean tensor price \(H\) as in \cite[Thm.~6]{bt}; the construction depends on this choice unless its value is explicitly forced below. Write \(W\) for mean width normalized to give a segment its length, and all logarithms in base two. A nonzero tensor supported on one site costs zero. On finite \(F\subset\rr^d\) of positive diameter, \(H_F=W(F)\log \phi_F\) for a normalized spectral point \(\phi_F\). Local linear maps cannot increase \(H\), products add, and a shared \(q\)-valued label \(\Delta_F(q)\) costs \(W(F)\log q\). Grouping tensor legs at one location, or padding unused sites by unit factors, has its usual compatible meaning.
+\begin{lemma}[Wire transport]\label{wire}
+A leg spanning dimension at most \(b\) can be moved between sites \(u,v\) at an additive cost of at most \(\|u-v\|\log b\), in either direction.
+\end{lemma}
+\begin{proof}
+Compress to a basis of the leg's span. Append the resource \(\sum_{j=1}^b e_j\otimes e_j\) between the two sites. At the sending end contract the old index with the wire index by the Kronecker delta; the index at the receiving end is the original leg. This is a restriction of the product tensor. The reverse move is identical. \end{proof}
+
+Let \(K\subset\rr^d\) be compact, with \(W(K)>0\). A coherent system assigns a finite-dimensional real vector space with distinguished deletion covector \((V_x,\ell_x)\), \(\dim V_x<\infty\), to each \(x\in K\), and tensors \(T_F\in\bigotimes_{x\in F}V_x\) to all finite \(F\). Contraction by \(\ell_x\) at discarded sites gives \(T_E\) for \(E\subset F\). Require the scalar \(T_\emptyset>0\), so every marginal is nonzero. This convenient real convention is closed under sums and products; one may also adjoin formal zero. Systems are identified up to sitewise isomorphism of their data. We order systems by restriction at every finite marginal, without requiring that witnesses be consistent across marginals. Put
+\[
+ H_K(T)=\sup_{\emptyset\ne F\subset K,\ |F|<\infty}H_F(T_F).
+\]
+Call the system bounded if this number is finite. This is a price on a system, not on an arbitrarily defined uncountable tensor product.
+\begin{theorem}\label{char}
+On bounded systems and zero, \(\Phi_K(T)=2^{H_K(T)/W(K)}\), with \(\Phi_K(0)=0\), is monotone under restriction, additive under sitewise direct sums, multiplicative under products, and \(\Phi_K(\Delta(q))=q\).
+\end{theorem}
+\begin{proof}
+Finite marginals are restrictions of larger marginals with padding; hence the net \(H_F(T_F)\) is increasing to its supremum. The net \(W(F)\) increases to \(W(K)\): finite \(\varepsilon\)-nets approximate \(K\) in Hausdorff distance, and mean width is continuous there (also directly from uniform approximation of support functions). Consequently \(\phi_F(T_F)\to\Phi_K(T)\) along the directed net, omitting the noncofinal collection of sets of zero diameter by starting with two fixed distinct sites. Direct sums and products of coherent systems are coherent, using \(\ell_x\oplus\ell'_x\) and \(\ell_x\otimes\ell'_x\) respectively. At the empty marginal use scalar addition and multiplication, respectively; at every nonempty marginal use the usual tensor direct sum and tensor product. For bounded inputs, the product prices are bounded by the sum of the two bounds, and the direct sum prices by their maximum plus \(W(K)\), using the finite direct-sum law. Pass the finite spectral laws to the common directed limit. Normalization follows from the finite diagonal formula. \end{proof}
+
+\section{Recovering labels from small neighborhoods}
+Assume that \(K\) is perfect (no isolated points). Let \(v_1,\ldots,v_r:K\to V\) be continuous in a fixed finite-dimensional real space, and let a fixed \(\ell\in V^*\) satisfy \(\ell(v_a(x))=1\) for all \(x,a\). Choose \(c_a>0\); this avoids zero/cancellation qualifications. Define
+\[
+ T_F=\sum_{a=1}^r c_a\bigotimes_{x\in F}v_a(x).
+\]
+For each \(x\), let \(a\sim_x b\) mean that \(v_a=v_b\) on a relative neighborhood of \(x\) in \(K\). Let \(C_x\) be this partition, and form the discrete-label system
+\[
+ P_F=\sum_{a=1}^r c_a\bigotimes_{x\in F}e_{[a]_x}.
+\]
+Use the all-ones deletion covector on the basis \(C_x\). Both systems are bounded by \(W(K)\log r\), since every nonempty marginal is a restriction of the shared \(r\)-label tensor (absorb \(c_a\) at one site).
+\begin{theorem}[Germ reduction]\label{germ}
+For every dense \(D\subset K\),
+\[
+ H_K(P)=H_K(T)=\sup_{G\subset D,\ 0<|G|<\infty}H_G(T_G).
+\]
+In particular an increasing enumeration of a countable dense subset recovers the price.
+\end{theorem}
+\begin{proof}
+Sending \(e_{[a]_x}\) to \(v_a(x)\) is well defined, so \(H_K(T)\le H_K(P)\). For the reverse inequality fix nonempty finite \(F\subset K\), \(\varepsilon>0\), and disjoint relative neighborhoods \(U_x\) of its sites of radius at most \(\varepsilon\). Shrink them so all labels in each individual germ class agree throughout \(U_x\); there are only finitely many labels. For any two distinct classes \(i,j\in C_x\), every such neighborhood has a point where their representatives differ. By continuity their inequality set contains a nonempty relatively open subset. Since \(K\) is perfect and \(D\) dense, such a subset contains infinitely many distinct points of \(D\). Thus we can choose a distinct \(y_{ij}\in U_x\cap D\) for every unordered pair \(\{i,j\}\) with \(v_i(y_{ij})\ne v_j(y_{ij})\). For a single class take any one site of \(U_x\cap D\). Let \(G\) be all chosen sites for all \(x\).
+
+Move each chosen leg to its cluster site \(x\). Its span has dimension at most \(r\), so the total cost is at most \(|F|\max\{1,\binom r2\}\varepsilon\log r\) by Lemma~\ref{wire}. At each cluster the grouped product words \(w_i\) for the germ classes are linearly independent. Indeed, for a fixed \(i\), at the point \(y_{ij}\) choose a covector vanishing on \(v_j(y_{ij})\) and taking value one on \(v_i(y_{ij})\); these two vectors are independent since they are distinct but both have \(\ell=1\). Use the prescribed deletion covector at all other positions. Their product evaluates to one on \(w_i\), and zero on every \(w_j\) with \(j\ne i\). A linear decoder sends \(w_i\mapsto e_i\), also when there is only one class. Thus the grouped tensor restricts exactly to \(P_F\). No limit of linear maps or lower semicontinuity of tensor price is invoked. We obtain \(H_F(P_F)\le H_G(T_G)+|F|\max\{1,\binom r2\}\varepsilon\log r\). Send \(\varepsilon\downarrow0\) and then take the supremum over \(F\). The exhaustion statement uses monotonicity under deletion. \end{proof}
+
+If all \(r\) germs at every \(x\) are distinct, \(P_F\) is locally equivalent to \(\Delta_F(r)\) and \(H_K(T)=W(K)\log r\). This holds, in particular, on a positive-dimensional connected compact real-analytic manifold embedded in \(\rr^d\), for pairwise globally distinct real-analytic maps satisfying the same normalization: agreement on a nonempty open set would imply global agreement. More generally, first merge globally identical analytic maps, adding their positive coefficients. A two-point compact set shows why one cannot omit all local accumulation assumptions: at two sites distance one choose three distinct vectors \((1,0),(1,1),(1,2)\) at each site, with \(c_a=1\). The sum of their three outer products has rank two, price one, whereas the germ partition is discrete and its price is \(\log3\).
+
+\section{An interval with a strictly unattained continuum price}
+The following finite-mesh phenomenon uses only the diagonal and wire rules, although the actual finite prices need not be unique across different choices of \(H\).
+\begin{theorem}\label{mesh}
+Let \(K=[0,1]\), let \(r\ge3\), let the \(\lambda_a\in\rr\) be distinct, and put \(v_a(x)=(1,\lambda_a)\) for every \(x\), with positive \(c_a\) as above. Then \(H_K(T)=\log r\), but every nonempty finite marginal has strictly smaller price. For \(N\ge2r-2\) equally spaced sites including the endpoints, \(h=1/(N-1)\) and \(H_N=H_{F_N}(T_{F_N})\),
+\[
+ 2h(\log r-1)\ \le\ \log r-H_N\
+ \le\ (r-1)(r-2)h .
+\]
+In particular the \(N^{-1}\) order is sharp at fixed \(r\). We do not determine the leading constant.
+\end{theorem}
+\begin{proof}
+The continuum claim follows from Theorem~\ref{germ}. For finite \(F=\{x_1<\cdots<x_n\}\) with \(n\ge2\), move the first leg to \(x_2\) at cost \(x_2-x_1\). At the collapsed placement the entire tensor is a restriction of a shared \(r\)-label on \(\{x_2,\ldots,x_n\}\). The reversible bound of Lemma~\ref{wire} gives
+\[
+ H_F(T_F)\le (x_n-x_2)\log r+(x_2-x_1)<(x_n-x_1)\log r\le\log r.
+\]
+Singleton marginals have price zero. On the uniform grid, moving both outer legs to their inner neighbors gives \(H_N\le(1-2h)\log r+2h\).
+
+For the other bound, use the first \(r-1\) and last \(r-1\) grid sites. These groups are disjoint under the stated condition; contract all remaining sites by \(\ell(s,t)=s\). Move the chosen legs to their nearest designated endpoint. The cost is at most
+\(2h\sum_{j=0}^{r-2}j=(r-1)(r-2)h\).
+At each endpoint \(v_a^{\otimes(r-1)}\), \(1\le a\le r\), are independent: reading one word coordinate for each number of second coordinates \(j=0,\dots,r-1\) gives the invertible Vandermonde matrix \((\lambda_a^j)_{j,a}\). Decode to the corresponding basis vectors. The resulting bipartite diagonal with weights \(c_a\) has rank \(r\) and price \(\log r\); absorb the weights by an invertible map at one endpoint. The original price plus the cost must be at least this much. \end{proof}
+
+Classical multiple-copy state discrimination already supplies linear independence results for powers of distinct quantum states \cite{chefles}. We do not claim novelty for that lemma, for Vandermonde independence, for the finite-site pricing axioms, or for extending mean width to compact sets. The conclusion is about the price of a specified coherent system and its finite spatial sampling. It does not construct a spectral price on every notion of an arbitrary uncountable-order tensor, settle uniqueness, or establish publication priority.
+
+\begin{thebibliography}{9}
+\bibitem{bt} D. Bryant and P. Tupper, \emph{Euclidean Tensor Geometry and Diversity Theory}, arXiv:2612.34058v1 (2026), \href{https://arxiv.org/html/2612.34058v1#S6}{\S6, Theorem 6} and \href{https://arxiv.org/html/2612.34058v1#S7}{\S7, item 2}.
+\bibitem{chefles} A. Chefles, \emph{Unambiguous discrimination between linearly dependent states with multiple copies}, Phys.\ Rev.\ A \textbf{64} (2001), 062305, \href{https://doi.org/10.1103/PhysRevA.64.062305}{doi:10.1103/PhysRevA.64.062305}.
+\end{thebibliography}
+\end{document}

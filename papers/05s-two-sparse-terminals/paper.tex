@@ -1,0 +1,104 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=24mm]{geometry}\usepackage[hidelinks]{hyperref}
+\newtheorem{thm}{Theorem}\newtheorem{lem}[thm]{Lemma}\newtheorem{cor}[thm]{Corollary}
+\newcommand{\rk}{\operatorname{rank}}\newcommand{\C}{\mathbb C}
+\newcommand{\dd}{\mathrm d}\newcommand{\ind}{\mathbf 1}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\begin{document}
+{\small\textsc{Research note \hfill Supplement to the binary-square note}}
+\begin{center}\vspace{3pt}{\Large\bfseries Two sparse terminals obstruct full square extraction}\\[5pt]
+{\large A product-basis and geometric wire-network bound}\\[4pt]
+{\small 24 December 2026}
+\end{center}
+\textbf{Result.} Even when only two of four terminals are constrained, a large class of extraction protocols cannot attain the full square yield. The other terminals may mix words arbitrarily, and the auxiliary EPR wires may form any finite Euclidean network. The constraint is Hamming localization in selected product bases; it is \emph{not} a constraint on arbitrary coherent protocols. We give exact finite-power bounds and a degeneration version.
+
+\section*{1. Model and bounds}
+Use legs $(r,s,c,t)$ at $(-1,0),(1,0),(0,-1),(0,1)$, respectively. With bits as physical coordinates, define
+\[
+ W_{rsct}=\ind_{r=c}\ind_{s=t}+\ind_{r=t}\ind_{s=c},\qquad
+ X_{M,N}=\sum_{i=1}^{M}\sum_{j=1}^{N}e_i\otimes e_i\otimes e_j\otimes e_j .
+\]
+This is the binary edge-matching tensor and square placement of Eto~\cite[Def.~7.1, Rem.~7.14]{eto}. Flipping both $s$ and $t$ gives the locally equivalent $W'$. Local bit relabelings take product covector bases to product covector bases, so the theorem applies to either convention. All logs are base two; ranks may be taken over $\C$, including for a rational protocol.
+
+Supply $W^{\otimes n}$ at the four terminals and a separate four-terminal auxiliary tensor $S$. A local linear map at each terminal takes its physical space and its auxiliary space jointly to its output. A selected terminal has a fixed covector basis on each of the $n$ physical bits. For each output label $a$, its row is a sum of product-basis covectors indexed by physical words $u$, with an arbitrary auxiliary covector as coefficient of each word. This row vanishes off a Hamming ball of radius $k$ around a word $u_0(a)$; the same center works for \emph{all} auxiliary coordinates. A second selected terminal has analogous radius $\ell$. Bases may differ across bits and terminals and need not be orthogonal. At the other two terminals the maps are arbitrary.
+
+The two \emph{transversal splits} are $rc\mid st$ and $rt\mid sc$. In both, the output flattening of $X_{M,N}$ is a permutation matrix of size $MN$. Call a transversal split \emph{good} if the selected terminals lie on opposite sides. Opposite selected vertices give two good splits; adjacent selected vertices give one. Write $R_\pi=\rk\operatorname{Flat}_{\pi}(S)$, $D(n,k)=\sum_{j=0}^{\min(k,n)}\binom nj$, and $B=D(n,k)D(n,\ell)$.
+
+\begin{thm}[Rank bound]\label{t:rank}
+If the four maps extract $X_{M,N}$ exactly, then $MN\le 3^n B R_\pi$ for every good split $\pi$. On either transversal split the unconstrained bound $MN\le 4^n R_\pi$ also holds. If the two terminals select their product bases from fixed menus of size $P,Q$, respectively, according to their output labels, replace $B$ by $PQB$ in the good-split bounds.
+\end{thm}
+The dimension $3$ arises from reweighting the four blocks of one binary flattening, not from a bound of three on the original flattening.
+
+\begin{cor}[Central star vs.\ networks]\label{c:net}
+For an arbitrary central state on four EPR arms of dimensions $L_r,L_s,L_c,L_t$, at arbitrary selected vertices,
+\[
+ 2\log(MN)-\sum_i\log L_i\ \le\ 2n\log3+2\log B .
+\]
+For an arbitrary finite EPR wire network with vertex positions $x_v\in\mathbb R^2$, edge dimensions $L_e$, and vertex-local internal maps, put
+$C_\infty=\sum_{vw=e}\|x_v-x_w\|_\infty\log L_e$. Then
+\[
+ 2\log(MN)-C_\infty\ \le\
+ \begin{cases}
+  2n\log3+2\log B &\text{opposite selected terminals},\\
+  n\log12+\log B &\text{adjacent selected terminals}.
+ \end{cases}
+\]
+Both network bounds hold with the Euclidean wire cost $C_2\ge C_\infty$ instead. The menu replacement is as in Theorem~\ref{t:rank}. Only EPR edges, not free shared nonlocal tensors, are included in the network claim.
+\end{cor}
+
+\section*{2. A binary block scaling}
+\begin{lem}\label{l:scale}
+On a good split, express one copy of $W$ in any two prescribed binary covector bases at the selected terminals. The four blocks indexed by their two labels can be multiplied by nonzero complex scalars so that the resulting $4$-by-$4$ matrix has rank at most three.
+\end{lem}
+\begin{proof}
+Swap the opposite legs within either pair, or interchange both pairs, to reduce to an opposite pair $(r,s)$ or an adjacent pair $(r,c)$. For the opposite pair choose split $rc\mid st$ (the other is identical after swapping $c,t$). For the adjacent pair take $rt\mid cs$. Order each matrix index with the selected label first. Regard the two covector bases as columns $u_0,u_1$ and $v_0,v_1$ of invertible matrices $U,V$; write $K=(\det U\det V)^2\ne0$. With $u=u_i,v=v_j$, the free binary indices give blocks
+\[
+ B_{ij}=uv^\mathsf T+vu^\mathsf T\quad\text{(opposite)},\qquad
+ B_{ij}=(u^\mathsf T v)I+uv^\mathsf T\quad\text{(adjacent)},
+\]
+Their determinants are $-\det(u,v)^2$ and $2(u^\mathsf T v)^2$ respectively. These are bilinear, not Hermitian, pairings.
+
+Multiply only $B_{00}$ by $\lambda$, writing $p(\lambda)$ for the determinant. At $\lambda=1$ the standard opposite matrix is the swap operator plus $zz^\mathsf T$, and the adjacent one is $I+zz^\mathsf T$, where $z=e_{00}+e_{11}$. Thus $p(1)=-3K$ or $3K$, respectively, since the two basis changes supply factor $K$. The constant term is $p(0)=\det B_{01}\det B_{10}$; the quadratic coefficient is $\det B_{00}\det B_{11}$. If all blocks are nonsingular these coefficients are nonzero, so there is a nonzero complex root.
+
+Otherwise relabel the bases to make $B_{00}$ singular. The quadratic coefficient vanishes. In the opposite case $v_0=a u_0$ for $a\ne0$, so $\det(u_0,v_1)^2\det(u_1,v_0)^2=K$; hence $p(0)=K$. In the adjacent case $u_0^\mathsf T v_0=0$, and $\det(U^\mathsf T V)=-(u_0^\mathsf T v_1)(u_1^\mathsf T v_0)$, giving $p(0)=4K$. Since $p$ is affine, the roots are $1/4$ and $4$, respectively. All block multipliers are nonzero. The proof works over $\C$ even when the original maps are rational: the reweighting bounds ordinary rank and is not posited as a local operation.
+\end{proof}
+
+\section*{3. The Hamming cost}
+\begin{proof}[Proof of Theorem~\ref{t:rank}]
+Fix a good split. At coordinate $i$ write the multiplier from Lemma~\ref{l:scale} as $1/g_i(u_i,v_i)$, with each $g_i$ nowhere zero. Let $G(u,v)=\prod_i g_i(u_i,v_i)$. After dividing entries by $G(u,v)$, the flattening $\widetilde W$ of $W^{\otimes n}$ is a rearranged Kronecker product, of rank at most $3^n$.
+
+Divide each entry of the \emph{output} matrix by $G(u_0,v_0)$, where the center words belong to the selected output row and column labels respectively. For exact extraction this reweights a permutation on its support by nonzero scalars, retaining rank $MN$. Using $\widetilde W$ in place of the original physical tensor, each contraction term must now get the factor
+\[
+ {G(u,v)\over G(u_0,v_0)}
+   ={G(u,v)\over G(u_0,v)}
+    {G(u_0,v)\over G(u_0,v_0)}.
+\]
+On a nonzero term the first ratio, with $u,u_0$ fixed, depends only on the at most $k$ bits of $v$ indexed by $\{i:u_i\ne (u_0)_i\}$. Expand it in squarefree monomials $v_I=\prod_{i\in I}v_i$, $|I|\le k$. There are at most $D(n,k)$ common monomial labels, and each coefficient depends only on $u,u_0$. Similarly the second ratio, at fixed $v,v_0$, expands in at most $D(n,\ell)$ monomial labels of $u_0$, with coefficients depending only on $v,v_0$. Multiplying these expansions gives at most $B$ terms, each a function on the row side times a function on the column side. Coefficients can be extended by zero on unused row or column inputs. Each such term merely modifies the local maps on the two sides of $\widetilde W\otimes\operatorname{Flat}_\pi(S)$, hence has rank at most $3^nR_\pi$. Sum the rank bounds. Without the reweighting, the raw flattening of one copy has rank at most $4$, giving the other bound.
+
+For menus partition the output rows by the first selected terminal's choice, and the columns by the other's. Analyze each resulting rectangle in its own product bases. The rank of its reweighted permutation submatrix equals the number of nonzero target entries it contains. Summing these numbers over the rectangles gives exactly $MN$; there are at most $PQ$ rectangles.
+\end{proof}
+
+\textbf{Limits.} For a one-parameter Laurent degeneration to $X_{M,N}$, fixed bases, menus, radii, and row centers give a constant nonzero output reweighting on every rectangle. The rank bounds on the parameter-dependent reweighted matrix persist under specialization, since all oversize minors vanish identically. This also allows a common Laurent normalization chosen before taking the limit. For auxiliary networks, the cut estimates below bound generic rank, even when the internal maps themselves depend on the parameter. No unboundedly moving basis or division by a multiplier singular at the limit is used.
+
+\section*{4. Paying for the auxiliary wires}
+\begin{proof}[Proof of Corollary~\ref{c:net}]
+For a star the rank $R_\pi$ on \emph{one} good split is at most the smaller product of the two arm dimensions on each side. Hence $2\log R_\pi\le \sum_i\log L_i$. Double the good-split bound. The arbitrary tensor coefficients at the center require no factorization.
+
+For a general network contract the internal vertex tensors first, leaving only the auxiliary indices at the four terminals and so producing $S$. For any vertex partition separating two terminals from the other two, expand in all indices of the crossing EPR edges. The auxiliary flattening is then a sum of at most $\prod_{e\,\mathrm{crosses}}L_e$ rank-one matrices. This cut bound holds also for edges directly joining two terminals: leave their halves as open auxiliary indices.
+
+Let $v_\pm=(1,\pm1)/\sqrt2$. In either direction the four terminals project, in two pairs, to $-1/\sqrt2$ and $1/\sqrt2$. The corresponding splits $\pi_\pm$ are precisely the two transversal splits. For any threshold strictly between these values avoiding the finitely many vertex levels, cutting by its two halfplanes yields the preceding rank bound. Average the logarithmic bound over this interval, of length $\sqrt2$. An edge is cut for a threshold set of length at most $|(x_v-x_w)\cdot v_\pm|$. Therefore
+\[
+ \log R_{\pi_\pm}\le\frac1{\sqrt2}\sum_{vw=e}
+        |(x_v-x_w)\cdot v_\pm|\log L_e.
+\]
+Add and use $(|a+b|+|a-b|)/2=\max(|a|,|b|)$ to get
+$\log R_{\pi_+}+\log R_{\pi_-}\le C_\infty$. Use both good-split bounds for opposite selected vertices. For adjacent vertices combine the good-split bound and the raw $4^n$ bound for the other split.
+\end{proof}
+
+\textbf{Consequence and scope.} With subexponential menus and $k,\ell=o(n)$ one has $\log(PQB)=o(n)$ by the binomial entropy estimate. The Euclidean net yield per copy is at most $2\log3\simeq3.170$ for opposite selected vertices or $\log12\simeq3.585$ for adjacent ones, below the benchmark $4$. In a star, the first bound holds for either pair. These are obstructions to the specified witness methods. They do not determine the unrestricted four-terminal extraction rate, the value of $W$ under all flats, or the answer to Eto's Problem~7.13. No claim of publication priority or external peer review is made.
+
+\begin{thebibliography}{1}
+\bibitem{eto} T. Eto, \emph{The Integers We Thought We Knew: Arithmetic Tensor Geometry through the Proofs of Alp\"oge and OpenAI}, version 1, 2026. \href{https://arxiv.org/abs/2612.39031v1}{arXiv:2612.39031v1}, Def.~7.1, Rem.~7.14, App.~C.
+\end{thebibliography}
+\end{document}

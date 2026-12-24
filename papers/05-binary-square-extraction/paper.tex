@@ -1,0 +1,123 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.88in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\theoremstyle{remark}\newtheorem*{scope}{Scope}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\begin{document}
+{\small\textsc{Mathematical note \hfill 24 December 2026}}
+\begin{center}{\Large\bfseries Exact two-copy extraction from the binary square tensor}\\[4pt]
+{\large A zero-error coding barrier for star-assisted basis selections}\end{center}
+
+\textbf{Abstract.} For the sum of the two edge matchings of the square, we prove that two copies yield diagonal EPR pairs of maximal dimension product exactly six under unrestricted exact local linear maps. For any number of copies, retaining an entire diagonal alphabet precludes a nontrivial second diagonal. Under a different constraint, allowing arbitrary blocklength but only weighted basis selections at the four vertices, exact extraction is equivalent to uniquely decodable code pairs on the binary adder channel. Even arbitrary coherent contraction of four auxiliary wires at the center cannot improve the net yield in that model. These results do \emph{not} decide the all-flat square problem.
+
+\section*{1. Setup and an arbitrary-map obstruction}
+Work over $\F=\mathbb Q$ or $\mathbb C$. Use leg order $(a,a',b,b')$ and indices $(r,s,c,t)$. Write $X_{M,N}=\sum_{i=1}^M\sum_{j=1}^N e_i\otimes e_i\otimes e_j\otimes e_j$. The binary edge-matching tensor of Eto~[1, Remark 7.14] has entries
+\[
+ W_{rsct}=[r=c][s=t]+[r=t][s=c]\quad (r,s,c,t\in\{0,1\}).
+\]
+Write $X\leq T$ for an exact restriction by a linear map on each leg. For $n$ copies define $V_n$ to be the span of the monomials $x^r$ with $r\in\{0,1\}^n$, and $H_n$ the span with exponents in $\{0,1,2\}^n$. For $h,k\in H_n$ put
+\[
+ \langle h,k\rangle_*=\sum_{\alpha\in\{0,1,2\}^n}
+ 2^{\#\{i:\alpha_i\ne1\}}h_\alpha k_\alpha.
+\]
+This is a \emph{bilinear}, nondegenerate diagonal pairing (also over $\mathbb C$). In one coordinate the entry of $W$ is zero unless $r+s=c+t$; when equal it is $2$ for sums $0,2$ and $1$ for sum $1$. Multiplying over coordinates and extending multilinearly yields
+\[
+ W^{\otimes n}(p,q,h,k)=\langle pq,hk\rangle_* \qquad(p,q,h,k\in V_n),
+\]
+where we identify dual vectors on the physical legs with their coefficient polynomials.
+
+\begin{lem}
+For every $n\ge1$, if $X_{2^n,N}\leq W^{\otimes n}$ then $N=1$. The same holds with the two diagonals interchanged.
+\end{lem}
+\begin{proof}
+The target has full single-leg ranks, so the dual maps on the first two legs are bijections onto $V_n$; the other dual maps are injective. If $N\ge2$, take dual basis vectors of distinct indices at the last two legs: their images are nonzero polynomials $h,k$ whose product is nonzero. But this contraction of $X_{2^n,N}$ vanishes identically, so $\langle pq,hk\rangle_*=0$ for all $p,q\in V_n$. Their products span $H_n$ because every exponent in $\{0,1,2\}^n$ is a sum of two binary exponents. Nondegeneracy gives $hk=0$, a contradiction.
+\end{proof}
+
+\newpage
+\section*{2. The exact two-copy optimum}
+\begin{thm}
+For unrestricted exact linear maps on the four legs and no auxiliary tensors,
+\[
+ \max\{MN:X_{M,N}\le W^{\otimes2}\}=6.
+\]
+\end{thm}
+\begin{proof}
+Both dimension parameters are at most $4$ by single-leg rank. By Lemma~1, the only possible pair of product greater than six that does not contain a $4$ is $(3,3)$.
+
+Let $V=V_2$. Multiplication $m:\Sym^2V\to H_2$ is onto, with source dimension $10$ and target dimension $9$. In the basis $v_{ij}=x_1^ix_2^j$, the nonzero element $D=v_{00}v_{11}-v_{01}v_{10}$ of the \emph{formal symmetric square} spans the kernel. Its symmetric matrix has rank four, since in a suitable ordering it has two invertible off-diagonal $2$-by-$2$ blocks. Thus $D\notin\Sym^2 A$ for a $3$-dimensional subspace $A$ of $V$.
+
+For any $3$-dimensional $A,A'\subset V$, the span $P=m(AA')$ of their products in $H_2$ has dimension at least six. If $A=A'$, this follows because $m$ is injective on $\Sym^2 A$. Otherwise choose a common basis $e_1,e_2$ for $A\cap A'$, completed by $e_3$ for $A$ and $e_4$ for $A'$. In $\Sym^2V$ the products of the two bases give eight distinct degree-two monomials (only $e_1 e_2$ occurs twice). Quotienting by the one-dimensional kernel of $m$ leaves at least seven dimensions. Two other $3$-dimensional subspaces $B,B'$ likewise give $Q=m(BB')$ with $\dim Q\ge6$.
+
+If $X_{3,3}$ were a restriction, these four subspaces could be the images of the dual leg maps. The flattening across $(a,a')\mid (b,b')$ then has the same rank as the pairing on $P\times Q$, since the two product maps are onto their image spans. Nondegeneracy in ambient dimension nine gives
+\[
+ \operatorname{rank}(\langle\, ,\,\rangle_*|_{P\times Q})
+ \ \ge\ \dim P+\dim Q-9\ \ge\ 3.
+\]
+But $X_{3,3}$ has rank one across that cut.
+
+For attainment, swap the two letters at $a'$ and $b'$ in each copy to obtain $W'$. Its nonzero entries are those of $X_{2,2}$ (all $1$), together with $W'_{0101}=W'_{1010}=2$. In $(W')^{\otimes2}$ keep the computational basis words $R=\{00,01,11\}$ at $a,a'$ and $C=\{10,01\}$ at $b,b'$. In row order $00,01,11$ and column order $10,01$, the integer-vector differences $r-c$ are
+\[
+ \begin{pmatrix}
+ (-1,0)&(0,-1)\\(-1,1)&(0,0)\\(0,1)&(1,0)
+ \end{pmatrix}.
+\]
+They are all distinct, so by the support rule below the surviving entries are precisely $r=s,c=t$, all with coefficient one. This gives $X_{3,2}$.
+\end{proof}
+
+\begin{scope}
+This finite-block obstruction permits all exact local linear maps, not only projections in a special basis. It does not permit limits of arbitrary basis-mixing maps and does not by itself limit the asymptotic rate.
+\end{scope}
+
+\newpage
+\section*{3. Basis selections and uniquely decodable codes}
+A \emph{submonomial} map has at most one nonzero entry in each row and each column in the specified bases: it may delete, rescale and relabel input vectors, but cannot add different input vectors. Allow also Laurent-series scalars in these maps, taking a common leading term of the resulting tensor. Call this a submonomial degeneration. Let $D_n$ be the largest $|A||B|$ for $A,B\subset\{0,1\}^n$ for which $(a,b)\mapsto a+b\in\mathbb Z^n$ is injective. This is the classical binary-adder unique-sum quantity~[2,3].
+
+\begin{thm}
+For submonomial restrictions or submonomial degenerations, the maximal $MN$ extractable from $(W')^{\otimes n}$ is exactly $D_n$ for every $n$.
+\end{thm}
+\begin{proof}
+Writing $d_H$ for Hamming distance, direct multiplication of the six one-copy entries gives
+\[
+ ((W')^{\otimes n})_{rsct}
+  =[r-c=s-t]\,2^{d_H(r,s)}
+ \qquad(r,s,c,t\in\{0,1\}^n).
+\]
+Given a unique-sum pair $(A,B)$, keep $R=A$ and $C=\mathbf1-B$ on opposite legs. Every difference is unique; all surviving coefficients equal one. This attains $|A||B|$.
+
+Conversely, the output labels $i,j$ correspond to near strings $r_i,c_j$ and far strings $s_i,t_j$. Every wanted entry requires $r_i-c_j=s_i-t_j$, whence $s_i-r_i=t_j-c_j=\delta$ is independent of $i,j$. The four maps are injective on retained labels. If $r_i-c_j=r_k-c_\ell$ for distinct pairs, then both $i\ne k$ and $j\ne\ell$, and the two crossed words $(r_i,s_k,c_j,t_\ell)$ and $(r_k,s_i,c_\ell,t_j)$ have nonzero coefficients. Their valuations after weighting sum to those of the two wanted words, because each local weight occurs on both sides. Both crossed entries therefore cannot vanish at the common leading order. For plain restrictions the two nonzero crossed entries already contradict the target support. Thus $(R,\mathbf1-C)$ is a unique-sum pair. Notice also that every wanted raw coefficient is the constant $2^{|\mathrm{supp}(\delta)|}$.
+\end{proof}
+
+\textbf{Consequence.} The restricted asymptotic rate equals the (still unresolved) zero-error sum capacity $\sup_n n^{-1}\log_2D_n$; equality to the limit follows from independent concatenation and superadditivity. The classical upper bound is $3/2$ bits per copy. A 2026 preprint~[3] gives the stronger upper bound $1.480063425539$ and a lower bound above $1.318639029203$. We do not claim its lower bound is the latest record. These rates do not bound all local maps.
+
+\newpage
+\section*{4. A coherent central site does not help submonomial vertices}
+Add one auxiliary EPR wire of alphabet size $L_v\ge1$ from the center to each of the four vertices $v$. The center can contract its joint indices with an arbitrary four-index functional $K$ over $\F((\epsilon))$. At the vertices allow submonomial operations on their \emph{joint} physical and wire alphabets; these need not respect the tensor factorization into data and wire. The target is $X_{M,N}$ with trivial central leg.
+
+\begin{thm}
+Every such exact or leading-order extraction obeys
+\[
+ MN\le D_n\min\{L_aL_b,L_{a'}L_{b'}\}.
+\]
+In particular the supremum of $2\log_2(MN)-\sum_v\log_2L_v$, over all wire sizes and such maps at fixed $n$, is exactly $2\log_2D_n$.
+\end{thm}
+\begin{proof}
+After contraction at the center the coefficient on four joint labels equals the physical coefficient times $K_{u,u',v,v'}$, where $u,u',v,v'$ are the respective wire letters. Write the retained near labels as $(r_i,u_i),(c_j,v_j)$ and the far labels as $(s_i,u'_i),(t_j,v'_j)$. As before, every wanted entry forces a common displacement $s_i-r_i=t_j-c_j=\delta$ in the physical letters.
+
+Fix two near wire letters $u,v$. In these classes, near words $r_i$ are distinct and near words $c_j$ are distinct, by injectivity on joint labels. Suppose two distinct pairs have the same near physical difference. The two crossed physical coefficients are nonzero. In the crossed entries the central factors are the two \emph{wanted} factors in reverse order: the near wire labels are fixed, and the far wire labels are exchanged together. Consequently the sums of valuations of the two crossed and the two wanted entries still coincide, including both vertex and central factors. This again contradicts disappearance of both crosses in the target. Thus in each nonempty pair of near classes the two binary word sets form a unique-difference code pair, and their cardinality product is at most $D_n$. Summing the products over all near wire classes yields $MN\le L_aL_bD_n$. Interchanging near and far gives the second bound. Since $\min(x,y)^2\le xy$, the claimed net yield follows. Taking every wire trivial attains it by Theorem~3.
+\end{proof}
+
+\textbf{Why the subtraction matters.} In the unit diamond placement, each central wire has length one, and each complete diagonal has length two. The expression above therefore charges the actual costs of the arms and credits the two diagonal EPR pairs, in binary logarithmic units. This is a bound on an extraction protocol's \emph{certificate}, not an upper bound on $F(W)$. The copying theorem of~[1] permits coherent basis-mixing at the vertices; this argument does not cover that mechanism.
+
+\small
+\textbf{References.} [1] T. Eto, \emph{The Integers We Thought We Knew}, \S7.5 and App.~C.6, \href{https://arxiv.org/abs/2612.39031}{arXiv:2612.39031} (2026).
+[2] P. Austrin et al., \emph{Sharper Upper Bounds for Unbalanced Uniquely Decodable Code Pairs}, \href{https://arxiv.org/abs/1605.00462}{arXiv:1605.00462} (2016).
+[3] L. Yu, \emph{A Continuous Projection Converse and a Weighted Construction for Uniquely Decodable Code Pairs}, \href{https://arxiv.org/abs/2609.33625}{arXiv:2609.33625} (2026).
+\end{document}

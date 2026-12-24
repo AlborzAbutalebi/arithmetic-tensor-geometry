@@ -1,0 +1,193 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.98in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\title{Two-pair extraction from forest-supported coefficient tensors}
+\author{Research supplement}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a rational four-tensor of the form
+$\sum_{i,b} C_{ib}\,e_i\otimes e_i\otimes e_b\otimes e_b$ whose
+bipartite coefficient support is a forest with $L>0$ edges,
+we prove that the two-pair extraction rate is exactly $\log_2 L$.
+No assistance is needed for the lower bound.  The proof labels each
+row neighbourhood as an entire cyclic coordinate line, then uses a single
+quotient on column words that is transverse to a positive fraction of the
+row fibres of one fixed type. Degrees need not be prime powers, and
+different components and unequal edge weights are allowed.
+\end{abstract}
+
+\section{Statement and scope}
+Use independent linear maps on four distinct, ordered legs, all over
+$\Q$. Write $U\preceq T$ if such maps carry $T$ to $U$.
+For a nonzero finite rational matrix $C=(C_{ib})$ put
+\[
+ T_C=\sum_{i,b} C_{ib}\, e_i\otimes e_i\otimes e_b\otimes e_b,
+ \qquad X_{M,N}=\sum_{s=1}^M\sum_{t=1}^N
+ e_s\otimes e_s\otimes e_t\otimes e_t .
+\]
+The coherent unit is $D_J=\sum_{j=1}^J e_j^{\otimes4}$.
+Each tensor power or product is regrouped according to its four legs.
+In the terminology motivating this problem \cite{eto}, consider
+\[
+ R(C)=\lim_{\eta\downarrow0}\ 
+ \sup\left\{\frac{\log_2(MN)}n:
+ n,M,N,J\in\mathbb Z_{\ge1},\
+ J\le 2^{\eta n},\
+ X_{M,N}\preceq D_J\otimes T_C^{\otimes n}\right\}.
+\]
+The limit exists by monotonicity and the flattening bound below.
+Deleting unused basis coordinates (zero rows or columns) has no effect:
+inclusions and coordinate projections are inverse on the tensor's support.
+
+\begin{theorem}
+Suppose the simple bipartite support graph of $C$, with one edge $ib$
+whenever $C_{ib}\ne0$, is a forest with $L>0$ edges. Then
+$R(C)=\log_2 L$. Moreover, for every sufficiently large $n$ divisible by
+$L$, there are unassisted restrictions to $X_{M_n,N_n}$ such that
+$\log_2(M_nN_n)\ge n\log_2 L-O_C(\log n)$.
+\end{theorem}
+
+\section{Embedding and restrictions}
+\paragraph{Normalize edge weights.}
+Ignore isolated vertices and root each tree at a column vertex. Choose
+a column multiplier equal to $1$ at each root. Moving away from a root,
+determine a row multiplier $u_i$ or a column multiplier $v_b$, whichever is not yet known, by
+$u_i v_b C_{ib}=1$ at the current edge.
+In a tree the other endpoint has exactly one parent, so this assigns every
+multiplier exactly once. All multipliers lie in $\Q^\times$. Applying the
+row and column diagonal multipliers on the first and third legs,
+respectively, is invertible; hence assume $C_{ib}=1$ on every edge.
+
+\begin{lemma}
+Let $I$ be the set of row vertices, $d_i\ge1$ their degrees, and $m$
+the number of nonempty components. The columns admit an injective labelling
+in
+\[
+ B=(\Z/m\Z)\times\prod_{i\in I}R_i,\qquad R_i=\Z/d_i\Z,
+\]
+such that the neighbours of row $i$ are exactly the points of one
+translate of its $R_i$ coordinate axis.
+\end{lemma}
+\begin{proof}
+Give roots distinct first coordinates and zero on every $R_i$.
+When row $i$ is reached, its parent column already has a label $b$;
+label its $d_i-1$ child columns by the elements $b+t e_i$
+for all nonzero $t$ in its axis. Each non-root column is assigned once.
+For two distinct columns in the same component, take their unique path.
+At each intermediate row $i$ the two adjacent columns have labels differing
+in coordinate $i$ by a nonzero amount; every other step on that path
+leaves coordinate $i$ unchanged. Hence the path endpoints have distinct
+labels. Different components are separated by the first coordinate.
+The $d_i$ points of the prescribed axis translate are occupied by the
+$d_i$ neighbours and by no additional column. Cyclic factors of size
+one, including the component factor when $m=1$, are trivial.
+\end{proof}
+
+Missing labels in $B$ may be padded by zero: the inclusion of the old
+column basis among the new basis vectors on both column legs and the two
+coordinate projections witness equivalence. Alternatively the maps below
+act on the original columns alone. The alphabet groups serve only to index
+basis vectors; the restriction maps still have coefficients in $\Q$.
+
+\paragraph{One quotient for many row words.}
+Choose $n$ divisible by $L=\sum_i d_i$ and set $n_i=nd_i/L$.
+For a row word $x\in I^n$ with exactly $n_i$ occurrences of each $i$,
+write $S_i(x)=\{t:x_t=i\}$, $P_i(x)=[n]\setminus S_i(x)$ and
+$k_i=|P_i(x)|=n-n_i$. In $B^n$, the compatible column words form a
+Cartesian fibre $F_x$. Its component coordinate is fully prescribed;
+on axis $i$ the coordinates outside $S_i(x)$ are prescribed and the
+coordinates in $S_i(x)$ are free. Every point is an actual column word,
+by the preceding lemma at each position.
+
+For $d_i>1$ take independent uniformly random
+$k_i\times n$ matrices $G_i$ over $R_i$. Call $x$ good when every
+square submatrix $G_i[:,P_i(x)]$ is invertible. Omit tests for trivial
+factors; the empty square matrix passes. For every fixed type word the
+probability of passing all tests is
+\[
+ \prod_{i:d_i>1}\ \prod_{p\mid d_i,\ p\ \mathrm{prime}}
+ \ \prod_{j=1}^{k_i}(1-p^{-j})\ \ge\ c_C>0,
+ \qquad
+ c_C=\prod_{i:d_i>1}\ \prod_{p\mid d_i,\ p\ \mathrm{prime}}
+ \ \prod_{j=1}^{\infty}(1-p^{-j}).
+\]
+Indeed, a square matrix over $R_i$ is invertible exactly when its
+determinant is a unit, equivalently when its reduction is invertible for
+every prime divisor $p$ of $d_i$. The map to the product of those residue
+fields is surjective, with equal-size fibres by the Chinese remainder
+theorem. Thus the reductions are independent uniform matrices across
+primes. Over $\F_p$ the successive columns are linearly independent
+with probability $\prod_{j=1}^{k_i}(1-p^{-j})$. The infinite products
+are positive since $\sum_{j\ge1}p^{-j}<\infty$, and only finitely many
+$(i,p)$ arise. Taking the expectation of the number of good words yields
+fixed matrices for which that number is
+$M\ge c_C n!/\prod_i n_i!$. In particular at least one good word exists.
+
+Put $H_i=\{aG_i:a\in R_i^{k_i}\}\subseteq R_i^n$, with $H_i$
+trivial for $d_i=1$. For every good word the projection of $H_i$
+onto the coordinates $P_i(x)$ is bijective: the square matrix there is
+invertible. In particular the row map $a\mapsto aG_i$ is injective and
+$|H_i|=d_i^{k_i}$. Under coordinate regrouping define
+\[
+ H=(\Z/m\Z)^n\times\prod_i H_i\subseteq B^n,\qquad
+ N=|B^n/H|=\prod_i d_i^{\,n_i}.
+\]
+For a good $x$, every coset of $H$ meets $F_x$ exactly once. To see this,
+start with any coset representative. There is a unique change in the full
+component factor which makes its prescribed coordinate agree. In each
+axis $i$ bijective projection gives the unique change in $H_i$ that
+makes all the prescribed coordinates $P_i(x)$ agree. The rest of that
+axis is free. These choices are independent across axes.
+
+\paragraph{Four maps.}
+On both row legs, map a good basis word $x$ to its own retained label,
+and map all other row words to zero. On both column legs, map an original
+column word $(b_1,\dots,b_n)$ to the basis vector indexed by the coset of
+$(\lambda(b_1),\dots,\lambda(b_n))$ in $B^n/H$, where $\lambda$ denotes
+the column labelling. These are fixed rational linear maps; the column
+map does not depend on the row. For each retained row word and each target
+coset the coefficient is $1$, since precisely one original admissible
+word contributes, with normalized weight $1$. The two labels on each
+paired set of legs agree automatically, giving exactly $X_{M,N}$.
+
+\paragraph{Rate and converse.}
+Let $p_i=d_i/L$. Stirling's estimate for fixed $I$ gives
+$\log_2(n!/\prod_i n_i!)=n H_2(p)-O_C(\log n)$, where
+$H_2(p)=-\sum_i p_i\log_2 p_i$. Therefore
+\[
+ \log_2(MN)\ \ge\
+ n\left(H_2(p)+\sum_i p_i\log_2 d_i\right)-O_C(\log n)
+ =n\log_2 L-O_C(\log n).
+\]
+For the reverse bound, flatten across legs $(1,3)\mid(2,4)$. On the
+paired row/column bases the flattening of $T_C$ is diagonal with $L$
+nonzero entries. The same cut has ranks $J$ and $MN$ on $D_J$ and
+$X_{M,N}$ respectively. Matrix rank multiplies under tensor products
+and cannot increase under local linear maps. Thus $MN\le JL^n$; taking
+the defining limits proves the theorem.
+\hfill$\square$
+
+\paragraph{Example and limitations.}
+The three-edge path represented by
+$\left(\begin{smallmatrix}1&1\\1&0\end{smallmatrix}\right)$ consequently
+has extraction rate $\log_2 3$. The full-support matrix
+$\left(\begin{smallmatrix}1&1\\1&2\end{smallmatrix}\right)$ instead
+has a four-cycle, so this theorem does not determine its rate.
+Acyclicity is sufficient here, not asserted to be necessary.
+This is a specialist-review draft, not a peer-reviewed result or a
+claim of publication priority.
+\begin{thebibliography}{1}
+\bibitem{eto}
+T. Eto, \emph{The Integers We Thought We Knew: Arithmetic Tensor Geometry
+through the Proofs of Alp\"oge and OpenAI}, arXiv:2612.39031v1 (2026),
+\S7.6 and Appendix C. \url{https://arxiv.org/abs/2612.39031}.
+\end{thebibliography}
+\end{document}

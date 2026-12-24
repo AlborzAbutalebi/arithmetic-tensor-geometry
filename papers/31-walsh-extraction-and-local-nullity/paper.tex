@@ -1,0 +1,69 @@
+\documentclass[10.8pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}\usepackage[T1]{fontenc}\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}\usepackage[hidelinks]{hyperref}
+\newcommand{\F}{\mathbb F_2}\newcommand{\Stab}{\operatorname{Stab}}\newcommand{\Span}{\operatorname{span}}\newcommand{\GHZ}{\operatorname{GHZ}}
+\newtheorem{theorem}{Theorem}\newtheorem{cor}[theorem]{Corollary}
+\title{\bfseries A stabilizer-nullity bound for exact\\ Walsh-tensor extraction}
+\author{Research note \(\cdot\) independently AI-checked}\date{24 December 2026}
+\begin{document}\maketitle
+\begin{abstract}\noindent For the four-party Walsh tensor, collective local Clifford operations and postselected Pauli measurements can extract at most one designated Bell pair per copy, asymptotically, even with sublinear GHZ assistance. Each additional extracted pair beyond the finite-copy stabilizer bound costs at least one unit of local auxiliary stabilizer nullity. A rational signed restriction attains an exponent of at least \(3/2\), so the restriction on the operations matters. No unrestricted upper bound is obtained.\end{abstract}
+
+\section{The task and bound}
+In the order \(A,A',B,B'\), use the unnormalized pure tensor
+\[
+ \Psi_n=\sum_{x,y\in\F^n}(-1)^{x\cdot y}|x,x,y,y\rangle .
+\]
+This is Eto's \(T_{-1}^{\otimes n}\) up to fixed local bit flips; see \cite[\S7.6, App.~C]{eto}. The first designated link is \(AA'\), the second \(BB'\). A unit of assistance is one four-party qubit GHZ state. A local pure ancillary state \(\phi\) on \(t\) qubits has \emph{nullity} \(\nu(\phi)=t-\dim\Stab(\phi)\), taking binary Pauli labels modulo phase. Auxiliary states at different parties must initially be a product; their total nullity is \(\nu\). Within each party the auxiliary state may be arbitrary. Free local stabilizer ancillas have nullity zero. Nullity and the postselected stabilizer model are standard \cite{bchk}.
+
+\begin{theorem}\label{main}Suppose local multi-qubit Cliffords and local Pauli measurements convert \(\Psi_n\), \(j\) GHZ states and the local ancillary states on a branch of nonzero probability into \(k_A\) Bell pairs on \(AA'\) and \(k_B\) on \(BB'\), exactly. Even with classical communication and postselection,
+\[
+                        k_A+k_B\ \le\ n+j+\nu .
+\]
+\end{theorem}
+
+The unassisted stabilizer rate is exactly \(1\): on each copy project one repeated label onto zero, leaving a Bell pair on the other link. Time-sharing gives any allocation summing to \(n\). Allowing \(j+\nu=o(n)\) leaves the same asymptotic ceiling. This is not an assertion about all local linear maps, all stabilizer \emph{decompositions}, or simulations with approximation error.
+
+\paragraph{Symplectic conventions.}
+A Pauli on \(m\) qubits is labeled by \((x,z)\in\F^{2m}\), with phase suppressed; its binary commutation form is \(\omega((x,z),(x',z'))=x\cdot z'+z\cdot x'\). Stabilizers are isotropic subspaces; the sign on any surviving postselected eigenstate is fixed by its branch.
+
+\newpage
+\section{Proof of Theorem \ref{main}}
+\paragraph{Input form.} The stabilizer of \(\Psi_n\) has independent parameters \(u,v,z,w\in\F^n\), with local Pauli labels
+\[
+ (u,z),\quad (u,z+v),\quad (v,w),\quad (v,w+u).
+\]
+Indeed the duplicated \(X\)-shifts of the Walsh phase change it by the opposite register's \(Z\) character; matching \(Z\)-operators on a repeated label do not affect it. On the \(j\) GHZ registers the \(X\)-shift \(q\in\F^j\) is shared at all sites, and the four \(Z\)-labels sum to zero. Write \(h\) for the sum of the \(A,A'\) \(Z\)-labels. On the product of input stabilizer spaces define
+\(\Gamma(l)=(u,v;q,h)\in\F^{2n}\oplus\F^{2j}\). Then
+\[
+  (\omega_A+\omega_{A'})(l,l')=\omega_{\rm std}(\Gamma(l),\Gamma(l')).
+\]
+On the Walsh part the \(z\) terms cancel; on the GHZ part the sum is \(q\cdot h'+h\cdot q'\). Each party's ancillary stabilizers commute locally and thus contribute zero. If all physical registers total \(P\) qubits, the input has a known isotropic stabilizer space \(L_0\) of dimension \(P-\nu\).
+
+\paragraph{Survival under checks.} Fix a successful branch and freeze its adaptive choices. Defer every local Pauli measurement by coherently copying the outcome into a fresh local stabilizer qubit by a Clifford and postselecting that qubit at the end. A register discarded with pure output can be projected onto some computational string with nonzero amplitude. Collect all ancillas from the start. After the local Cliffords, all \(P-2K\) non-output qubits are therefore projected onto a computational string, where \(K=k_A+k_B\). Pulled back, their commuting checks span a local direct sum \(U\) of dimension \(P-2K\). The stabilizer subspace inherited at output is the image of \(L_0\cap U^\perp\) in \(U^\perp/U\). Its dimension is at least
+\[
+ \dim L_0-\dim U=2K-\nu .
+\]
+In fact the pairing of \(U\) with \(L_0\) has rank at most \(\dim U-\dim(U\cap L_0)\); quotienting subsequently removes only \(\dim(U\cap L_0)\). Choose a subspace \(L\subseteq L_0\cap U^\perp\) mapping isomorphically onto the image. Each individual local form is preserved by this mapping: the Cliffords are party-local, and on projected qubits all commuting labels carry only \(Z\)-components in the final basis.
+
+\paragraph{Two isotropic subspaces.} At output, stabilizer Paulis of a Bell pair have identical labels at its endpoints. Hence \(\omega_A+\omega_{A'}\) vanishes on the full target stabilizer space. This makes \(\Gamma(L)\) isotropic in \(2(n+j)\) dimensions, so \(\dim\Gamma(L)\le n+j\). On the other hand, \(\Omega=\omega_A+\omega_B\) \emph{is nondegenerate} on the \(2K\)-dimensional target stabilizer space: these are the symplectic forms on exactly one endpoint per pair. If \(l\in L\cap\ker\Gamma\), all its Walsh and GHZ components are pure \(Z\); all other components belong to commuting local ancillary stabilizers. Thus the image of \(L\cap\ker\Gamma\) is \(\Omega\)-isotropic inside the full target stabilizer space, of dimension at most \(K\). Rank--nullity gives \(2K-\nu\le\dim L\le n+j+K\), proving the assertion. \(\square\)
+
+\newpage
+\section{Arbitrary maps and strict separation}
+\paragraph{Choi-state cost.}
+A local map \(M\) with binary-encoded input and output can be implemented up to a nonzero scalar by a copy of its normalized pure Choi state and postselected Bell projections. Specifically, apply the Bell bra to the input and the reference register of \(\sum_x|x\rangle M|x\rangle\). Thus Theorem~\ref{main} lower-bounds the sum of local Choi-state nullities by \(K-n-j\) in the dyadic format. This is a resource tradeoff for \emph{every} implementation by the stated operations, not an assertion that arbitrary maps have low nullity.
+
+\paragraph{Dimensions other than powers of two.}
+A shared label of rank \(J\) uses \(c=\lceil\log_2 J\rceil\) GHZ qubits and one party's computational cutoff to the first \(J\) strings. The local cutoff's Choi state costs at most \(2c\) nullity, so its total contribution to the bound is at most \(3c\). Encode a rank-\(M\) Bell link in the first \(M\) basis strings. Projecting the high bits onto zero leaves a full rank-\(2^{\lfloor\log_2M\rfloor}\) link, using only computational checks. For the two links this loses less than two bits. Consequently the finite tradeoff implies the rate ceiling also for subexponential shared-label assistance and sublinear local resource nullity in binary encoding.
+
+\paragraph{An explicit signed separation.}
+Let \(n=2d\), \(s=2^d\), and identify \(G=\F^{2d}\) with the additive space of \(\mathbb F_s^2\). The \(s+1\) lines over \(\mathbb F_s\) form \(d\)-dimensional binary subspaces with pairwise zero intersection. Their binary orthogonal complements also form a spread: any two complementary subspaces have orthogonals meeting at zero, and their sizes cover \(G\setminus\{0\}\). Choose \(m=\lfloor(s+1)/2\rfloor\) lines \(P_i\). At both first-link endpoints map each nonzero label in \(P_i\) to output \(i\), and discard all other labels. At both second-link endpoints retain as singletons every nonzero \(y\) in the orthogonals of the unchosen lines. For every retained \(i,y\),
+\[
+ \sum_{x\in P_i\setminus\{0\}}(-1)^{x\cdot y}=-1,
+\]
+since \(y\notin P_i^\perp\). Absorb the common sign at one party. This is a rational restriction with \(M_A=m\), \(M_B=(s+1-m)(s-1)\), and rate tending to \(3/2\). Any stabilizer implementation attaining this rate needs \(\nu\ge n/2-o(n)\) with subexponential assistance. This construction does not establish the optimal unrestricted rate.
+
+\small\begin{thebibliography}{9}
+\bibitem{eto} T. Eto, \emph{The Integers We Thought We Knew}, \href{https://arxiv.org/abs/2612.39031}{arXiv:2612.39031v1} (2026), \S7.6 and Appendix C.
+\bibitem{bchk} M. Beverland, E. Campbell, M. Howard and V. Kliuchnikov, \emph{Lower bounds on the non-Clifford resources for quantum computations}, Quantum Sci. Technol. \textbf{5} (2020), 035009. \href{https://doi.org/10.1088/2058-9565/ab8963}{doi:10.1088/2058-9565/ab8963}.
+\end{thebibliography}
+\noindent\emph{Status.} AI-assisted argument. Not human peer reviewed; no claim of publication priority.
+\end{document}

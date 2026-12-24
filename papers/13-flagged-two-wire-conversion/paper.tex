@@ -1,0 +1,101 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\usepackage{lmodern,microtype}
+\usepackage{enumitem}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\tr}{\otimes}
+\newcommand{\lM}{\preceq_{\!M}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\sig}{\sigma}
+\newcommand{\bprod}{\mathop{\boxtimes}}
+\newcommand{\cmax}[1]{\bigl[#1\bigr]_+}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\Hx}{\mathrm H}
+\title{\bfseries When flagged pairs of wires simulate two independent wires}
+\author{Research note $\cdot$ AI-assisted derivation and review}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}\noindent
+Four parties share a direct sum of different pairs of independent identity tensors. When can they produce a specified pair by local linear maps? We give an explicit entropy criterion, and bound the minimum number of extra direct-sum copies at each finite power to within an absolute factor (up to rounding). For this family, allowing simultaneous exponentially small real errors and large congruence errors does not enlarge the zero-copy-exponent region. An example passes every individual bipartition-rank test but needs exponentially many copies. The argument uses packing by dyadic rectangles and an integral determinant estimate. This is a restricted case, not a solution to the general arithmetic-versus-ordinary preorder question. Publication priority is not established.
+\end{abstract}
+
+\section{Objects and statement}
+Work over $\Q$ with distinct parties $A,A',B,B'$. The two independent wires of dimensions $r,s\ge1$ form the tensor
+\[
+ X_{r,s}=\sum_{a=1}^r\sum_{b=1}^s e_a^A\tr e_a^{A'}\tr e_b^B\tr e_b^{B'}.
+\]
+Products of four-party tensors are always taken legwise. A restriction is the image by one linear map at each of the four parties. Fix positive integers $h,r_1,s_1,\ldots,r_h,s_h,R,S$. Our supply and target are
+\[
+       T=\bigoplus_{i=1}^h X_{r_i,s_i},\qquad U=X_{R,S}.
+\]
+The direct sum is flagged \emph{at every party}: for example the $A$ basis has labels $(i,a)$, and a term of $T$ has the same $i$ on all four legs. Denote the direct sum of $k$ copies by $k\cdot T$. In the $n$th power, a word $I=(i_1,\dots,i_n)$ specifies a block $X_{r_I,s_I}$ with $r_I=\prod_t r_{i_t}$ and $s_I=\prod_t s_{i_t}$. Put
+\[
+ D=R^n,\quad E=S^n,\quad V_n=\sum_{I\in[h]^n}\min(r_I,D)\min(s_I,E).
+\]
+Let $k_n$ be the minimum positive integer $k$ for which $U^{\tr n}$ is a restriction of $k\cdot T^{\tr n}$. All logarithms in the paper are base~2; $[z]_+=\max(z,0)$.
+
+\begin{theorem}\label{thm:main}
+The exact-copy cost obeys
+\begin{equation}\label{eq:packing}
+ \max\{1,\lceil DE/V_n\rceil\}\ \le k_n\ \le\ \lceil48DE/V_n\rceil.
+\end{equation}
+The upper bound uses local matrices with entries in $\{0,1\}$. Write $x=\log R$, $y=\log S$, and for a distribution $p$ on $[h]$ let $a(p)=\sum_i p_i\log r_i$, $b(p)=\sum_i p_i\log s_i$ and $\Hx(p)=-\sum_{i:p_i>0}p_i\log p_i$. Then
+\begin{equation}\label{eq:cost}
+ \lim_{n\to\infty} \frac{\log k_n}{n}
+ =\left[\min_p\left\{[x-a(p)]_+ +[y-b(p)]_+-\Hx(p)\right\}\right]_+ .
+\end{equation}
+In particular, $U$ is asymptotically restricted from $T$ if and only if $U\lM T$ in the two-error sense of \cite[Def.~4.1]{eto}. Both are equivalent to the existence of $p$ with
+\[
+  \Hx(p)\ \ge\ [x-a(p)]_+ +[y-b(p)]_+ .
+\]
+\end{theorem}
+\noindent The two-error assertion only identifies the \emph{zero-exponent region}. All positive exponents in \eqref{eq:cost} denote ordinary exact-copy costs.
+
+\section{Exact constructions and the converse}
+\begin{proof}[Proof of \eqref{eq:packing}]
+More generally take any list of flagged blocks $(r_i,s_i)$ and integral target $(D,E)$. Put $w_i=\min(r_i,D)$, $h_i=\min(s_i,E)$ and $V=\sum_i w_i h_i$. Flatten across $(A,B)\mid(A',B')$; order coordinates by their paired indices so that the target is the $DE$-dimensional identity. A locally mapped block gives a Kronecker product of a $D$-square matrix of rank at most $w_i$ with an $E$-square matrix of rank at most $h_i$: each matrix factors through the identity on the original wire. Its rank is at most $w_i h_i$. Summing over blocks and copies gives the lower bound $DE\le kV$, even for unrestricted rational local maps.
+
+For the upper bound, use $k=\lceil48DE/V\rceil$ copies of the entire list. Take the smallest powers of two $D_0\ge D, E_0\ge E$. Each $w_i\times h_i$ piece is shrunk, in each coordinate, to the largest power of two at most its side. The total rounded area is at least $kV/4\ge12DE\ge3D_0E_0$.
+
+Group pieces by rounded width $u$. Within each group, merge pairs of pieces of equal height less than $E_0$ vertically. Such a merger is a bookkeeping step: the new rectangle retains an explicit partition into its original pieces. When no further such pair exists the unused heights below $E_0$ have at most one piece at each dyadic size; their total height is less than $E_0$. Retain all $u\times E_0$ strips. The total discarded area over all widths is less than $2D_0E_0$, because $1+2+\cdots+D_0$ \emph{in dyadic steps} is $2D_0-1$. At least $D_0E_0$ strip area remains. Merge pairs of equal widths below $D_0$ horizontally. Unless a $D_0\times E_0$ rectangle is obtained, the strips have total width less than $D_0$ after these mergers, a contradiction.
+
+Retain one full rectangle and ignore every other piece. For an original piece in the chosen partition, both $A$-maps place its first selected $a$-indices in the assigned horizontal interval; both $B$-maps do the same for the assigned vertical interval. Kill unselected indices and entire unselected blocks. Full flags make this prescription a single well-defined linear map on each leg. The image of each used block supplies precisely the identity terms on its rectangle; rectangles are disjoint and fill the grid. Coordinate projection from $D_0,E_0$ to $D,E$ on both corresponding pairs completes the construction. The composite maps are $0/1$ matrices. Apply this result to the word blocks at level~$n$.
+\end{proof}
+
+For a word of type $p$ (so $np_i$ are integers), its clipped area is $2^{n(\min(a(p),x)+\min(b(p),y))}$. The elementary type bound says the number of such words lies between $(n+1)^{-h}2^{n\Hx(p)}$ and $2^{n\Hx(p)}$; there are at most $(n+1)^h$ types. Hence the exponential rate of $V_n$ is the maximum of $\Hx(p)+\min(a(p),x)+\min(b(p),y)$ over the simplex: the upper bound follows directly, and a sequence of types approaching any maximizing $p$ supplies the lower bound by continuity. Taking logarithms of \eqref{eq:packing} gives \eqref{eq:cost}, with rounding accounting for the positive part. By the definition of asymptotic restriction \cite[Def.~2.7]{eto}, it holds if and only if this limit vanishes.
+
+\section{The arithmetic obstruction}
+For clarity, the two-error definition requires: for every $\varepsilon>0$ and every positive integer $c$, there are constants $K,N$ such that for \emph{every} $n\ge N$ there is $m\le2^{\varepsilon n}$, and an image $P$ of $m\cdot T^{\tr n}$ by local dyadic matrices of entry height at most $Kn$, with
+\[
+ U^{\tr n}=P+G+L,\qquad G_{ij}\in 2^{cn}\Z,\qquad |L_{ij}|\le2^{-cn}.
+\]
+Here indices refer to the crossing flattening above. Height controls both the reduced denominator and the absolute value by $2^{Kn}$. Only the absolute-value bound is used for necessity.
+
+Assume this arithmetic relation. Fix $\varepsilon>0$ and choose once and for all an integer $c>\log(RS)$. Write $M=DE=(RS)^n$, $d=c-\log(RS)>0$. In the crossing flattening put $\rho=\rk(P)\le mV_n$. The integer matrix $I_M-G$ reduces to $I_M$ modulo~2, so $|\det(I_M-G)|\ge1$. Its real expression is $P+L$. Its norm is at most $2^{Bn}$ for a finite constant $B>0$ independent of $n$: each entry of $P$ has absolute value at most $m 2^{4Kn}\norm{T}_1^n$, by expansion, where $\norm{T}_1=\sum_i r_i s_i$; and the operator norm of an $M$-square matrix is bounded by $M$ times its maximum entry in modulus. Meanwhile $\norm{L}_{\rm op}\le M2^{-cn}=2^{-dn}$. Since $P$ has rank $\rho$, at least $M-\rho$ singular values of $P+L$ are at most $2^{-dn}$ (use the min--max principle on $\ker P$). Multiplying the singular values gives
+\[
+ 1\le |\det(P+L)|\le 2^{Bn\rho-dn(M-\rho)},\qquad
+ mV_n\ge\rho\ge\frac{d}{B+d}\,M .
+\]
+Crucially $B$ may depend on $\varepsilon,c,K$, but not on $n$. For this $\varepsilon$, \eqref{eq:packing} now gives $k_n\le\lceil48(B+d)m/d\rceil$ for all large $n$. Taking first a limit superior in $n$ and then $\varepsilon\downarrow0$ proves zero exponent. Conversely, if the exponent vanishes, the constructive upper bound in \eqref{eq:packing} gives $0/1$ witnesses with a subexponential number of copies (the upper bound is at most $48 k_n$), and one may set $G=L=0$ for every $c$. This proves the asserted equivalence.
+
+\section{A strict gap beyond cut ranks}
+Let $q=2^k$ for an integer $k\ge1$. Set $T=X_{q^2,1}\oplus X_{1,q}$, $U=X_{q,q}$, and place mass $p$ on the first block. The two deficits sum to $k([1-2p]_++p)$, which equals $k\max(p,1-p)$. Binary entropy is at most one bit and achieves that bound at $p=1/2$, also minimizing the sum of deficits. Thus the cost exponent is $[k/2-1]_+$. For $q=8$, ordinary exact simulation requires $2^{n/2+o(n)}$ copies; arithmetic simulation at zero exponent is impossible.
+
+Every individual nontrivial cut nonetheless passes: separating both wire pairs gives ranks $q^2+q$ versus $q^2$ (supply versus target); separating just the first gives $q^2+1$ versus $q$; just the second gives $1+q$ versus $q$; and separating neither gives $2$ versus $1$. Ranks are multiplicative on powers for each fixed cut. Their failure as a collection of separate tests does not mean that richer spectral functionals cannot see the obstruction.
+
+\paragraph{Scope and provenance.}
+The flags and the product form on each block were used in both halves of the proof. In particular this does not treat unflagged sums, an arbitrary four-party supply, or a flagged target of arbitrary form. Eto~\cite[Prop.~4.12, Question~4.13]{eto} records the general forward implication and asks about the converse; the arithmetic determinant idea for matrix targets already appears in that discussion. Standard tensor-spectrum theory provides background for asymptotic comparisons~\cite{cvz}. No exhaustive priority claim is made for the clipped-area bound, the entropy description, or their arithmetic specialization. AI-checked manuscript; not peer-reviewed.
+
+\begin{thebibliography}{9}
+\bibitem{eto} T. Eto, \emph{The Integers We Thought We Knew: Arithmetic Tensor Geometry through the Proofs of Alp\"oge and OpenAI}, arXiv:2612.39031v1, especially Definitions 2.7 and 4.1, Proposition 4.12 and Question 4.13. \url{https://arxiv.org/abs/2612.39031}.
+\bibitem{cvz} M. Christandl, P. Vrana and J. Zuiddam, \emph{Universal points in the asymptotic spectrum of tensors}, arXiv:1709.07851. \url{https://arxiv.org/abs/1709.07851}.
+\end{thebibliography}
+\end{document}
+

@@ -1,0 +1,158 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=.75in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Exact Tensor Extraction Rates for Affine Fibres and Common Binary Cosets}
+\author{AI-generated research draft}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove a lower bound for the asymptotic paired-EPR extraction rate of a tensor whose coefficient matrix has rows invariant under possibly different finite-field subspaces. The bound is optimal when each row is a nonzero scalar multiple of one affine-fibre indicator. In particular, the zero-coefficient binary tensor has exact unrestricted rate \(\log_2 3\). For every nonzero rational \(\kappa\ne-1\), the construction improves the published explicit lower bound for the extraction rate of \(T_\kappa\) to \(\log_2 3\). We also determine the exact rate within a common-column-coset model, allowing arbitrary rational maps on the two row legs and subexponential assistance: the rate is \(1\) at \(-1\), \(2\) at \(1\), and \(\log_2 3\) otherwise. This model does not exhaust unrestricted local maps.
+\end{abstract}
+
+\section{Extraction rates}
+Given a rational coefficient matrix \(C=(c_{xy})\) with finite row and column alphabets, write
+\[
+ T_C=\sum_{x,y}c_{xy}e_x\otimes e_x\otimes e_y\otimes e_y,\qquad
+ X_{M,L}=\sum_{i=1}^M\sum_{j=1}^L e_i\otimes e_i\otimes e_j\otimes e_j.
+\]
+The order \(\le\) denotes exact restriction by a product of rational linear maps, one on each of the four legs. Let \(\langle J\rangle=\sum_{j=1}^J e_j^{\otimes4}\).
+Following \cite[Section 7.6]{eto}, define
+\[
+ r(C)=\lim_{\eta\to0^+}\sup\left\{\frac{\log_2(ML)}n:
+ X_{M,L}\le\langle J\rangle\otimes T_C^{\otimes n},
+ \ n\ge1,\ 1\le J\le 2^{\eta n}\right\}.
+\]
+For binary \(C_\kappa\) we use bit-complemented row and column labels such that \(c_{xy}=\kappa^{xy}\), with \(0^0=1\). This is locally equivalent to Eto's convention, and we extend his rate definition to \(\kappa=0\). There is a general flattening bound
+\begin{equation}
+ ML\le J\bigl|\operatorname{supp} C\bigr|^n,
+ \qquad r(C)\le\log_2|\operatorname{supp} C|. \label{eq:rank}
+\end{equation}
+Indeed, the alternating flattening (one row leg and one column leg on each side) is diagonal and has rank \(|\operatorname{supp} C|\), while that of \(X_{M,L}\) is the identity of dimension \(ML\).
+
+\section{Affine-fibre construction}
+\begin{theorem}
+Let \(V=\mathbb F_q^d\) be the column alphabet, where \(q\) is a prime power. For each row \(x\) in a finite nonempty set \(A\), suppose that its coefficient function \(f_x:V\to\mathbb Q\) is invariant under translations by a subspace \(V_x\le V\) and has nonzero total sum. Then
+\[
+ r(C)\ \ge\ \log_2\left(\sum_{x\in A}|V_x|\right).
+\]
+If every \(f_x\) is a nonzero scalar multiple of an indicator of a single affine coset of \(V_x\), equality holds in the unrestricted rate, including subexponential unit assistance.
+\end{theorem}
+\begin{proof}
+For a row word \(\alpha=(x_1,\ldots,x_n)\in A^n\), put
+\(W_\alpha=\prod_i V_{x_i}\le V^n\), and \(h_\alpha=\operatorname{codim}W_\alpha\).
+Group row words into classes \(A_h=\{\alpha:h_\alpha=h\}\) for \(0\le h\le dn\).
+
+Fix a nonempty class \(A_h\). Choose \(h\) vectors independently uniformly in \(V^n\). For each word in that class, their images in \(V^n/W_\alpha\) are independent with probability
+\[
+ p_{q,h}=\prod_{j=1}^h(1-q^{-j})\ge\tfrac14.
+\]
+The empty product is one. For \(h\ge1\), the first factor is at least \(1/2\), and the remaining product is at least \(1-\sum_{j=2}^\infty 2^{-j}=1/2\).
+By averaging, a choice succeeds simultaneously for at least \(p_{q,h}|A_h|\) row words. Since at least one word succeeds, the span \(H\) of these vectors has dimension \(h\); on every successful word its projection to \(V^n/W_\alpha\) is an isomorphism.
+
+Keep only successful row words, and send each column word \(y\) to its coset \(y+H\) on both column legs. Every such coset projects bijectively onto \(V^n/W_\alpha\). The sum of the coefficient function of row word \(\alpha\) along each coset is therefore
+\[
+ \prod_{i=1}^n \frac{\sum_{y\in V}f_{x_i}(y)}{|V_{x_i}|},
+\]
+independent of the chosen coset and nonzero by assumption. Rescale one row leg by its reciprocal, keeping the other row leg unchanged. These four rational local maps give an exact restriction with product at least \(\frac14 |A_h| q^{dn-h}\).
+
+Finally,
+\[
+ \sum_{h=0}^{dn}|A_h|q^{dn-h}
+ =\sum_{\alpha\in A^n}|W_\alpha|
+ =\left(\sum_{x\in A}|V_x|\right)^n.
+\]
+Choose the largest summand; dividing by the number of summands costs at most \(dn+1\). We have an exact unassisted product at least \((\sum_x|V_x|)^n/(4(dn+1))\) for every \(n\). Taking logarithms and the limit proves the lower bound. In the affine-indicator case \(|\operatorname{supp} C|=\sum_x|V_x|\), so \eqref{eq:rank} gives equality.
+\end{proof}
+
+\begin{corollary}
+For every rational \(\kappa\ne-1\), the binary tensor satisfies \(r(C_\kappa)\ge\log_2 3\). In particular, \(r(C_0)=\log_2 3\).
+\end{corollary}
+\begin{proof}
+Take \(V=\mathbb F_2\), \(V_0=V\) and \(V_1=\{0\}\). The first row is constant and the second row has total \(1+\kappa\ne0\). At \(\kappa=0\), the second row is an indicator of a singleton, so the equality criterion applies. The explicit nonzero-parameter lower bound in \cite[Section 7.6]{eto} is \(\log_2(20)/3\), which is smaller than \(\log_2 3\).
+\end{proof}
+
+\begin{corollary}
+If \(C\) is a nonzero \(0/1\) matrix with at most two nonzero entries in each row, then \(r(C)=\log_2|\operatorname{supp}C|\).
+\end{corollary}
+\begin{proof}
+Omit zero rows, inject the column alphabet into a sufficiently large binary vector space, and pad with zeros. Inclusion and projection preserve the tensor in both directions. Each singleton and each two-element subset of a binary vector space is an affine coset of a subspace of dimension zero or one. Apply Theorem 1.
+\end{proof}
+
+\section{The common-coset model}
+We next restrict the two column-leg maps as follows. Fix a subspace \(H\le \mathbb F_2^n\) of dimension \(h\) and retain \emph{all} \(L=2^{n-h}\) quotient labels. Both column maps send each word to its coset, with a scalar per coset permitted. For \(J\) assisted branches, the quotient labelling is the same and the product of the two column-side scalars in each branch is proportional to a single nonzero common function of the coset; the branch-specific proportionality factor may be absorbed on the row side. No other restriction is placed on either of the two row-leg maps. Let \(r_{\rm coset}\) be the rate using only this model. The affine-fibre construction uses \(J=1\) and these column maps.
+
+\begin{theorem}
+In this model,
+\[
+ r_{\rm coset}(C_\kappa)=
+ \begin{cases}
+ 1&\kappa=-1,\\
+ 2&\kappa=1,\\
+ \log_2 3&\kappa\in\mathbb Q\setminus\{-1,1\}.
+ \end{cases}
+\]
+In fact, when \(\kappa\ne\pm1\), the finite product satisfies \(ML\le J\,3^n\).
+\end{theorem}
+
+\begin{proof}
+Write row labels as subsets \(S\subseteq[n]\), with indicator words in \(\mathbb F_2^n\). Let \(D=H^\perp\), the character group of the quotient. For each \(S\), let \(U_S\) denote the \(M\times M\) matrix formed from the two row-leg output columns, summed across assisted branches with the proportionality coefficients absorbed. Then \(\operatorname{rank}U_S\le J\). The output condition for every quotient label \(c\) is
+\begin{equation}
+ \sum_{S\subseteq[n]}F_S(c)U_S=t(c)I_M,\qquad
+ F_S(c)=\sum_{y\in c}\kappa^{|S\cap \operatorname{supp} y|},
+ \label{eq:column}
+\end{equation}
+where \(t(c)\ne0\) is the reciprocal of the common product of column scalars. We use Fourier coefficients normalized by the size of the finite group.
+
+Suppose first \(\kappa\ne\pm1\). Set \(\theta=(1-\kappa)/(1+\kappa)\ne0\). The Fourier coefficient of \(F_S\) at \(z\in D\) is
+\[
+ 2^h \bigl((1+\kappa)/2\bigr)^{|S|}
+ \theta^{|\operatorname{supp}z|}\,{\boldsymbol 1}_{\operatorname{supp}z\subseteq S}.
+\]
+This follows by expanding the one-coordinate function, whose mean and nonconstant Fourier coefficient are respectively \((1+\kappa)/2\) and \((1-\kappa)/2\) on \(S\), and by summing over cosets. Absorb the nonzero factor independent of \(z\) into \(U'_S\) of rank at most \(J\). Dividing the Fourier form of \eqref{eq:column} by \(\theta^{|\operatorname{supp}z|}\), we obtain
+\begin{equation}
+ \sum_{S\supseteq\operatorname{supp}z}U'_S=g(z)I_M,\qquad
+ g(z)=\widehat t(z)/\theta^{|\operatorname{supp}z|}. \label{eq:fourier}
+\end{equation}
+The function \(g\) is not identically zero. Choose \(z_*\in D\) for which \(g(z_*)\ne0\) and whose support \(Z\) is inclusion-maximal among nonzero values of \(g\).
+Let \(D'=D\cap\mathbb F_2^{[n]\setminus Z}\). On the coset \(z_*+D'\), the right hand side of \eqref{eq:fourier} is zero except at \(z_*\), because supports of other words there strictly contain \(Z\).
+Only sets \(S\supseteq Z\) contribute. For them put \(E_S=D'\cap \mathbb F_2^{S\setminus Z}\). Translating to \(D'\) gives
+\[
+ \sum_{S\supseteq Z}{\boldsymbol 1}_{E_S}(d)U'_S
+   =g(z_*){\boldsymbol 1}_{\{0\}}(d) I_M
+ \qquad(d\in D').
+\]
+Take the unnormalized Fourier transform on \(D'\). For each character \(\chi\) this yields
+\[
+ \sum_{\substack{S\supseteq Z\\\chi|_{E_S}=1}}|E_S|\,U'_S
+      = g(z_*) I_M.
+\]
+By matrix rank subadditivity the number of eligible sets on the left is at least \(M/J\) for every \(\chi\).
+A uniformly random character of \(D'\) is trivial on \(E_S\) with probability \(1/|E_S|\). Averaging, and using that \(D\) is cut out by \(h\) independent linear equations on \(\mathbb F_2^n\), gives
+\[
+ \frac{M}{J}\le\sum_{S\supseteq Z}|E_S|^{-1}
+ \le \sum_{S\supseteq Z}2^{h-|S\setminus Z|}
+ =2^h(3/2)^{n-|Z|}.
+\]
+Multiplying by \(J L=J 2^{n-h}\) proves \(ML\le J3^n\). The affine-fibre lower bound matches this exponent.
+
+At \(\kappa=-1\), the function \(\kappa^{|S\cap y|}\) is the Walsh character with label \(S\). Its coset sum vanishes unless \(S\in D\), and otherwise equals \(2^h\chi_S(c)\). Fourier transforming \eqref{eq:column} then gives \(2^h U_z=\widehat t(z)I_M\) for each \(z\in D\). Some coefficient of \(\widehat t\) is nonzero, so \(M\le J\) and \(ML\le J2^n\).
+Keep the row word \(S=\varnothing\) and choose \(H=\{0\}\) to achieve \(ML=2^n\) exactly.
+At \(\kappa=1\), the coefficient matrix is all ones, so \(T_{C_1}=X_{2,2}\); \(H=\{0\}\) gives product \(4^n\), and \eqref{eq:rank} is a matching asymptotic upper bound. In all cases the \(J\le2^{\eta n}\) overhead vanishes as \(\eta\to0\).
+\end{proof}
+
+\section{Limitations and provenance}
+The binary coset classification is exact only in the specified common-column model; it does not bound methods that discard quotient labels, use nonlinear column partitions, or choose non-proportional column contractions in different assisted branches. For nonzero parameters other than \(1\), the unrestricted rate conjecture in \cite[Section 7.6]{eto} is not solved by this paper. The zero-parameter rate and the affine-indicator equality are unrestricted statements; they do not determine the separately posed value of every flat on \(T_0\).
+
+The research and manuscript were generated by AI with independent AI proof checks. No human peer review, submission, or claim of publication priority is made.
+
+\begin{thebibliography}{9}
+\bibitem{eto} T. Eto,
+\emph{The Integers We Thought We Knew: Arithmetic Tensor Geometry through the Proofs of Alp\"oge and OpenAI}, \href{https://arxiv.org/abs/2612.39031v1}{arXiv:2612.39031v1} (23 December 2026), Sections 7.5, 7.6, and Appendix C.
+\end{thebibliography}
+\end{document}
